@@ -25,7 +25,7 @@
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     button:disabled { cursor: default; opacity: .48; }
-    button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid #357552;
       outline-offset: 3px;
     }
@@ -99,6 +99,15 @@
     .chevron { width: 8px; height: 8px; margin: 0 4px 4px; flex: none; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
     details[open] .chevron { transform: rotate(225deg); margin-bottom: -4px; }
     .group-count { font-size: .875rem; color: var(--muted); white-space: nowrap; }
+    .exercise-demo {
+      padding: 10px 12px 2px; margin: 0 0 14px; border-left: 3px solid #a5be65;
+      border-radius: 8px; background: #f3f7ef;
+    }
+    .exercise-demo p { color: var(--muted); font-size: .9375rem; line-height: 1.6; }
+    .demo-link {
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: var(--accent); font-weight: 600; text-underline-offset: 3px;
+    }
     .set-grid { display: grid; grid-template-columns: 54px 1fr 1fr; align-items: center; gap: 8px 10px; margin: 0 0 14px; }
     .set-grid > span { font-size: .875rem; color: var(--muted); }
     .set-grid > span:nth-child(3n + 1) { white-space: nowrap; }
@@ -179,6 +188,88 @@
       0: {
         focus: "核心力量与稳定", target: "35–40 分钟 · 中等强度",
         exercises: ["死虫式", "鸟狗式", "绳索抗旋转推", "仰卧卷腹"]
+      }
+    };
+    const exerciseDemos = {
+      "器械推胸": {
+        cue: "把座椅调到握把与胸口大致齐平，背贴靠垫，向前推起后慢慢收回。",
+        url: "https://musclewiki.com/exercise/machine-chest-press"
+      },
+      "坐姿划船": {
+        cue: "坐稳后把握把拉向下腹，手肘往后带，身体保持稳定。",
+        url: "https://musclewiki.com/exercise/machine-seated-cable-row"
+      },
+      "高位下拉": {
+        cue: "大腿压在垫子下，手肘往下走，把横杆拉向锁骨附近，再慢慢放回。",
+        url: "https://musclewiki.com/exercise/machine-pulldown"
+      },
+      "器械肩推": {
+        cue: "让握把从肩旁起步，向上推时保持腰背稳定，再缓慢下放。",
+        url: "https://musclewiki.com/exercise/machine-overhand-overhead-press"
+      },
+      "腿举": {
+        cue: "双脚踩稳踏板，下放到臀部仍能贴住靠垫的深度，再用全脚掌推起。",
+        url: "https://exercisen.com/exercises/leg-press/"
+      },
+      "哑铃罗马尼亚硬拉": {
+        cue: "膝盖微弯、臀部往后坐，哑铃贴腿下放。大腿后侧有拉伸感时，用臀腿发力站直。",
+        url: "https://musclewiki.com/exercise/dumbbell-romanian-deadlift"
+      },
+      "臀桥": {
+        cue: "仰卧屈膝、双脚踩地，收紧臀部把髋抬起，再慢慢落回垫子。",
+        url: "https://musclewiki.com/exercise/glute-bridge"
+      },
+      "坐姿腿弯举": {
+        cue: "坐稳后弯膝，把脚跟往座椅下方带，慢慢伸膝回到起点。",
+        url: "https://musclewiki.com/exercise/machine-seated-leg-curl"
+      },
+      "上斜器械推胸": {
+        cue: "背贴靠垫，握把从胸口两侧启动，沿器械轨道斜向上推。",
+        url: "https://musclewiki.com/exercise/machine-plate-loaded-incline-chest-press"
+      },
+      "胸托划船": {
+        cue: "胸口贴住支撑垫，手肘往后带，把握把拉近后缓慢伸回。",
+        url: "https://musclewiki.com/exercise/machine-chest-supported-t-bar-row"
+      },
+      "哑铃侧平举": {
+        cue: "手肘保持微弯，把哑铃向两侧抬到大致与肩同高，再控制下放。",
+        url: "https://musclewiki.com/exercise/dumbbell-lateral-raise"
+      },
+      "绳索下压": {
+        cue: "上臂靠近身体两侧，伸直手肘把绳索向下压，再缓慢屈肘。",
+        url: "https://musclewiki.com/exercise/cable-rope-pushdown"
+      },
+      "扶支撑分腿蹲": {
+        cue: "轻扶固定支架，双脚一前一后站稳。垂直下蹲，再主要靠前脚发力起身。",
+        url: "https://exercisen.com/exercises/supported-split-squat/"
+      },
+      "坐姿腿屈伸": {
+        cue: "把滚垫放在脚踝上方，伸膝抬起小腿，再控制下放。",
+        url: "https://musclewiki.com/exercise/machine-leg-extension"
+      },
+      "器械髋外展": {
+        cue: "坐稳后用两侧大腿把垫子向外推，再慢慢合回。",
+        url: "https://musclewiki.com/exercise/machine-hip-abduction"
+      },
+      "站姿提踵": {
+        cue: "轻扶固定物保持平衡，前脚掌踩稳，抬起脚跟后缓慢落地。",
+        url: "https://www.youtube.com/watch?v=MW2WG5l-fYE"
+      },
+      "死虫式": {
+        cue: "仰卧抬起屈膝双腿，交替伸出对侧手脚。腰开始离垫时，就缩小动作范围。",
+        url: "https://musclewiki.com/exercise/dead-bug"
+      },
+      "鸟狗式": {
+        cue: "手膝撑地，向前伸一只手、向后伸对侧腿，骨盆保持水平。",
+        url: "https://musclewiki.com/exercise/bird-dog"
+      },
+      "绳索抗旋转推": {
+        cue: "侧对绳索站稳，双手从胸前把握把直直推出，胸口保持朝正前方。",
+        url: "https://musclewiki.com/exercise/cable-pallof-press"
+      },
+      "仰卧卷腹": {
+        cue: "仰卧屈膝、脚掌踩地，收腹让肩胛骨轻轻离垫，再慢慢落回。",
+        url: "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/abdominal-crunch/vid-20084664"
       }
     };
     const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推"]);
@@ -307,6 +398,10 @@
     function exerciseMarkup(name, index, recorded) {
       const sets = recorded || {};
       const count = Object.values(sets).filter(hasSet).length;
+      const demo = exerciseDemos[name];
+      const demoMarkup = demo ? '<div class="exercise-demo"><p>' + demo.cue + '</p>' +
+        '<a class="demo-link" href="' + demo.url + '" target="_blank" rel="noopener noreferrer" ' +
+        'aria-label="查看' + name + '的示范（新标签页）">查看动作示范</a></div>' : "";
       const rows = Array.from({ length: 4 }, (_, set) =>
         '<span>第 ' + (set + 1) + ' 组</span>' +
         '<input type="number" min="0" step="any" inputmode="decimal" placeholder="—" data-key="load" data-set="' + set +
@@ -318,6 +413,7 @@
       return '<details data-exercise="' + index + '"' + (index === 0 ? ' open' : '') +
         '><summary><strong>' + name + '</strong><span class="group-count">' + count +
         '/4 组</span><span class="chevron" aria-hidden="true"></span></summary>' +
+        demoMarkup +
         '<div class="set-grid"><span>组次</span><span>重量（kg）</span><span>次数' +
         (unilateral.has(name) ? '（每侧）' : '') + '</span>' + rows + '</div>' +
         '<button type="button" class="copy-weight"' +
