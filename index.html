@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#19382d">
+  <meta name="theme-color" content="#0b0e12">
   <meta name="description" content="按周记录体重、力量训练和爬坡，保存在当前浏览器。">
   <title>每周训练记录</title>
   <style>
     :root {
-      color-scheme: light;
-      --surface: #fff;
-      --background: #edf3ee;
-      --ink: #1c3128;
-      --muted: #50665b;
-      --line: #dbe5da;
-      --forest: #19382d;
-      --lime: #def495;
-      --accent: #28573d;
-      --radius: 20px;
+      color-scheme: dark;
+      --background: #0b0e12;
+      --surface: #15191f;
+      --surface-raised: #1b2028;
+      --field: #0e1218;
+      --ink: #f4f5f7;
+      --muted: #b8bec9;
+      --line: #2e3540;
+      --control-line: #414b59;
+      --accent: #ffbf63;
+      --accent-ink: #201509;
+      --error: #ff9989;
+      --radius: 17px;
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -26,63 +29,82 @@
     button { cursor: pointer; }
     button:disabled { cursor: default; opacity: .48; }
     a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible {
-      outline: 2px solid #357552;
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
     .wrap { width: min(100% - 32px, 686px); margin: auto; }
-    .top { padding: 26px 0 22px; background: linear-gradient(140deg, #122f25, #245441); color: white; }
+    .top {
+      padding: 28px 0 12px;
+      background-color: #121518;
+      background-image:
+        linear-gradient(0deg, var(--background), #0b0e12a8 31%, #0b0e121c 65%, #0b0e1266),
+        linear-gradient(90deg, #090c107d, #090c1014 78%),
+        url("assets/gym-night.jpg");
+      background-position: center, center, center 54%;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
     .topbar, .section-head, .day-title, .card-line, .workout-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     h1, h2, p { margin: 0; }
-    h1 { font-size: clamp(1.65rem, 6vw, 2.15rem); line-height: 1.25; letter-spacing: -.04em; }
+    h1 {
+      font-size: clamp(1.65rem, 7vw, 2.45rem); line-height: 1.25;
+      letter-spacing: -.045em; text-shadow: 0 2px 14px #000b;
+    }
     h2 { font-size: 1.125rem; line-height: 1.45; }
     .file-actions { display: flex; flex: none; gap: 6px; }
     .file-button {
-      flex: none; min-height: 44px; border: 1px solid #739284; border-radius: 10px;
-      background: transparent; color: white; padding: 8px 9px; font-size: .875rem;
+      flex: none; min-height: 44px; border: 1px solid #f4f5f752; border-radius: 9px;
+      background: #0e1218c7; color: var(--ink); padding: 8px 10px; font-size: .875rem;
     }
-    .file-button:hover:not(:disabled) { background: #335648; }
-    .file-status { font-size: .875rem; line-height: 1.55; color: var(--lime); }
+    .file-button:hover:not(:disabled) { background: var(--surface-raised); border-color: var(--accent); }
+    .file-status { font-size: .875rem; line-height: 1.55; color: var(--accent); }
     .file-status:not(:empty) { margin-top: 12px; }
-    .file-status[data-error="true"] { color: #ffd2c7; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; gap: 10px; }
-    .stats div { padding: 10px 14px; border: 1px solid #5e7e6f; border-radius: 15px; background: #ffffff0b; }
-    .stat-label { display: block; font-size: .875rem; color: #e0ece2; }
-    .number { display: block; margin-top: 3px; font-size: 1.55rem; color: var(--lime); font-weight: 700; font-variant-numeric: tabular-nums; }
-    main { padding: 16px 0 max(28px, env(safe-area-inset-bottom)); }
+    .file-status[data-error="true"] { color: var(--error); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(52px, 14vw, 95px); gap: 10px; }
+    .stats div {
+      padding: 12px 14px; border: 1px solid #f4f5f735; border-radius: 13px;
+      background: #11151bdf; box-shadow: 0 12px 22px #0003;
+    }
+    .stat-label { display: block; font-size: .875rem; color: var(--muted); }
+    .number { display: block; margin-top: 3px; font-size: 1.55rem; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    main { padding: 8px 0 max(28px, env(safe-area-inset-bottom)); }
     .card {
       padding: 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--surface); box-shadow: 0 2px 6px #1c312808;
+      background: var(--surface); box-shadow: 0 8px 24px #0003;
     }
     .week-heading { text-align: center; flex: 1; min-width: 0; }
     .week-heading h2 { font-variant-numeric: tabular-nums; font-size: clamp(.93rem, 4.2vw, 1.13rem); }
     .week-button {
       min-width: 48px; min-height: 44px; padding: 0 6px; flex: none; font-size: .875rem;
-      border: 1px solid var(--line); color: var(--accent); background: white; border-radius: 11px;
+      border: 1px solid var(--line); color: var(--ink); background: var(--surface-raised); border-radius: 9px;
     }
-    .week-button:hover { background: var(--background); }
+    .week-button:hover { border-color: var(--accent); }
     .current-week { padding: 0 8px; margin: 3px auto 0; min-height: 28px; font-size: .875rem; color: var(--accent); border: 0; background: transparent; }
     .current-week:hover { text-decoration: underline; }
     .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
     .day-button {
       display: grid; justify-items: center; gap: 3px; padding: 7px 0 5px; min-height: 62px;
-      min-width: 0; border-radius: 11px; border: 1px solid var(--line); background: #f7f9f5; color: var(--ink);
+      min-width: 0; border-radius: 8px; border: 1px solid var(--line); background: var(--field); color: var(--ink);
     }
-    .day-button[aria-pressed="true"] { background: var(--lime); border-color: #92ad55; box-shadow: inset 0 0 0 1px #92ad55; }
+    .day-button:hover { border-color: var(--accent); }
+    .day-button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .day-button[aria-pressed="true"] .day-week { color: #47301b; }
     .day-week { font-size: .875rem; color: var(--muted); }
     .day-number { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .log-mark { width: 5px; height: 5px; border-radius: 50%; display: block; }
-    .day-button[data-logged="true"] .log-mark { background: #31724e; }
+    .day-button[data-logged="true"] .log-mark { background: var(--accent); }
+    .day-button[aria-pressed="true"][data-logged="true"] .log-mark { background: var(--accent-ink); }
     .trend-card { padding-bottom: 13px; }
     .trend-card .section-head { gap: 8px; }
-    .trend-range { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 11px; background: #eef4ef; }
+    .trend-range { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 10px; background: var(--field); }
     .trend-range[hidden] { display: none; }
     .trend-range button {
       min-height: 40px; padding: 5px 9px; border: 0; border-radius: 8px;
       color: var(--muted); font-size: .875rem; background: transparent; white-space: nowrap;
     }
-    .trend-range button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+    .trend-range button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
     .trend-reading {
       display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap;
       gap: 3px 12px; margin-top: 7px; font-variant-numeric: tabular-nums;
@@ -92,21 +114,22 @@
     .trend-canvas { display: block; width: 100%; height: 154px; margin-top: 4px; cursor: crosshair; border-radius: 5px; }
     .trend-empty {
       margin-top: 10px; padding: 14px;
-      border: 1px dashed #c8d9ca; border-radius: 12px; background: #f5f8f4;
+      border: 1px dashed var(--control-line); border-radius: 10px; background: var(--field);
     }
     .day-title { gap: 8px; margin: 19px 2px 9px; flex-wrap: wrap; }
     .day-title h2 { font-size: 1.25rem; }
     .day-time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
     .unit-input { display: flex; align-items: center; gap: 8px; }
     input[type="number"], select {
-      width: 100%; min-width: 0; min-height: 44px; padding: 7px 9px; border: 1px solid #c8d7ca;
-      border-radius: 9px; background: #f7f9f6; color: var(--ink); font-size: 1rem;
+      width: 100%; min-width: 0; min-height: 44px; padding: 7px 9px; border: 1px solid var(--control-line);
+      border-radius: 9px; background: var(--field); color: var(--ink); font-size: 1rem;
       font-variant-numeric: tabular-nums;
     }
     input[type="number"] { appearance: textfield; }
+    input::placeholder { color: #929ba9; opacity: 1; }
     input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-    input[aria-invalid="true"] { border-color: #b34738; }
-    select { width: 76px; background: #fff; }
+    input[aria-invalid="true"] { border-color: var(--error); }
+    select { width: 76px; }
     .unit { color: var(--muted); font-size: .875rem; white-space: nowrap; }
     .weight-entry { width: min(46%, 180px); }
     .workouts { padding-bottom: 8px; }
@@ -123,8 +146,8 @@
     details[open] .chevron { transform: rotate(225deg); margin-bottom: -4px; }
     .group-count { font-size: .875rem; color: var(--muted); white-space: nowrap; }
     .exercise-demo {
-      padding: 10px 12px 2px; margin: 0 0 14px; border-left: 3px solid #a5be65;
-      border-radius: 8px; background: #f3f7ef;
+      padding: 10px 12px 2px; margin: 0 0 14px; border-left: 3px solid var(--accent);
+      border-radius: 8px; background: var(--surface-raised);
     }
     .exercise-demo p { color: var(--muted); font-size: .9375rem; line-height: 1.6; }
     .demo-link {
@@ -136,13 +159,13 @@
     .set-grid > span:nth-child(3n + 1) { white-space: nowrap; }
     .copy-weight {
       padding: 6px 10px; min-height: 38px; margin: 0 0 12px 64px; border: 1px solid var(--line);
-      border-radius: 9px; color: var(--accent); background: white; font-size: .875rem;
+      border-radius: 9px; color: var(--accent); background: var(--field); font-size: .875rem;
     }
-    .copy-weight:hover:not(:disabled) { background: var(--background); }
+    .copy-weight:hover:not(:disabled) { border-color: var(--accent); }
     .cardio-fields { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
     .cardio-fields label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 600; }
     .saved { color: var(--muted); font-size: .875rem; line-height: 1.5; min-height: 21px; margin: 2px 3px; }
-    .saved[data-error="true"] { color: #9b3127; }
+    .saved[data-error="true"] { color: var(--error); }
     .privacy { color: var(--muted); margin: 5px 3px 0; font-size: .875rem; line-height: 1.5; }
     @media (max-width: 370px) {
       .wrap { width: calc(100% - 24px); }
@@ -471,9 +494,12 @@
       const yAt = weight => bottom - plotHeight * ((weight - min) / (max - min));
       trendPositions = trendSeries.map(week => ({ x: xAt(week.start), y: yAt(week.weight), key: dateKey(week.start) }));
 
+      const theme = getComputedStyle(trendCanvas);
+      const accent = theme.getPropertyValue("--accent");
+      const surface = theme.getPropertyValue("--surface");
       ctx.font = "11px system-ui, sans-serif";
-      ctx.strokeStyle = "#dce7dd";
-      ctx.fillStyle = "#50665b";
+      ctx.strokeStyle = theme.getPropertyValue("--line");
+      ctx.fillStyle = theme.getPropertyValue("--muted");
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       for (let i = 0; i < 4; i += 1) {
@@ -507,11 +533,11 @@
         area.lineTo(trendPositions[0].x, bottom);
         area.closePath();
         const gradient = ctx.createLinearGradient(0, top, 0, bottom);
-        gradient.addColorStop(0, "#8dc3a27a");
-        gradient.addColorStop(1, "#8dc3a211");
+        gradient.addColorStop(0, "#ffbf6347");
+        gradient.addColorStop(1, "#ffbf6306");
         ctx.fillStyle = gradient;
         ctx.fill(area);
-        ctx.strokeStyle = "#286549";
+        ctx.strokeStyle = accent;
         ctx.lineWidth = 2.5;
         ctx.lineJoin = "round";
         ctx.stroke(trace);
@@ -520,8 +546,8 @@
         const selected = point.key === trendSelection;
         ctx.beginPath();
         ctx.arc(point.x, point.y, selected ? 5 : 3, 0, Math.PI * 2);
-        ctx.fillStyle = selected ? "#286549" : "#fff";
-        ctx.strokeStyle = selected ? "#fff" : "#286549";
+        ctx.fillStyle = selected ? accent : surface;
+        ctx.strokeStyle = selected ? surface : accent;
         ctx.lineWidth = selected ? 2 : 1.5;
         ctx.fill();
         ctx.stroke();
