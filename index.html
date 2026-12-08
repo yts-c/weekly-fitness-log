@@ -10,7 +10,7 @@
     :root {
       color-scheme: light;
       --surface: #fff;
-      --background: #eef2eb;
+      --background: #edf3ee;
       --ink: #1c3128;
       --muted: #50665b;
       --line: #dbe5da;
@@ -25,12 +25,12 @@
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     button:disabled { cursor: default; opacity: .48; }
-    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible {
       outline: 2px solid #357552;
       outline-offset: 3px;
     }
     .wrap { width: min(100% - 32px, 686px); margin: auto; }
-    .top { padding: 26px 0 22px; background: var(--forest); color: white; }
+    .top { padding: 26px 0 22px; background: linear-gradient(140deg, #122f25, #245441); color: white; }
     .topbar, .section-head, .day-title, .card-line, .workout-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
@@ -47,11 +47,14 @@
     .file-status:not(:empty) { margin-top: 12px; }
     .file-status[data-error="true"] { color: #ffd2c7; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; gap: 10px; }
-    .stats div { padding: 10px 14px; border: 1px solid #436458; border-radius: 13px; }
+    .stats div { padding: 10px 14px; border: 1px solid #5e7e6f; border-radius: 15px; background: #ffffff0b; }
     .stat-label { display: block; font-size: .875rem; color: #e0ece2; }
     .number { display: block; margin-top: 3px; font-size: 1.55rem; color: var(--lime); font-weight: 700; font-variant-numeric: tabular-nums; }
     main { padding: 16px 0 max(28px, env(safe-area-inset-bottom)); }
-    .card { padding: 16px; margin-bottom: 12px; border-radius: var(--radius); background: var(--surface); }
+    .card {
+      padding: 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: 0 2px 6px #1c312808;
+    }
     .week-heading { text-align: center; flex: 1; min-width: 0; }
     .week-heading h2 { font-variant-numeric: tabular-nums; font-size: clamp(.93rem, 4.2vw, 1.13rem); }
     .week-button {
@@ -66,11 +69,31 @@
       display: grid; justify-items: center; gap: 3px; padding: 7px 0 5px; min-height: 62px;
       min-width: 0; border-radius: 11px; border: 1px solid var(--line); background: #f7f9f5; color: var(--ink);
     }
-    .day-button[aria-pressed="true"] { background: var(--lime); border-color: #a5be65; }
+    .day-button[aria-pressed="true"] { background: var(--lime); border-color: #92ad55; box-shadow: inset 0 0 0 1px #92ad55; }
     .day-week { font-size: .875rem; color: var(--muted); }
     .day-number { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .log-mark { width: 5px; height: 5px; border-radius: 50%; display: block; }
     .day-button[data-logged="true"] .log-mark { background: #31724e; }
+    .trend-card { padding-bottom: 13px; }
+    .trend-card .section-head { gap: 8px; }
+    .trend-range { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 11px; background: #eef4ef; }
+    .trend-range[hidden] { display: none; }
+    .trend-range button {
+      min-height: 40px; padding: 5px 9px; border: 0; border-radius: 8px;
+      color: var(--muted); font-size: .875rem; background: transparent; white-space: nowrap;
+    }
+    .trend-range button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+    .trend-reading {
+      display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap;
+      gap: 3px 12px; margin-top: 7px; font-variant-numeric: tabular-nums;
+    }
+    .trend-value { font-size: 1.4rem; color: var(--accent); }
+    .trend-meta { flex: 1; text-align: right; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+    .trend-canvas { display: block; width: 100%; height: 154px; margin-top: 4px; cursor: crosshair; border-radius: 5px; }
+    .trend-empty {
+      margin-top: 10px; padding: 14px;
+      border: 1px dashed #c8d9ca; border-radius: 12px; background: #f5f8f4;
+    }
     .day-title { gap: 8px; margin: 19px 2px 9px; flex-wrap: wrap; }
     .day-title h2 { font-size: 1.25rem; }
     .day-time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
@@ -159,6 +182,27 @@
         <button class="week-button" id="next" type="button" aria-label="下一周">下周</button>
       </div>
       <div class="week-days" id="days" role="group" aria-label="选择记录日期"></div>
+    </section>
+    <section class="card trend-card" aria-labelledby="trend-title">
+      <div class="section-head">
+        <h2 id="trend-title">体重趋势</h2>
+        <div class="trend-range" id="trend-range" role="group" aria-label="体重趋势范围" hidden>
+          <button type="button" data-weeks="4" aria-pressed="true">4 周</button>
+          <button type="button" data-weeks="12" aria-pressed="false">12 周</button>
+          <button type="button" data-weeks="0" aria-pressed="false">全部</button>
+        </div>
+      </div>
+      <p class="fine trend-empty" id="trend-empty">填一次体重就会出现第一个点。图上的点代表当周已记录体重的平均值。</p>
+      <div id="trend-content" hidden>
+        <div class="trend-reading" aria-live="polite">
+          <strong class="trend-value" id="trend-value"></strong>
+          <p class="trend-meta" id="trend-date"></p>
+        </div>
+        <canvas class="trend-canvas" id="trend-canvas" tabindex="0" aria-label="每周平均体重趋势图，可点选数据点，或用左右方向键切换周次">
+          每周平均体重趋势图
+        </canvas>
+        <p class="fine" id="trend-change"></p>
+      </div>
     </section>
     <section id="day-log" aria-labelledby="day-heading"></section>
     <p class="saved" id="save-status" role="status">输入后自动保存</p>
@@ -286,6 +330,19 @@
     let currentDate = new Date();
     let storageError = false;
     let logs = {};
+    const trendRange = document.querySelector("#trend-range");
+    const trendEmpty = document.querySelector("#trend-empty");
+    const trendContent = document.querySelector("#trend-content");
+    const trendCanvas = document.querySelector("#trend-canvas");
+    const trendValue = document.querySelector("#trend-value");
+    const trendDate = document.querySelector("#trend-date");
+    const trendChange = document.querySelector("#trend-change");
+    const axisNumber = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1, notation: "compact" });
+    let trendRangeWeeks = 4;
+    let trendSeries = [];
+    let trendStart;
+    let trendSelection;
+    let trendPositions = [];
 
     try {
       const stored = localStorage.getItem(storageKey);
@@ -319,6 +376,186 @@
     function numeric(value) {
       return typeof value === "number" && Number.isFinite(value) ? value : "";
     }
+
+    function weeklyWeights() {
+      const weeks = new Map();
+      for (const [key, log] of Object.entries(logs)) {
+        const weight = numeric(log?.weight);
+        if (weight === "" || weight < 1) continue;
+        const date = new Date(key + "T12:00:00");
+        if (dateKey(date) !== key) continue;
+        const start = weekStart(date);
+        const week = dateKey(start);
+        const average = weeks.get(week) || { start, weight: 0, count: 0 };
+        average.count += 1;
+        average.weight += (weight - average.weight) / average.count;
+        weeks.set(week, average);
+      }
+      return [...weeks.values()].sort((a, b) => a.start - b.start);
+    }
+
+    function chartDate(date) {
+      return (date.getMonth() + 1) + "/" + date.getDate();
+    }
+
+    function calendarDay(date) {
+      return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+    }
+
+    function updateTrend() {
+      const weeks = weeklyWeights();
+      const latest = weeks.at(-1);
+      trendRange.hidden = !latest;
+      trendEmpty.hidden = Boolean(latest);
+      trendContent.hidden = !latest;
+      if (!latest) {
+        trendSeries = [];
+        trendPositions = [];
+        trendSelection = undefined;
+        return;
+      }
+
+      const previousLatest = trendSeries.at(-1);
+      const followsLatest = previousLatest && dateKey(previousLatest.start) === trendSelection;
+      trendStart = trendRangeWeeks ? moveDays(latest.start, -7 * (trendRangeWeeks - 1)) : weeks[0].start;
+      trendSeries = weeks.filter(week => week.start >= trendStart);
+      if (followsLatest || !trendSeries.some(week => dateKey(week.start) === trendSelection)) trendSelection = dateKey(latest.start);
+      const difference = latest.weight - trendSeries[0].weight;
+      const roundedDifference = Math.round(difference * 10) / 10;
+      const sign = roundedDifference < 0 ? "−" : roundedDifference > 0 ? "+" : "";
+      trendChange.textContent = trendSeries.length > 1
+        ? "区间变化 " + sign + Math.abs(roundedDifference).toFixed(1) + " kg"
+        : "记录另一周的体重后即可看到变化。";
+      showTrendWeek();
+    }
+
+    function showTrendWeek() {
+      const selected = trendSeries.find(week => dateKey(week.start) === trendSelection);
+      if (!selected) return;
+      const end = moveDays(selected.start, 6);
+      trendValue.textContent = selected.weight.toFixed(1) + " kg";
+      trendDate.textContent = chartDate(selected.start) + "–" + chartDate(end) + " 周均 · " + selected.count + " 次记录";
+      drawTrend();
+    }
+
+    function drawTrend() {
+      if (trendContent.hidden) return;
+      const width = trendCanvas.clientWidth;
+      const height = trendCanvas.clientHeight;
+      const ctx = trendCanvas.getContext("2d");
+      if (!width || !height || !ctx) return;
+      const scale = window.devicePixelRatio || 1;
+      trendCanvas.width = Math.round(width * scale);
+      trendCanvas.height = Math.round(height * scale);
+      ctx.scale(trendCanvas.width / width, trendCanvas.height / height);
+
+      const left = 44;
+      const right = width - 19;
+      const top = 13;
+      const bottom = height - 26;
+      const plotWidth = right - left;
+      const plotHeight = bottom - top;
+      const first = calendarDay(trendStart);
+      const span = calendarDay(trendSeries.at(-1).start) - first;
+      const xAt = date => left + plotWidth * (span ? (calendarDay(date) - first) / span : 0.5);
+
+      let min = Infinity;
+      let max = -Infinity;
+      for (const week of trendSeries) {
+        min = Math.min(min, week.weight);
+        max = Math.max(max, week.weight);
+      }
+      const padding = Math.max(0.6, (max - min) * 0.18, max * 0.00001);
+      min = Math.max(0, min - padding);
+      max = Math.min(Number.MAX_VALUE, max + padding);
+      const yAt = weight => bottom - plotHeight * ((weight - min) / (max - min));
+      trendPositions = trendSeries.map(week => ({ x: xAt(week.start), y: yAt(week.weight), key: dateKey(week.start) }));
+
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.strokeStyle = "#dce7dd";
+      ctx.fillStyle = "#50665b";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i < 4; i += 1) {
+        const y = bottom - plotHeight * i / 3;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+        ctx.fillText(axisNumber.format(min + (max - min) * (i / 3)), left - 7, y);
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const weekSpan = span / 7;
+      const tickCount = Math.min(4, weekSpan + 1);
+      for (let i = 0; i < tickCount; i += 1) {
+        const step = tickCount > 1 ? Math.round(i * weekSpan / (tickCount - 1)) : 0;
+        const date = moveDays(trendStart, step * 7);
+        const label = weekSpan >= 52 ? date.getFullYear() + "/" + (date.getMonth() + 1) : chartDate(date);
+        const tickX = xAt(date);
+        const halfLabel = ctx.measureText(label).width / 2;
+        ctx.fillText(label, Math.max(halfLabel, Math.min(width - halfLabel, tickX)), bottom + 8);
+      }
+
+      if (trendPositions.length > 1) {
+        const trace = new Path2D();
+        trace.moveTo(trendPositions[0].x, trendPositions[0].y);
+        for (const point of trendPositions.slice(1)) trace.lineTo(point.x, point.y);
+        const area = new Path2D(trace);
+        area.lineTo(trendPositions.at(-1).x, bottom);
+        area.lineTo(trendPositions[0].x, bottom);
+        area.closePath();
+        const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+        gradient.addColorStop(0, "#8dc3a27a");
+        gradient.addColorStop(1, "#8dc3a211");
+        ctx.fillStyle = gradient;
+        ctx.fill(area);
+        ctx.strokeStyle = "#286549";
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = "round";
+        ctx.stroke(trace);
+      }
+      for (const point of trendPositions) {
+        const selected = point.key === trendSelection;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, selected ? 5 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = selected ? "#286549" : "#fff";
+        ctx.strokeStyle = selected ? "#fff" : "#286549";
+        ctx.lineWidth = selected ? 2 : 1.5;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    trendRange.addEventListener("click", event => {
+      const button = event.target.closest("[data-weeks]");
+      if (!button) return;
+      trendRangeWeeks = Number(button.dataset.weeks);
+      for (const item of trendRange.querySelectorAll("button")) item.setAttribute("aria-pressed", String(item === button));
+      trendSelection = undefined;
+      updateTrend();
+    });
+
+    trendCanvas.addEventListener("click", event => {
+      if (!trendPositions.length) return;
+      const x = event.clientX - trendCanvas.getBoundingClientRect().left;
+      const nearest = trendPositions.reduce((best, point) => Math.abs(point.x - x) < Math.abs(best.x - x) ? point : best);
+      trendSelection = nearest.key;
+      showTrendWeek();
+    });
+
+    trendCanvas.addEventListener("keydown", event => {
+      if (!trendPositions.length || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const selectedIndex = trendPositions.findIndex(point => point.key === trendSelection);
+      const next = selectedIndex + (event.key === "ArrowLeft" ? -1 : 1);
+      const point = trendPositions[Math.max(0, Math.min(trendPositions.length - 1, next))];
+      trendSelection = point.key;
+      showTrendWeek();
+    });
+
+    new ResizeObserver(drawTrend).observe(trendCanvas);
 
     function hasSet(set) {
       return numeric(set?.load) !== "" || numeric(set?.reps) !== "";
@@ -451,6 +688,7 @@
       renderWeek();
       renderDay();
       updateSummary();
+      updateTrend();
       if (storageError) status("无法读取浏览器中的记录。本页关闭前请先导出新记录。", true);
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
@@ -487,6 +725,7 @@
         if (input.dataset.key === "slope") log.slopeUnit = dayLog.querySelector("select").value;
       }
       save();
+      if (input.dataset.key === "weight") updateTrend();
     });
 
     dayLog.addEventListener("change", event => {
