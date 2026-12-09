@@ -24,6 +24,7 @@
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body { margin: 0; background: var(--background); color: var(--ink); }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
@@ -34,7 +35,7 @@
     }
     .wrap { width: min(100% - 32px, 686px); margin: auto; }
     .top {
-      padding: 28px 0 12px;
+      display: grid; align-items: center; min-height: 124px; padding: 18px 0 24px;
       background-color: #121518;
       background-image:
         linear-gradient(0deg, var(--background), #0b0e12a8 31%, #0b0e121c 65%, #0b0e1266),
@@ -62,18 +63,40 @@
     .file-status { font-size: .875rem; line-height: 1.55; color: var(--accent); }
     .file-status:not(:empty) { margin-top: 12px; }
     .file-status[data-error="true"] { color: var(--error); }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(52px, 14vw, 95px); gap: 10px; }
-    .stats div {
-      padding: 12px 14px; border: 1px solid #f4f5f735; border-radius: 13px;
-      background: #11151bdf; box-shadow: 0 12px 22px #0003;
-    }
-    .stat-label { display: block; font-size: .875rem; color: var(--muted); }
-    .number { display: block; margin-top: 3px; font-size: 1.55rem; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
-    main { padding: 8px 0 max(28px, env(safe-area-inset-bottom)); }
+    main { padding: 4px 0 calc(84px + env(safe-area-inset-bottom)); }
     .card {
       padding: 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius);
       background: var(--surface); box-shadow: 0 8px 24px #0003;
     }
+    .view-nav {
+      position: fixed; z-index: 5; inset: auto 0 0; padding: 7px 0 calc(7px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line); background: #0e1218;
+    }
+    .view-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .view-tabs button {
+      min-height: 46px; border: 1px solid transparent; border-radius: 10px; background: transparent;
+      color: var(--muted); font-weight: 600;
+    }
+    .view-tabs button[aria-pressed="true"] {
+      border-color: #775732; background: #332519; color: var(--accent);
+    }
+    .phase-nav {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+      position: sticky; top: 5px; z-index: 2; margin-bottom: 12px; padding: 4px;
+      border: 1px solid var(--line); border-radius: 11px; background: var(--background);
+    }
+    .phase-nav button {
+      min-height: 43px; min-width: 0; padding: 4px 0; border: 0; border-radius: 7px;
+      color: var(--muted); font-size: .875rem; white-space: nowrap; background: transparent;
+    }
+    .phase-nav button[aria-pressed="true"] {
+      background: var(--accent); color: var(--accent-ink); font-weight: 700;
+    }
+    .training-progress { margin: 0 2px 10px; }
+    .training-progress strong { margin-left: 5px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .weight-average { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .weight-average strong, .inline-kcal { color: var(--accent); font-variant-numeric: tabular-nums; }
+    a[href="#weight"] { color: var(--accent); text-underline-offset: 3px; }
     .week-heading { text-align: center; flex: 1; min-width: 0; }
     .week-heading h2 { font-variant-numeric: tabular-nums; font-size: clamp(.93rem, 4.2vw, 1.13rem); }
     .week-button {
@@ -83,9 +106,9 @@
     .week-button:hover { border-color: var(--accent); }
     .current-week { padding: 0 8px; margin: 3px auto 0; min-height: 28px; font-size: .875rem; color: var(--accent); border: 0; background: transparent; }
     .current-week:hover { text-decoration: underline; }
-    .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+    .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
     .day-button {
-      display: grid; justify-items: center; gap: 3px; padding: 7px 0 5px; min-height: 62px;
+      display: grid; justify-items: center; gap: 2px; padding: 6px 0 4px; min-height: 54px;
       min-width: 0; border-radius: 8px; border: 1px solid var(--line); background: var(--field); color: var(--ink);
     }
     .day-button:hover { border-color: var(--accent); }
@@ -99,7 +122,6 @@
     .trend-card { padding-bottom: 13px; }
     .trend-card .section-head { gap: 8px; }
     .trend-range { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 10px; background: var(--field); }
-    .trend-range[hidden] { display: none; }
     .trend-range button {
       min-height: 40px; padding: 5px 9px; border: 0; border-radius: 8px;
       color: var(--muted); font-size: .875rem; background: transparent; white-space: nowrap;
@@ -116,7 +138,7 @@
       margin-top: 10px; padding: 14px;
       border: 1px dashed var(--control-line); border-radius: 10px; background: var(--field);
     }
-    .day-title { gap: 8px; margin: 19px 2px 9px; flex-wrap: wrap; }
+    .day-title { gap: 8px; margin: 14px 2px 5px; flex-wrap: wrap; }
     .day-title h2 { font-size: 1.25rem; }
     .day-time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
     .unit-input { display: flex; align-items: center; gap: 8px; }
@@ -132,10 +154,8 @@
     select { width: 76px; }
     .unit { color: var(--muted); font-size: .875rem; white-space: nowrap; }
     .weight-entry { width: min(46%, 180px); }
-    .guide-card { padding-top: 0; padding-bottom: 0; }
-    .guide-card > summary { min-height: 54px; }
-    .guide-title { margin-right: auto; color: var(--ink); font-size: 1.1rem; font-weight: 700; }
-    .guide-card[open] > summary { border-bottom: 1px solid var(--line); }
+    .guide-card { padding-bottom: 2px; }
+    .guide-card > .section-head { padding-bottom: 9px; border-bottom: 1px solid var(--line); }
     .guide-steps { list-style: none; margin: 0; padding: 0; }
     .guide-steps li { padding: 10px 0; border-bottom: 1px solid var(--line); }
     .guide-step-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 3px; }
@@ -216,10 +236,6 @@
         </div>
       </div>
       <p class="file-status" id="file-status" role="status"></p>
-      <div class="stats">
-        <div><span class="stat-label" id="weight-label">本周平均体重</span><strong class="number" id="average" aria-labelledby="weight-label">— kg</strong></div>
-        <div><span class="stat-label" id="workouts-label">本周已记录训练</span><strong class="number" id="workout-count" aria-labelledby="workouts-label">0 / 5</strong></div>
-      </div>
     </div>
   </header>
   <main class="wrap">
@@ -228,38 +244,64 @@
         <button class="week-button" id="previous" type="button" aria-label="上一周">上周</button>
         <div class="week-heading">
           <h2 id="week-range"></h2>
-          <button class="current-week" id="current" type="button">回到本周</button>
+          <button class="current-week" id="current" type="button" hidden>回到本周</button>
         </div>
         <button class="week-button" id="next" type="button" aria-label="下一周">下周</button>
       </div>
       <div class="week-days" id="days" role="group" aria-label="选择记录日期"></div>
     </section>
-    <section class="card trend-card" aria-labelledby="trend-title">
-      <div class="section-head">
-        <h2 id="trend-title">体重趋势</h2>
-        <div class="trend-range" id="trend-range" role="group" aria-label="体重趋势范围" hidden>
-          <button type="button" data-weeks="4" aria-pressed="true">4 周</button>
-          <button type="button" data-weeks="12" aria-pressed="false">12 周</button>
-          <button type="button" data-weeks="0" aria-pressed="false">全部</button>
-        </div>
-      </div>
-      <p class="fine trend-empty" id="trend-empty">填一次体重就会出现第一个点。图上的点代表当周已记录体重的平均值。</p>
-      <div id="trend-content" hidden>
-        <div class="trend-reading" aria-live="polite">
-          <strong class="trend-value" id="trend-value"></strong>
-          <p class="trend-meta" id="trend-date"></p>
-        </div>
-        <canvas class="trend-canvas" id="trend-canvas" tabindex="0" aria-label="每周平均体重趋势图，可点选数据点，或用左右方向键切换周次">
-          每周平均体重趋势图
-        </canvas>
-        <p class="fine" id="trend-change"></p>
-      </div>
+    <section id="training-view" data-view-panel="training" aria-labelledby="view-training">
+      <section id="day-log" aria-labelledby="day-heading"></section>
     </section>
-    <section id="day-log" aria-labelledby="day-heading"></section>
-    <p class="saved" id="save-status" role="status">输入后自动保存</p>
-    <p class="privacy">记录保存在当前浏览器。换设备时，先导出 CSV，再在新设备上导入。</p>
+    <section id="weight-view" data-view-panel="weight" aria-labelledby="view-weight" hidden>
+      <section class="card">
+        <div class="card-line">
+          <h2><label for="weight">当日体重</label></h2>
+          <div class="unit-input weight-entry">
+            <input id="weight" type="number" min="1" step="any" inputmode="decimal" data-key="weight" placeholder="—" aria-describedby="kg-unit">
+            <span class="unit" id="kg-unit">kg</span>
+          </div>
+        </div>
+        <p class="card-line fine weight-average">
+          <span id="weight-label">本周平均体重</span><strong id="average" aria-labelledby="weight-label">— kg</strong>
+        </p>
+      </section>
+      <section class="card trend-card" aria-labelledby="trend-title">
+        <div class="section-head">
+          <h2 id="trend-title">体重趋势</h2>
+          <div class="trend-range" id="trend-range" role="group" aria-label="体重趋势范围" hidden>
+            <button type="button" data-weeks="4" aria-pressed="true">4 周</button>
+            <button type="button" data-weeks="12" aria-pressed="false">12 周</button>
+            <button type="button" data-weeks="0" aria-pressed="false">全部</button>
+          </div>
+        </div>
+        <p class="fine trend-empty" id="trend-empty">填一次体重就会出现第一个点。图上的点代表当周已记录体重的平均值。</p>
+        <div id="trend-content" hidden>
+          <div class="trend-reading" aria-live="polite">
+            <strong class="trend-value" id="trend-value"></strong>
+            <p class="trend-meta" id="trend-date"></p>
+          </div>
+          <canvas class="trend-canvas" id="trend-canvas" tabindex="0" aria-label="每周平均体重趋势图，可点选数据点，或用左右方向键切换周次">
+            每周平均体重趋势图
+          </canvas>
+          <p class="fine" id="trend-change"></p>
+        </div>
+      </section>
+    </section>
+    <section id="meal-view" data-view-panel="meal" aria-labelledby="view-meal" hidden></section>
+    <div id="record-meta">
+      <p class="saved" id="save-status" role="status">输入后自动保存</p>
+      <p class="privacy">记录保存在当前浏览器。换设备时，先导出 CSV，再在新设备上导入。</p>
+    </div>
     <noscript>请在支持 JavaScript 的浏览器中打开训练记录。</noscript>
   </main>
+  <nav class="view-nav" id="view-nav" aria-label="主要页面">
+    <div class="wrap view-tabs">
+      <button id="view-training" type="button" data-view="training" aria-controls="training-view" aria-pressed="true">训练</button>
+      <button id="view-weight" type="button" data-view="weight" aria-controls="weight-view" aria-pressed="false">体重</button>
+      <button id="view-meal" type="button" data-view="meal" aria-controls="meal-view" aria-pressed="false">饮食</button>
+    </div>
+  </nav>
   <script>
     "use strict";
 
@@ -415,14 +457,23 @@
     const legacyCsvColumns = ["日期", "类型", "体重（kg）", "动作", "组次", "重量（kg）", "次数", "爬坡坡度", "坡度单位", "爬坡时长（分钟）"];
     const csvColumns = [...legacyCsvColumns, "力量用时（分钟）", "爬坡速度（km/h）"];
     const storageKey = "weekly-fitness-log-v1";
+    const phases = [["warmup", "热身"], ["strength", "力量"], ["cardio", "爬坡"], ["cooldown", "放松"], ["energy", "消耗"]];
+    const main = document.querySelector("main");
     const days = document.querySelector("#days");
     const dayLog = document.querySelector("#day-log");
+    const weightInput = document.querySelector("#weight");
+    const mealView = document.querySelector("#meal-view");
+    const viewNav = document.querySelector("#view-nav");
+    const viewPanels = main.querySelectorAll("[data-view-panel]");
+    const recordMeta = document.querySelector("#record-meta");
     const saveStatus = document.querySelector("#save-status");
     const exportButton = document.querySelector("#export");
     const importButton = document.querySelector("#import");
     const importFile = document.querySelector("#import-file");
     const fileStatus = document.querySelector("#file-status");
     let currentDate = new Date();
+    let currentView = "training";
+    let currentPhase = "strength";
     let storageError = false;
     let logs = {};
     const trendRange = document.querySelector("#trend-range");
@@ -680,7 +731,7 @@
       try {
         if (storageError) throw new Error("Existing storage unavailable");
         localStorage.setItem(storageKey, JSON.stringify(logs));
-        if (dayLog.querySelector('[aria-invalid="true"]')) status("请检查标红的数字，该项尚未保存。", true);
+        if (main.querySelector('[aria-invalid="true"]')) status("请检查标红的数字，该项尚未保存。", true);
         else status("已自动保存");
       } catch {
         status("浏览器未能保存记录，本页关闭前请先导出 CSV。", true);
@@ -746,9 +797,16 @@
       document.querySelector("#strength-kcal").textContent = displayKcal(strengthKcal);
       document.querySelector("#walking-kcal").textContent = displayKcal(walkingKcal);
       document.querySelector("#total-kcal").textContent = displayKcal(total);
+      const strengthInline = document.querySelector("#strength-inline");
+      const walkingInline = document.querySelector("#walking-inline");
+      strengthInline.hidden = strengthKcal === null;
+      walkingInline.hidden = walkingKcal === null;
+      strengthInline.textContent = "力量消耗 " + displayKcal(strengthKcal);
+      walkingInline.textContent = "爬坡消耗 " + displayKcal(walkingKcal);
       document.querySelector("#energy-weight").textContent = body
         ? "估算体重 " + body.kg.toFixed(1) + " kg" + (body.date === date ? "（当天）" : "（" + body.date + " 记录）")
         : "填一次体重后即可估算，之后可沿用最近一次记录。";
+      document.querySelector("#energy-weight-link").hidden = Boolean(body);
       document.querySelector("#strength-energy-note").textContent = strength.groups
         ? "已填完 " + strength.groups + " 组 · " + (strength.estimated ? "估算用时 " : "实际用时 ") + strength.minutes.toFixed(1) + " 分钟"
         : "填完一组的重量和次数即可开始估算，自重填 0 kg。";
@@ -765,7 +823,8 @@
         '<div><span class="energy-label" id="strength-energy-label">力量训练</span><strong class="energy-value" id="strength-kcal" aria-labelledby="strength-energy-label">—</strong></div>' +
         '<div><span class="energy-label" id="walking-energy-label">爬坡走</span><strong class="energy-value" id="walking-kcal" aria-labelledby="walking-energy-label">—</strong></div>' +
         '<div><span class="energy-label" id="total-energy-label">当前合计</span><strong class="energy-value" id="total-kcal" aria-labelledby="total-energy-label">—</strong></div></div>' +
-        '<p class="fine" id="energy-weight"></p><details class="energy-method"><summary>估算依据</summary>' +
+        '<p class="fine" id="energy-weight"></p><p class="fine" id="energy-weight-link" hidden><a href="#weight" data-open-weight>记录体重</a></p>' +
+        '<details class="energy-method"><summary>估算依据</summary>' +
         '<p class="fine">显示高于静息的活动热量。力量以中等强度估算，填入实测用时可替代默认的每次 3 秒、组间 90 秒。动作负重用于确认组次。</p>' +
         '<p class="fine">爬坡按步行公式估算，常用速度约 3–6 km/h。扶扶手、步态和实际强度会影响结果。</p>' +
         '<p class="fine"><a href="https://pacompendium.com/conditioning-exercise/" target="_blank" rel="noopener noreferrer">力量训练参考</a> · ' +
@@ -795,6 +854,7 @@
       const end = moveDays(start, 6);
       document.querySelector("#week-range").textContent = formatDate(start) + " – " +
         (start.getFullYear() === end.getFullYear() ? (end.getMonth() + 1) + "." + end.getDate() : formatDate(end));
+      document.querySelector("#current").hidden = dateKey(start) === dateKey(weekStart(new Date()));
       days.replaceChildren();
       for (let offset = 0; offset < 7; offset += 1) {
         const date = moveDays(start, offset);
@@ -830,8 +890,8 @@
         '" aria-label="' + name + '第' + (set + 1) + '组次数' + (unilateral.has(name) ? '，每侧' : '') +
         '" value="' + numeric(sets[set]?.reps) + '">'
       ).join("");
-      return '<details data-exercise="' + index + '"' + (index === 0 ? ' open' : '') +
-        '><summary><strong>' + name + '</strong><span class="group-count">' + count +
+      return '<details name="strength-exercises" data-exercise="' + index +
+        '"><summary><strong>' + name + '</strong><span class="group-count">' + count +
         '/4 组</span><span class="chevron" aria-hidden="true"></span></summary>' +
         demoMarkup +
         '<div class="set-grid"><span>组次</span><span>重量（kg）</span><span>次数' +
@@ -840,10 +900,10 @@
         (numeric(sets[0]?.load) === "" ? ' disabled' : '') + '>将第 1 组重量填入空白组</button></details>';
     }
 
-    function guideMarkup(id, title, summary, contents, expanded = false) {
-      return '<details class="card guide-card" id="' + id + '"' + (expanded ? ' open' : '') +
-        '><summary><span class="guide-title">' + title + '</span><span class="fine">' + summary +
-        '</span><span class="chevron" aria-hidden="true"></span></summary>' + contents + '</details>';
+    function guideMarkup(id, title, summary, contents) {
+      return '<section class="card guide-card" id="' + id + '" aria-labelledby="' + id + '-title">' +
+        '<div class="section-head"><h2 id="' + id + '-title">' + title + '</h2><span class="fine">' + summary +
+        '</span></div>' + contents + '</section>';
     }
 
     function routineMarkup(steps) {
@@ -880,31 +940,21 @@
         '<dl class="meal-list">' + meals + '</dl><div class="guide-foot meal-notes">' +
         '<p class="fine">午晚餐可先装约半盘蔬菜，余下搭配主食和鱼、禽、瘦肉或豆制品。饮料优先选水或无糖茶。</p>' +
         snack + '<p class="fine"><a href="https://www.nhc.gov.cn/cms-search/downFiles/cbd48e38de3d4b8bb3e2093c9fbd43a5.pdf#page=8" ' +
-        'target="_blank" rel="noopener noreferrer">国家卫健委食养指南</a></p></div>', !trainingDay);
+        'target="_blank" rel="noopener noreferrer">国家卫健委食养指南</a></p></div>');
     }
 
-    function renderDay() {
-      const session = plan[currentDate.getDay()];
-      const log = logs[dateKey(currentDate)] || {};
-      const title = "周" + weekdays[currentDate.getDay()] + " · " + (session?.focus || "休息");
-      dayLog.innerHTML = '<div class="day-title"><h2 id="day-heading">' + title + '</h2>' +
-        (session?.time ? '<span class="day-time">' + session.time + '</span>' : '') + '</div>' +
-        '<section class="card card-line"><h2><label for="weight">体重</label></h2>' +
-        '<div class="unit-input weight-entry"><input id="weight" type="number" min="1" step="any" inputmode="decimal" ' +
-        'data-key="weight" placeholder="—" aria-describedby="kg-unit" value="' + numeric(log.weight) + '">' +
-        '<span class="unit" id="kg-unit">kg</span></div></section>' +
-        mealsMarkup(currentDate.getDay(), Boolean(session));
-      if (!session) return;
-      dayLog.insertAdjacentHTML("beforeend",
-        energyMarkup() + warmupMarkup(session) +
-        '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
+    function strengthMarkup(session, log) {
+      return '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
         '<span class="fine">每个动作 4 组 × 8–12 次</span></div>' +
         '<div class="logged-duration"><div class="card-line"><label for="strength-minutes">力量实际用时（选填）</label>' +
         '<div class="unit-input weight-entry"><input id="strength-minutes" type="number" min="1" step="any" inputmode="decimal" data-key="strengthMinutes" ' +
         'placeholder="—" aria-describedby="strength-duration-unit" value="' + numeric(log.strengthMinutes) + '"><span class="unit" id="strength-duration-unit">分钟</span></div></div>' +
-        '<p class="fine" id="strength-energy-note"></p></div>' +
-        session.exercises.map((name, i) => exerciseMarkup(name, i, log.exercises?.[i])).join("") +
-        '</section><section class="card"><div class="section-head"><h2>跑步机爬坡</h2>' +
+        '<p class="fine" id="strength-energy-note"></p><p class="fine inline-kcal" id="strength-inline" hidden></p></div>' +
+        session.exercises.map((name, i) => exerciseMarkup(name, i, log.exercises?.[i])).join("") + '</section>';
+    }
+
+    function cardioMarkup(session, log) {
+      return '<section class="card"><div class="section-head"><h2>跑步机爬坡</h2>' +
         '<span class="fine">计划 ' + session.target + '</span></div><div class="cardio-fields">' +
         '<div><label for="slope">坡度</label><div class="unit-input">' +
         '<input id="slope" type="number" min="0" step="any" inputmode="decimal" data-key="slope" placeholder="—" value="' + numeric(log.slope) + '">' +
@@ -914,8 +964,56 @@
         '<div><label for="speed">平均速度（km/h）</label><input id="speed" type="number" min="0.1" step="any" inputmode="decimal" ' +
         'data-key="speed" placeholder="—" value="' + numeric(log.speed) + '"></div>' +
         '<div><label for="minutes">时长（分钟）</label><input id="minutes" type="number" min="1" step="any" inputmode="decimal" ' +
-        'data-key="minutes" placeholder="—" value="' + numeric(log.minutes) + '"></div></div><p class="fine cardio-status" id="walking-energy-note"></p></section>' +
-        cooldownMarkup(session));
+        'data-key="minutes" placeholder="—" value="' + numeric(log.minutes) + '"></div></div>' +
+        '<p class="fine cardio-status" id="walking-energy-note"></p><p class="fine inline-kcal" id="walking-inline" hidden></p></section>';
+    }
+
+    function renderDay() {
+      const weekday = currentDate.getDay();
+      const session = plan[weekday];
+      const log = logs[dateKey(currentDate)] || {};
+      const title = "周" + weekdays[weekday] + " · " + (session?.focus || "休息");
+      weightInput.value = numeric(log.weight);
+      weightInput.removeAttribute("aria-invalid");
+      mealView.innerHTML = mealsMarkup(weekday, Boolean(session));
+      dayLog.innerHTML = '<div class="day-title"><h2 id="day-heading">' + title + '</h2>' +
+        (session?.time ? '<span class="day-time">' + session.time + '</span>' : '') + '</div>' +
+        '<p class="fine training-progress"><span id="workouts-label">本周已记录训练</span><strong id="workout-count">0 / 5</strong></p>';
+      if (!session) return;
+      const content = {
+        warmup: warmupMarkup(session), strength: strengthMarkup(session, log),
+        cardio: cardioMarkup(session, log), cooldown: cooldownMarkup(session), energy: energyMarkup()
+      };
+      const buttons = phases.map(([key, label]) =>
+        '<button type="button" data-phase="' + key + '" aria-controls="phase-' + key +
+        '" aria-pressed="' + String(key === currentPhase) + '">' + label + '</button>'
+      ).join("");
+      const panels = phases.map(([key]) =>
+        '<div id="phase-' + key + '" data-phase-panel="' + key + '"' +
+        (key === currentPhase ? '' : ' hidden') + '>' + content[key] + '</div>'
+      ).join("");
+      dayLog.insertAdjacentHTML("beforeend",
+        '<div class="phase-nav" role="group" aria-label="训练步骤">' + buttons + '</div>' + panels);
+    }
+
+    function selectView(view) {
+      if (view === currentView) return;
+      currentView = view;
+      for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
+      for (const button of viewNav.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset.view === view));
+      }
+      recordMeta.hidden = view === "meal" || (view === "training" && !plan[currentDate.getDay()]);
+      window.scrollTo(0, 0);
+      if (view === "weight") drawTrend();
+    }
+
+    function selectPhase(phase) {
+      currentPhase = phase;
+      for (const panel of dayLog.querySelectorAll("[data-phase-panel]")) panel.hidden = panel.dataset.phasePanel !== phase;
+      for (const button of dayLog.querySelectorAll("[data-phase]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.phase === phase));
+      }
     }
 
     function showDate(date) {
@@ -925,6 +1023,7 @@
       updateSummary();
       updateTrend();
       updateEnergy();
+      recordMeta.hidden = currentView === "meal" || (currentView === "training" && !plan[date.getDay()]);
       if (storageError) status("无法读取浏览器中的记录。本页关闭前请先导出新记录。", true);
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
@@ -939,7 +1038,7 @@
       details.querySelector(".copy-weight").disabled = numeric(sets[0]?.load) === "";
     }
 
-    dayLog.addEventListener("input", event => {
+    main.addEventListener("input", event => {
       const input = event.target;
       if (!(input instanceof HTMLInputElement) || !input.dataset.key) return;
       if (!input.validity.valid) {
@@ -972,6 +1071,17 @@
     });
 
     dayLog.addEventListener("click", event => {
+      const phaseButton = event.target.closest("[data-phase]");
+      if (phaseButton) {
+        selectPhase(phaseButton.dataset.phase);
+        return;
+      }
+      if (event.target.closest("[data-open-weight]")) {
+        event.preventDefault();
+        selectView("weight");
+        weightInput.focus();
+        return;
+      }
       const button = event.target.closest(".copy-weight");
       if (!button) return;
       const details = button.closest("[data-exercise]");
@@ -1190,6 +1300,10 @@
     document.querySelector("#previous").addEventListener("click", () => showDate(moveDays(currentDate, -7)));
     document.querySelector("#next").addEventListener("click", () => showDate(moveDays(currentDate, 7)));
     document.querySelector("#current").addEventListener("click", () => showDate(new Date()));
+    viewNav.addEventListener("click", event => {
+      const button = event.target.closest("[data-view]");
+      if (button) selectView(button.dataset.view);
+    });
     showDate(currentDate);
   </script>
 </body>
