@@ -132,6 +132,21 @@
     select { width: 76px; }
     .unit { color: var(--muted); font-size: .875rem; white-space: nowrap; }
     .weight-entry { width: min(46%, 180px); }
+    .guide-card { padding-top: 0; padding-bottom: 0; }
+    .guide-card > summary { min-height: 54px; }
+    .guide-title { margin-right: auto; color: var(--ink); font-size: 1.1rem; font-weight: 700; }
+    .guide-card[open] > summary { border-bottom: 1px solid var(--line); }
+    .guide-steps { list-style: none; margin: 0; padding: 0; }
+    .guide-steps li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .guide-step-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 3px; }
+    .guide-dose { color: var(--accent); font-size: .875rem; }
+    .guide-foot { padding: 10px 0 13px; }
+    .guide-foot a { display: inline-block; color: var(--accent); text-underline-offset: 3px; }
+    .meal-list { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 8px 12px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .meal-list dt { color: var(--accent); font-weight: 600; }
+    .meal-list dd { margin: 0; line-height: 1.6; }
+    .meal-notes { padding-bottom: 8px; }
+    .meal-notes p + p { margin-top: 6px; }
     .energy-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
     .energy-breakdown > div { padding: 9px 7px; border: 1px solid var(--line); border-radius: 9px; background: var(--field); }
     .energy-breakdown > div:last-child { border-color: #755632; }
@@ -250,26 +265,69 @@
 
     const plan = {
       2: {
-        focus: "上肢力量", time: "19:20–21:00", target: "35–40 分钟",
+        focus: "上肢力量", time: "19:20–21:00", target: "35–40 分钟", guide: "upper",
         exercises: ["器械推胸", "坐姿划船", "高位下拉", "器械肩推"]
       },
       4: {
-        focus: "臀腿力量", time: "19:20–20:50", target: "30 分钟 · 低坡",
+        focus: "臀腿力量", time: "19:20–20:50", target: "30 分钟 · 低坡", guide: "legs",
         exercises: ["腿举", "哑铃罗马尼亚硬拉", "臀桥", "坐姿腿弯举"]
       },
       5: {
-        focus: "上肢补练", time: "14:00–15:45", target: "40–45 分钟",
+        focus: "上肢补练", time: "14:00–15:45", target: "40–45 分钟", guide: "upper",
         exercises: ["上斜器械推胸", "胸托划船", "哑铃侧平举", "绳索下压"]
       },
       6: {
-        focus: "臀腿力量", target: "30–35 分钟 · 中等强度",
+        focus: "臀腿力量", target: "30–35 分钟 · 中等强度", guide: "legs",
         exercises: ["扶支撑分腿蹲", "坐姿腿屈伸", "器械髋外展", "站姿提踵"]
       },
       0: {
-        focus: "核心力量与稳定", target: "35–40 分钟 · 中等强度",
+        focus: "核心力量与稳定", target: "35–40 分钟 · 中等强度", guide: "core",
         exercises: ["死虫式", "鸟狗式", "绳索抗旋转推", "仰卧卷腹"]
       }
     };
+    const warmupWalk = { name: "跑步机平地走", dose: "5 分钟", cue: "从慢走开始，逐步加快到身体发热，保持能轻松说话。" };
+    const cooldownWalk = { name: "降低坡度和速度", dose: "5 分钟", cue: "爬坡结束后逐步降到平地慢走，让呼吸和心率缓下来。" };
+    const trainingGuides = {
+      upper: {
+        warmup: [
+          { name: "肩部绕圈", dose: "向前、向后各 8 次", cue: "双臂自然垂下，缓慢抬肩、绕圈再放下，保持颈部放松。" },
+          { name: "靠墙滑手", dose: "8 次", cue: "背靠墙，肘微弯，沿墙缓慢把手上移再收回，抬到舒服的高度。" }
+        ],
+        cooldown: [
+          { name: "门框拉胸", dose: "每侧 20–30 秒", cue: "一侧前臂轻贴门框，身体缓慢转向另一边，感觉胸前有轻微拉伸。" },
+          { name: "横拉肩后侧", dose: "每侧 20–30 秒", cue: "一臂横过胸前，用另一只手轻托上臂并向身体带，保持肩膀放松。" }
+        ]
+      },
+      legs: {
+        warmup: [
+          { name: "自重坐站", dose: "8–10 次", cue: "从稳定的凳子上站起，再缓慢坐回，膝盖朝脚尖方向。" },
+          { name: "徒手髋关节折叠", dose: "8–10 次", cue: "膝盖微弯，把臀部往后送，背部保持自然，再用臀腿发力站直。" }
+        ],
+        cooldown: [
+          { name: "站姿髋屈肌拉伸", dose: "每侧 20–30 秒", cue: "双脚一前一后，微微收紧后侧臀部，让髋向前移，感受后腿大腿根前侧拉伸。" },
+          { name: "扶墙拉小腿", dose: "每侧 20–30 秒", cue: "手扶墙，后脚跟贴地，前膝微屈，直到后侧小腿有轻微拉伸。" }
+        ]
+      },
+      core: {
+        warmup: [
+          { name: "猫牛式", dose: "6–8 次", cue: "手膝撑地，缓慢拱背并回到自然位置，动作配合呼吸。" },
+          { name: "仰卧脚跟滑动", dose: "每侧 6 次", cue: "仰卧屈膝，呼气时沿地面把一只脚慢慢滑远，再收回，腰腹保持稳定。" }
+        ],
+        cooldown: [
+          { name: "仰卧单膝抱腿", dose: "每侧 20–30 秒", cue: "仰卧轻抱单侧膝盖向胸口靠，幅度以腰背舒服为准。" },
+          { name: "仰卧屈膝呼吸", dose: "1 分钟", cue: "双脚踩地，肩颈放松，缓慢吸气和呼气。" }
+        ]
+      }
+    };
+    const mealPlan = [
+      ["无糖豆浆、蒸红薯、煮鸡蛋、苹果", "米饭、虾仁滑蛋、清炒青菜", "去皮鸡腿、煮杂蔬、糙米饭"],
+      ["纯牛奶、全麦吐司、煮鸡蛋、苹果", "杂粮饭、青椒鸡丁、清炒时蔬", "番茄豆腐牛肉汤、米饭、西兰花"],
+      ["原味无糖酸奶、燕麦、煮鸡蛋、橙子", "米饭、清蒸鱼、小白菜", "鸡胸肉、彩椒西兰花、蒸红薯"],
+      ["无糖豆浆、全麦馒头、煮鸡蛋、梨", "糙米饭、香菇炒瘦肉、炒青菜", "虾仁豆腐、凉拌生菜、蒸玉米"],
+      ["纯牛奶、燕麦、煮鸡蛋、蓝莓", "杂粮饭、番茄炖瘦牛肉、清炒青菜", "去皮鸡腿、凉拌黄瓜、杂粮饭"],
+      ["原味无糖酸奶、全麦面包、煮鸡蛋、橙子", "米饭、清蒸鱼、蒜蓉油麦菜", "洋葱炒瘦牛肉、清炒时蔬、米饭"],
+      ["纯牛奶、全麦面包、煮鸡蛋、猕猴桃", "杂粮饭、炖瘦牛肉、清炒菠菜", "清蒸鲈鱼、番茄生菜、蒸土豆"]
+    ];
     const exerciseDemos = {
       "器械推胸": {
         cue: "把座椅调到握把与胸口大致齐平，背贴靠垫，向前推起后慢慢收回。",
@@ -782,6 +840,49 @@
         (numeric(sets[0]?.load) === "" ? ' disabled' : '') + '>将第 1 组重量填入空白组</button></details>';
     }
 
+    function guideMarkup(id, title, summary, contents, expanded = false) {
+      return '<details class="card guide-card" id="' + id + '"' + (expanded ? ' open' : '') +
+        '><summary><span class="guide-title">' + title + '</span><span class="fine">' + summary +
+        '</span><span class="chevron" aria-hidden="true"></span></summary>' + contents + '</details>';
+    }
+
+    function routineMarkup(steps) {
+      return '<ol class="guide-steps">' + steps.map(step =>
+        '<li><div class="guide-step-title"><strong>' + step.name + '</strong><span class="guide-dose">' +
+        step.dose + '</span></div><p class="fine">' + step.cue + '</p></li>'
+      ).join("") + '</ol>';
+    }
+
+    function warmupMarkup(session) {
+      const prep = session.guide === "core"
+        ? { name: "小幅度死虫式", dose: "每侧 4–6 次", cue: "缩小伸手伸腿的幅度，先确认腰腹能保持稳定，再开始正式组。" }
+        : { name: "轻重量试做" + session.exercises[0], dose: "1 组 × 8 次", cue: "用明显轻于正式组的重量熟悉动作轨迹，再开始当天的 4 个正式动作。" };
+      const steps = [warmupWalk, ...trainingGuides[session.guide].warmup, prep];
+      return guideMarkup("warmup-guide", "训练前热身", "约 8–10 分钟", routineMarkup(steps) +
+        '<p class="fine guide-foot">按顺序做一遍，动作幅度以舒服为准。 ' +
+        '<a href="https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/" target="_blank" rel="noopener noreferrer">基础热身示范</a></p>');
+    }
+
+    function cooldownMarkup(session) {
+      const steps = [cooldownWalk, ...trainingGuides[session.guide].cooldown];
+      return guideMarkup("cooldown-guide", "训练后放松", "约 6–8 分钟", routineMarkup(steps) +
+        '<p class="fine guide-foot">放在当天爬坡结束后。拉伸时自然呼吸，保持轻微拉伸感。 ' +
+        '<a href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down" target="_blank" rel="noopener noreferrer">放松参考</a></p>');
+    }
+
+    function mealsMarkup(day, trainingDay) {
+      const meals = mealPlan[day].map((meal, index) =>
+        '<dt>' + ["早餐", "午餐", "晚餐"][index] + '</dt><dd>' + meal + '</dd>'
+      ).join("");
+      const snack = trainingDay
+        ? '<p class="fine">训练前饿了，可以选一根香蕉或一杯原味无糖酸奶。</p>' : "";
+      return guideMarkup("meal-guide", "每日饮食", "三餐建议",
+        '<dl class="meal-list">' + meals + '</dl><div class="guide-foot meal-notes">' +
+        '<p class="fine">午晚餐可先装约半盘蔬菜，余下搭配主食和鱼、禽、瘦肉或豆制品。饮料优先选水或无糖茶。</p>' +
+        snack + '<p class="fine"><a href="https://www.nhc.gov.cn/cms-search/downFiles/cbd48e38de3d4b8bb3e2093c9fbd43a5.pdf#page=8" ' +
+        'target="_blank" rel="noopener noreferrer">国家卫健委食养指南</a></p></div>', !trainingDay);
+    }
+
     function renderDay() {
       const session = plan[currentDate.getDay()];
       const log = logs[dateKey(currentDate)] || {};
@@ -791,10 +892,11 @@
         '<section class="card card-line"><h2><label for="weight">体重</label></h2>' +
         '<div class="unit-input weight-entry"><input id="weight" type="number" min="1" step="any" inputmode="decimal" ' +
         'data-key="weight" placeholder="—" aria-describedby="kg-unit" value="' + numeric(log.weight) + '">' +
-        '<span class="unit" id="kg-unit">kg</span></div></section>';
+        '<span class="unit" id="kg-unit">kg</span></div></section>' +
+        mealsMarkup(currentDate.getDay(), Boolean(session));
       if (!session) return;
       dayLog.insertAdjacentHTML("beforeend",
-        energyMarkup() +
+        energyMarkup() + warmupMarkup(session) +
         '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
         '<span class="fine">每个动作 4 组 × 8–12 次</span></div>' +
         '<div class="logged-duration"><div class="card-line"><label for="strength-minutes">力量实际用时（选填）</label>' +
@@ -812,7 +914,8 @@
         '<div><label for="speed">平均速度（km/h）</label><input id="speed" type="number" min="0.1" step="any" inputmode="decimal" ' +
         'data-key="speed" placeholder="—" value="' + numeric(log.speed) + '"></div>' +
         '<div><label for="minutes">时长（分钟）</label><input id="minutes" type="number" min="1" step="any" inputmode="decimal" ' +
-        'data-key="minutes" placeholder="—" value="' + numeric(log.minutes) + '"></div></div><p class="fine cardio-status" id="walking-energy-note"></p></section>');
+        'data-key="minutes" placeholder="—" value="' + numeric(log.minutes) + '"></div></div><p class="fine cardio-status" id="walking-energy-note"></p></section>' +
+        cooldownMarkup(session));
     }
 
     function showDate(date) {
