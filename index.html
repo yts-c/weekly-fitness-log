@@ -203,12 +203,20 @@
     }
     .set-grid { display: grid; grid-template-columns: 54px 1fr 1fr; align-items: center; gap: 8px 10px; margin: 0 0 14px; }
     .set-grid > span { font-size: .875rem; color: var(--muted); }
-    .set-grid > span:nth-child(3n + 1) { white-space: nowrap; }
-    .copy-weight {
-      padding: 6px 10px; min-height: 38px; margin: 0 0 12px 64px; border: 1px solid var(--line);
+    .set-grid .set-label { white-space: nowrap; }
+    .set-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .set-action, .temporary-action {
+      padding: 6px 10px; min-height: 42px; border: 1px solid var(--line);
       border-radius: 9px; color: var(--accent); background: var(--field); font-size: .875rem;
     }
-    .copy-weight:hover:not(:disabled) { border-color: var(--accent); }
+    .set-action:hover:not(:disabled), .temporary-action:hover:not(:disabled) { border-color: var(--accent); }
+    .remove-set { grid-column: 1 / -1; justify-self: end; min-height: 34px; }
+    .temporary-start p { margin: 8px 0 12px; }
+    .temporary-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 7px; margin: 10px 0; }
+    .temporary-add label { grid-column: 1 / -1; font-size: .875rem; color: var(--muted); }
+    .temporary-add select { width: 100%; }
+    .temporary-empty { margin: 10px 0; }
+    .temporary-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .cardio-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .cardio-fields label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 600; }
     .cardio-status { margin-top: 8px; }
@@ -453,9 +461,13 @@
       }
     };
     const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推"]);
+    const exerciseLibrary = Object.keys(exerciseDemos);
+    const defaultSets = 4;
+    const maxExerciseSets = 100;
     const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
     const legacyCsvColumns = ["日期", "类型", "体重（kg）", "动作", "组次", "重量（kg）", "次数", "爬坡坡度", "坡度单位", "爬坡时长（分钟）"];
-    const csvColumns = [...legacyCsvColumns, "力量用时（分钟）", "爬坡速度（km/h）"];
+    const calorieCsvColumns = [...legacyCsvColumns, "力量用时（分钟）", "爬坡速度（km/h）"];
+    const csvColumns = [...calorieCsvColumns, "动作组数"];
     const storageKey = "weekly-fitness-log-v1";
     const phases = [["warmup", "热身"], ["strength", "力量"], ["cardio", "爬坡"], ["cooldown", "放松"], ["energy", "消耗"]];
     const main = document.querySelector("main");
@@ -717,7 +729,28 @@
     }
 
     function hasData(log) {
-      return numeric(log?.weight) !== "" || hasWorkout(log);
+      return numeric(log?.weight) !== "" || hasWorkout(log) ||
+        log?.temporary === true || Object.keys(log?.setCounts || {}).length > 0;
+    }
+
+    function sessionForDate(date, log) {
+      const planned = plan[date.getDay()];
+      if (planned) return planned;
+      if (log?.temporary !== true && !hasWorkout(log)) return null;
+      const exercises = log?.temporaryExercises || [];
+      const first = Object.values(plan).find(session => session.exercises.includes(exercises[0]));
+      return { focus: "临时训练", exercises, guide: first?.guide, temporary: true };
+    }
+
+    function exerciseSetCount(log, index) {
+      let count = defaultSets;
+      const saved = log.setCounts?.[index];
+      if (Number.isInteger(saved) && saved >= defaultSets && saved <= maxExerciseSets) count = saved;
+      for (const key of Object.keys(log.exercises?.[index] || {})) {
+        const set = Number(key);
+        if (Number.isInteger(set) && set >= 0 && set < maxExerciseSets) count = Math.max(count, set + 1);
+      }
+      return count;
     }
 
     function status(message, error = false) {
@@ -772,10 +805,10 @@
     }
 
     function updateEnergy() {
-      const session = plan[currentDate.getDay()];
-      if (!session) return;
       const date = dateKey(currentDate);
       const log = logs[date] || {};
+      const session = sessionForDate(currentDate, log);
+      if (!session) return;
       const body = weightForWorkout(date);
       const strength = strengthDuration(session, log);
       const speed = numeric(log.speed);
@@ -837,10 +870,22 @@
       const weights = week.map(log => numeric(log?.weight)).filter(value => value !== "");
       const total = weights.reduce((sum, weight) => sum + weight, 0);
       document.querySelector("#average").textContent = (weights.length ? (total / weights.length).toFixed(1) : "—") + " kg";
-      document.querySelector("#workout-count").textContent = week.filter(hasWorkout).length + " / 5";
+      let planned = 0;
+      let temporary = 0;
+      for (const [offset, log] of week.entries()) {
+        if (!hasWorkout(log)) continue;
+        if (plan[moveDays(start, offset).getDay()]) planned += 1;
+        else temporary += 1;
+      }
+      document.querySelector("#workout-count").textContent = planned + " / 5";
+      const temporaryCount = document.querySelector("#temporary-count");
+      temporaryCount.hidden = temporary === 0;
+      temporaryCount.textContent = " · 临时 " + temporary + " 次";
+      const cancelTemporary = dayLog.querySelector("[data-cancel-temporary]");
+      if (cancelTemporary) cancelTemporary.hidden = hasWorkout(logs[dateKey(currentDate)]);
       const isCurrentWeek = dateKey(start) === dateKey(weekStart(new Date()));
       document.querySelector("#weight-label").textContent = (isCurrentWeek ? "本周" : "当周") + "平均体重";
-      document.querySelector("#workouts-label").textContent = (isCurrentWeek ? "本周" : "当周") + "已记录训练";
+      document.querySelector("#workouts-label").textContent = (isCurrentWeek ? "本周" : "当周") + "计划训练";
       for (const button of days.querySelectorAll("button")) {
         const logged = hasData(week[Number(button.dataset.offset)]);
         button.dataset.logged = String(logged);
@@ -875,29 +920,35 @@
       }
     }
 
-    function exerciseMarkup(name, index, recorded) {
+    function exerciseMarkup(name, index, log, expanded = false) {
+      const recorded = log.exercises?.[index];
       const sets = recorded || {};
       const count = Object.values(sets).filter(hasSet).length;
+      const setCount = exerciseSetCount(log, index);
       const demo = exerciseDemos[name];
       const demoMarkup = demo ? '<div class="exercise-demo"><p>' + demo.cue + '</p>' +
         '<a class="demo-link" href="' + demo.url + '" target="_blank" rel="noopener noreferrer" ' +
         'aria-label="查看' + name + '的示范（新标签页）">查看动作示范</a></div>' : "";
-      const rows = Array.from({ length: 4 }, (_, set) =>
-        '<span>第 ' + (set + 1) + ' 组</span>' +
+      const rows = Array.from({ length: setCount }, (_, set) =>
+        '<span class="set-label">第 ' + (set + 1) + ' 组</span>' +
         '<input type="number" min="0" step="any" inputmode="decimal" placeholder="—" data-key="load" data-set="' + set +
         '" aria-label="' + name + '第' + (set + 1) + '组重量，公斤" value="' + numeric(sets[set]?.load) + '">' +
         '<input type="number" min="1" step="1" inputmode="numeric" placeholder="—" data-key="reps" data-set="' + set +
         '" aria-label="' + name + '第' + (set + 1) + '组次数' + (unilateral.has(name) ? '，每侧' : '') +
-        '" value="' + numeric(sets[set]?.reps) + '">'
+        '" value="' + numeric(sets[set]?.reps) + '">' +
+        (set >= defaultSets ? '<button type="button" class="set-action remove-set" data-remove-set="' + set +
+          '" aria-label="删除' + name + '第' + (set + 1) + '组">删除第 ' + (set + 1) + ' 组</button>' : '')
       ).join("");
-      return '<details name="strength-exercises" data-exercise="' + index +
-        '"><summary><strong>' + name + '</strong><span class="group-count">' + count +
-        '/4 组</span><span class="chevron" aria-hidden="true"></span></summary>' +
+      return '<details name="strength-exercises" data-exercise="' + index + '"' + (expanded ? ' open' : '') +
+        '><summary><strong>' + name + '</strong><span class="group-count">' + count + '/' + setCount +
+        ' 组</span><span class="chevron" aria-hidden="true"></span></summary>' +
         demoMarkup +
         '<div class="set-grid"><span>组次</span><span>重量（kg）</span><span>次数' +
         (unilateral.has(name) ? '（每侧）' : '') + '</span>' + rows + '</div>' +
-        '<button type="button" class="copy-weight"' +
-        (numeric(sets[0]?.load) === "" ? ' disabled' : '') + '>将第 1 组重量填入空白组</button></details>';
+        '<div class="set-actions"><button type="button" class="set-action copy-weight"' +
+        (numeric(sets[0]?.load) === "" ? ' disabled' : '') + '>沿用第 1 组重量</button>' +
+        '<button type="button" class="set-action add-set"' + (setCount >= maxExerciseSets ? ' disabled' : '') +
+        '>＋ 加一组</button></div></details>';
     }
 
     function guideMarkup(id, title, summary, contents) {
@@ -916,15 +967,17 @@
     function warmupMarkup(session) {
       const prep = session.guide === "core"
         ? { name: "小幅度死虫式", dose: "每侧 4–6 次", cue: "缩小伸手伸腿的幅度，先确认腰腹能保持稳定，再开始正式组。" }
-        : { name: "轻重量试做" + session.exercises[0], dose: "1 组 × 8 次", cue: "用明显轻于正式组的重量熟悉动作轨迹，再开始当天的 4 个正式动作。" };
-      const steps = [warmupWalk, ...trainingGuides[session.guide].warmup, prep];
-      return guideMarkup("warmup-guide", "训练前热身", "约 8–10 分钟", routineMarkup(steps) +
+        : { name: "轻重量试做" + session.exercises[0], dose: "1 组 × 8 次", cue: "用明显轻于正式组的重量熟悉动作轨迹，再开始当天的正式组。" };
+      const guide = trainingGuides[session.guide];
+      const steps = guide ? [warmupWalk, ...guide.warmup, prep] : [warmupWalk];
+      return guideMarkup("warmup-guide", "训练前热身", guide ? "约 8–10 分钟" : "5 分钟", routineMarkup(steps) +
         '<p class="fine guide-foot">按顺序做一遍，动作幅度以舒服为准。 ' +
         '<a href="https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/" target="_blank" rel="noopener noreferrer">基础热身示范</a></p>');
     }
 
     function cooldownMarkup(session) {
-      const steps = [cooldownWalk, ...trainingGuides[session.guide].cooldown];
+      const guide = trainingGuides[session.guide] || trainingGuides.legs;
+      const steps = [cooldownWalk, ...guide.cooldown];
       return guideMarkup("cooldown-guide", "训练后放松", "约 6–8 分钟", routineMarkup(steps) +
         '<p class="fine guide-foot">放在当天爬坡结束后。拉伸时自然呼吸，保持轻微拉伸感。 ' +
         '<a href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down" target="_blank" rel="noopener noreferrer">放松参考</a></p>');
@@ -943,19 +996,33 @@
         'target="_blank" rel="noopener noreferrer">国家卫健委食养指南</a></p></div>');
     }
 
+    function temporaryPickerMarkup(session) {
+      const options = exerciseLibrary.filter(name => !session.exercises.includes(name));
+      const select = options.length
+        ? '<div class="temporary-add"><label for="temporary-movement">从动作库选动作</label>' +
+          '<select id="temporary-movement"><option value="">选择动作</option>' +
+          options.map(name => '<option>' + name + '</option>').join("") + '</select>' +
+          '<button type="button" class="temporary-action" data-add-movement disabled>添加</button></div>'
+        : "";
+      return select + (session.exercises.length ? '' :
+        '<p class="fine temporary-empty">选好动作后就能开始记组。</p><div class="temporary-actions">' +
+        '<button type="button" class="temporary-action" data-phase="cardio">只记爬坡</button></div>');
+    }
+
     function strengthMarkup(session, log) {
       return '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
-        '<span class="fine">每个动作 4 组 × 8–12 次</span></div>' +
+        '<span class="fine">' + (session.temporary ? '按实际训练记录' : '计划每个动作 4 组 × 8–12 次') + '</span></div>' +
+        (session.temporary ? temporaryPickerMarkup(session) : '') +
         '<div class="logged-duration"><div class="card-line"><label for="strength-minutes">力量实际用时（选填）</label>' +
         '<div class="unit-input weight-entry"><input id="strength-minutes" type="number" min="1" step="any" inputmode="decimal" data-key="strengthMinutes" ' +
         'placeholder="—" aria-describedby="strength-duration-unit" value="' + numeric(log.strengthMinutes) + '"><span class="unit" id="strength-duration-unit">分钟</span></div></div>' +
         '<p class="fine" id="strength-energy-note"></p><p class="fine inline-kcal" id="strength-inline" hidden></p></div>' +
-        session.exercises.map((name, i) => exerciseMarkup(name, i, log.exercises?.[i])).join("") + '</section>';
+        session.exercises.map((name, i) => exerciseMarkup(name, i, log)).join("") + '</section>';
     }
 
     function cardioMarkup(session, log) {
       return '<section class="card"><div class="section-head"><h2>跑步机爬坡</h2>' +
-        '<span class="fine">计划 ' + session.target + '</span></div><div class="cardio-fields">' +
+        '<span class="fine">' + (session.temporary ? "按实际训练记录" : "计划 " + session.target) + '</span></div><div class="cardio-fields">' +
         '<div><label for="slope">坡度</label><div class="unit-input">' +
         '<input id="slope" type="number" min="0" step="any" inputmode="decimal" data-key="slope" placeholder="—" value="' + numeric(log.slope) + '">' +
         '<select aria-label="坡度单位" data-key="slopeUnit"><option value="%"' +
@@ -970,16 +1037,22 @@
 
     function renderDay() {
       const weekday = currentDate.getDay();
-      const session = plan[weekday];
       const log = logs[dateKey(currentDate)] || {};
+      const session = sessionForDate(currentDate, log);
       const title = "周" + weekdays[weekday] + " · " + (session?.focus || "休息");
       weightInput.value = numeric(log.weight);
       weightInput.removeAttribute("aria-invalid");
       mealView.innerHTML = mealsMarkup(weekday, Boolean(session));
       dayLog.innerHTML = '<div class="day-title"><h2 id="day-heading">' + title + '</h2>' +
         (session?.time ? '<span class="day-time">' + session.time + '</span>' : '') + '</div>' +
-        '<p class="fine training-progress"><span id="workouts-label">本周已记录训练</span><strong id="workout-count">0 / 5</strong></p>';
-      if (!session) return;
+        '<p class="fine training-progress"><span id="workouts-label">本周计划训练</span><strong id="workout-count">0 / 5</strong>' +
+        '<span id="temporary-count" hidden></span></p>';
+      if (!session) {
+        dayLog.insertAdjacentHTML("beforeend",
+          '<section class="card temporary-start"><h2>休息日临时训练</h2><p class="fine">从动作库选动作，或只记录一次爬坡。</p>' +
+          '<button type="button" class="temporary-action" data-start-temporary>＋ 记录临时训练</button></section>');
+        return;
+      }
       const content = {
         warmup: warmupMarkup(session), strength: strengthMarkup(session, log),
         cardio: cardioMarkup(session, log), cooldown: cooldownMarkup(session), energy: energyMarkup()
@@ -992,8 +1065,11 @@
         '<div id="phase-' + key + '" data-phase-panel="' + key + '"' +
         (key === currentPhase ? '' : ' hidden') + '>' + content[key] + '</div>'
       ).join("");
+      const cancelTemporary = session.temporary
+        ? '<button type="button" class="temporary-action" data-cancel-temporary' +
+          (hasWorkout(log) ? ' hidden' : '') + '>取消空白临时训练</button>' : "";
       dayLog.insertAdjacentHTML("beforeend",
-        '<div class="phase-nav" role="group" aria-label="训练步骤">' + buttons + '</div>' + panels);
+        '<div class="phase-nav" role="group" aria-label="训练步骤">' + buttons + '</div>' + panels + cancelTemporary);
     }
 
     function selectView(view) {
@@ -1003,7 +1079,7 @@
       for (const button of viewNav.querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button.dataset.view === view));
       }
-      recordMeta.hidden = view === "meal" || (view === "training" && !plan[currentDate.getDay()]);
+      updateRecordMeta();
       window.scrollTo(0, 0);
       if (view === "weight") drawTrend();
     }
@@ -1011,7 +1087,7 @@
     function selectPhase(phase) {
       currentPhase = phase;
       for (const panel of dayLog.querySelectorAll("[data-phase-panel]")) panel.hidden = panel.dataset.phasePanel !== phase;
-      for (const button of dayLog.querySelectorAll("[data-phase]")) {
+      for (const button of dayLog.querySelectorAll(".phase-nav [data-phase]")) {
         button.setAttribute("aria-pressed", String(button.dataset.phase === phase));
       }
     }
@@ -1023,7 +1099,7 @@
       updateSummary();
       updateTrend();
       updateEnergy();
-      recordMeta.hidden = currentView === "meal" || (currentView === "training" && !plan[date.getDay()]);
+      updateRecordMeta();
       if (storageError) status("无法读取浏览器中的记录。本页关闭前请先导出新记录。", true);
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
@@ -1032,10 +1108,42 @@
       return logs[dateKey(currentDate)] ||= {};
     }
 
+    function updateRecordMeta() {
+      const session = sessionForDate(currentDate, logs[dateKey(currentDate)]);
+      recordMeta.hidden = currentView === "meal" || (currentView === "training" && !session);
+    }
+
     function syncExercise(details, sets) {
       const count = Object.values(sets).filter(hasSet).length;
-      details.querySelector(".group-count").textContent = count + "/4 组";
+      const setCount = exerciseSetCount(logForCurrentDate(), details.dataset.exercise);
+      details.querySelector(".group-count").textContent = count + "/" + setCount + " 组";
       details.querySelector(".copy-weight").disabled = numeric(sets[0]?.load) === "";
+    }
+
+    function changeSetCount(details, remove) {
+      const log = logForCurrentDate();
+      const index = Number(details.dataset.exercise);
+      const count = exerciseSetCount(log, index);
+      const sets = log.exercises?.[index] || {};
+      const deleting = remove !== undefined;
+      if (!deleting && count >= maxExerciseSets) return;
+      if (deleting) {
+        if (!Number.isInteger(remove) || remove < defaultSets || remove >= count) return;
+        if (hasSet(sets[remove]) && !window.confirm("删除第 " + (remove + 1) + " 组和已填写的记录？")) return;
+        for (let set = remove; set < count - 1; set += 1) {
+          if (sets[set + 1]) sets[set] = sets[set + 1];
+          else delete sets[set];
+        }
+        delete sets[count - 1];
+      }
+      const counts = log.setCounts ||= {};
+      const nextCount = count + (deleting ? -1 : 1);
+      if (nextCount === defaultSets) delete counts[index];
+      else counts[index] = nextCount;
+      const session = sessionForDate(currentDate, log);
+      details.outerHTML = exerciseMarkup(session.exercises[index], index, log, true);
+      save();
+      dayLog.querySelector('[data-exercise="' + index + '"] .add-set').focus();
     }
 
     main.addEventListener("input", event => {
@@ -1065,7 +1173,12 @@
 
     dayLog.addEventListener("change", event => {
       const select = event.target;
-      if (!(select instanceof HTMLSelectElement) || select.dataset.key !== "slopeUnit") return;
+      if (!(select instanceof HTMLSelectElement)) return;
+      if (select.id === "temporary-movement") {
+        dayLog.querySelector("[data-add-movement]").disabled = select.value === "";
+        return;
+      }
+      if (select.dataset.key !== "slopeUnit") return;
       logForCurrentDate().slopeUnit = select.value === "°" ? "°" : "%";
       save();
     });
@@ -1074,12 +1187,59 @@
       const phaseButton = event.target.closest("[data-phase]");
       if (phaseButton) {
         selectPhase(phaseButton.dataset.phase);
+        if (!phaseButton.closest(".phase-nav")) {
+          dayLog.querySelector('.phase-nav [data-phase="' + phaseButton.dataset.phase + '"]').focus();
+        }
         return;
       }
       if (event.target.closest("[data-open-weight]")) {
         event.preventDefault();
         selectView("weight");
         weightInput.focus();
+        return;
+      }
+      if (event.target.closest("[data-start-temporary]")) {
+        if (plan[currentDate.getDay()]) return;
+        logForCurrentDate().temporary = true;
+        currentPhase = "strength";
+        renderDay();
+        updateRecordMeta();
+        save();
+        dayLog.querySelector("#temporary-movement").focus();
+        return;
+      }
+      if (event.target.closest("[data-cancel-temporary]")) {
+        const log = logForCurrentDate();
+        if (hasWorkout(log)) return;
+        delete log.temporary;
+        delete log.temporaryExercises;
+        delete log.exercises;
+        delete log.setCounts;
+        renderDay();
+        updateRecordMeta();
+        save();
+        dayLog.querySelector("[data-start-temporary]").focus();
+        return;
+      }
+      if (event.target.closest("[data-add-movement]")) {
+        const name = dayLog.querySelector("#temporary-movement").value;
+        if (!exerciseLibrary.includes(name) || plan[currentDate.getDay()]) return;
+        const log = logForCurrentDate();
+        const movements = log.temporaryExercises ||= [];
+        if (movements.includes(name)) return;
+        log.temporary = true;
+        movements.push(name);
+        renderDay();
+        save();
+        const details = dayLog.querySelector('[data-exercise="' + (movements.length - 1) + '"]');
+        details.open = true;
+        details.querySelector("summary").focus();
+        return;
+      }
+      const setButton = event.target.closest(".add-set, [data-remove-set]");
+      if (setButton) {
+        const remove = setButton.dataset.removeSet;
+        changeSetCount(setButton.closest("[data-exercise]"), remove === undefined ? undefined : Number(remove));
         return;
       }
       const button = event.target.closest(".copy-weight");
@@ -1105,8 +1265,16 @@
       for (const [date, log] of Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !hasData(log)) continue;
         if (numeric(log.weight) !== "") rows.push([date, "体重", log.weight]);
-        const session = plan[new Date(date + "T12:00:00").getDay()];
+        const session = sessionForDate(new Date(date + "T12:00:00"), log);
+        if (session?.temporary) rows.push([date, "临时训练"]);
         for (const [index, name] of (session?.exercises || []).entries()) {
+          if (session.temporary) rows.push([date, "临时动作", "", name]);
+          const setCount = exerciseSetCount(log, index);
+          if (setCount > defaultSets) {
+            const row = [date, "动作组数", "", name];
+            row[12] = setCount;
+            rows.push(row);
+          }
           for (const [group, set] of Object.entries(log.exercises?.[index] || {})) {
             if (!hasSet(set)) continue;
             rows.push([date, "力量", "", name, Number(group) + 1, numeric(set.load), numeric(set.reps)]);
@@ -1180,8 +1348,10 @@
 
     function mergeCsv(contents, currentLogs) {
       const [header, ...rows] = readCsv(contents);
-      const columns = header?.length === legacyCsvColumns.length ? legacyCsvColumns : csvColumns;
-      if (header?.length !== columns.length || columns.some((name, i) => name !== header[i].trim())) {
+      const columns = [legacyCsvColumns, calorieCsvColumns, csvColumns].find(candidate =>
+        header?.length === candidate.length && candidate.every((name, i) => name === header[i].trim())
+      );
+      if (!columns) {
         throw new Error("列名不匹配，请使用本工具导出的训练记录 CSV。");
       }
       if (!rows.length) throw new Error("CSV 中没有训练记录。");
@@ -1199,11 +1369,36 @@
         }
       }
 
+      function markTemporary(entry, date) {
+        if (plan[date.getDay()]) throw new Error("临时训练日期与计划日冲突");
+        if (entry.temporary !== true) {
+          entry.temporary = true;
+          added += 1;
+        }
+      }
+
+      function movementIndexForImport(entry, date, name) {
+        const scheduled = plan[date.getDay()];
+        if (scheduled) {
+          const index = scheduled.exercises.indexOf(name);
+          if (index < 0) throw new Error("动作与当天计划不匹配");
+          return index;
+        }
+        if (!exerciseLibrary.includes(name)) throw new Error("动作不在训练库中");
+        markTemporary(entry, date);
+        const movements = entry.temporaryExercises ||= [];
+        const index = movements.indexOf(name);
+        if (index >= 0) return index;
+        movements.push(name);
+        added += 1;
+        return movements.length - 1;
+      }
+
       for (const [index, row] of rows.entries()) {
         try {
           if (row.length !== columns.length) throw new Error("列数不匹配");
           const [date, type, weight, movement, group, load, reps, slope, unit, minutes,
-            strengthMinutes = "", speed = ""] = row.map(cell => cell.trim());
+            strengthMinutes = "", speed = "", setCount = ""] = row.map(cell => cell.trim());
           const localDate = new Date(date + "T12:00:00");
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dateKey(localDate) !== date) throw new Error("日期无效");
           const entry = merged[date] ||= {};
@@ -1212,13 +1407,26 @@
             const value = importNumber(weight, 1);
             if (value === undefined) throw new Error("体重为空");
             mergeNumber(entry, "weight", value);
+          } else if (type === "临时训练") {
+            markTemporary(entry, localDate);
+          } else if (type === "临时动作") {
+            markTemporary(entry, localDate);
+            movementIndexForImport(entry, localDate, movement);
+          } else if (type === "动作组数") {
+            const count = importNumber(setCount, defaultSets, true);
+            if (count === undefined || count > maxExerciseSets) throw new Error("动作组数无效");
+            const movementIndex = movementIndexForImport(entry, localDate, movement);
+            if (count > exerciseSetCount(entry, movementIndex)) {
+              (entry.setCounts ||= {})[movementIndex] = count;
+              added += 1;
+            }
           } else if (type === "力量") {
-            const movementIndex = plan[localDate.getDay()]?.exercises.indexOf(movement) ?? -1;
             const groupNumber = importNumber(group, 1, true);
             const nextLoad = importNumber(load, 0);
             const nextReps = importNumber(reps, 1, true);
-            if (movementIndex < 0 || groupNumber === undefined || groupNumber > 4) throw new Error("动作或组次无效");
+            if (groupNumber === undefined || groupNumber > maxExerciseSets) throw new Error("组次无效");
             if (nextLoad === undefined && nextReps === undefined) throw new Error("重量和次数均为空");
+            const movementIndex = movementIndexForImport(entry, localDate, movement);
             const sets = (entry.exercises ||= {})[movementIndex] ||= {};
             const set = sets[groupNumber - 1] ||= {};
             mergeNumber(set, "load", nextLoad);
