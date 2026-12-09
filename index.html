@@ -132,8 +132,20 @@
     select { width: 76px; }
     .unit { color: var(--muted); font-size: .875rem; white-space: nowrap; }
     .weight-entry { width: min(46%, 180px); }
+    .energy-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+    .energy-breakdown > div { padding: 9px 7px; border: 1px solid var(--line); border-radius: 9px; background: var(--field); }
+    .energy-breakdown > div:last-child { border-color: #755632; }
+    .energy-label { display: block; color: var(--muted); font-size: .8125rem; }
+    .energy-value { display: block; margin-top: 3px; color: var(--accent); font-size: clamp(.9rem, 3.9vw, 1.15rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .energy-method { margin-top: 7px; }
+    .energy-method summary { min-height: 40px; padding: 8px 0 2px; color: var(--accent); font-size: .875rem; }
+    .energy-method a { color: var(--accent); text-underline-offset: 3px; }
+    .energy-method p + p { margin-top: 6px; }
     .workouts { padding-bottom: 8px; }
     .workout-caption { margin-bottom: 10px; flex-wrap: wrap; }
+    .logged-duration { padding: 9px 0 11px; border-top: 1px solid var(--line); }
+    .logged-duration .card-line { margin-bottom: 6px; }
+    .logged-duration label { font-size: .875rem; }
     .fine { color: var(--muted); font-size: .875rem; line-height: 1.55; }
     details { border-top: 1px solid var(--line); }
     summary {
@@ -162,8 +174,9 @@
       border-radius: 9px; color: var(--accent); background: var(--field); font-size: .875rem;
     }
     .copy-weight:hover:not(:disabled) { border-color: var(--accent); }
-    .cardio-fields { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+    .cardio-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .cardio-fields label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 600; }
+    .cardio-status { margin-top: 8px; }
     .saved { color: var(--muted); font-size: .875rem; line-height: 1.5; min-height: 21px; margin: 2px 3px; }
     .saved[data-error="true"] { color: var(--error); }
     .privacy { color: var(--muted); margin: 5px 3px 0; font-size: .875rem; line-height: 1.5; }
@@ -341,7 +354,8 @@
     };
     const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推"]);
     const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
-    const csvColumns = ["日期", "类型", "体重（kg）", "动作", "组次", "重量（kg）", "次数", "爬坡坡度", "坡度单位", "爬坡时长（分钟）"];
+    const legacyCsvColumns = ["日期", "类型", "体重（kg）", "动作", "组次", "重量（kg）", "次数", "爬坡坡度", "坡度单位", "爬坡时长（分钟）"];
+    const csvColumns = [...legacyCsvColumns, "力量用时（分钟）", "爬坡速度（km/h）"];
     const storageKey = "weekly-fitness-log-v1";
     const days = document.querySelector("#days");
     const dayLog = document.querySelector("#day-log");
@@ -589,6 +603,7 @@
 
     function hasWorkout(log) {
       return numeric(log?.slope) !== "" || numeric(log?.minutes) !== "" ||
+        numeric(log?.speed) !== "" || numeric(log?.strengthMinutes) !== "" ||
         Object.values(log?.exercises || {}).some(sets => Object.values(sets || {}).some(hasSet));
     }
 
@@ -613,6 +628,90 @@
         status("浏览器未能保存记录，本页关闭前请先导出 CSV。", true);
       }
       updateSummary();
+      updateEnergy();
+    }
+
+    function weightForWorkout(date) {
+      let latest;
+      for (const [key, log] of Object.entries(logs)) {
+        const kg = numeric(log?.weight);
+        if (kg === "" || kg < 1 || key > date || (latest && key <= latest.date)) continue;
+        latest = { date: key, kg };
+      }
+      return latest;
+    }
+
+    function strengthDuration(session, log) {
+      let groups = 0;
+      let reps = 0;
+      for (const [index, name] of session.exercises.entries()) {
+        for (const set of Object.values(log.exercises?.[index] || {})) {
+          if (numeric(set?.load) === "" || !Number.isInteger(set?.reps) || set.reps < 1) continue;
+          groups += 1;
+          reps += set.reps * (unilateral.has(name) ? 2 : 1);
+        }
+      }
+      const logged = numeric(log.strengthMinutes);
+      const estimated = (reps * 3 + Math.max(0, groups - 1) * 90) / 60;
+      return { groups, minutes: logged === "" ? estimated : logged, estimated: logged === "" };
+    }
+
+    function activeCalories(oxygen, kg, minutes) {
+      // 5 kcal per liter of oxygen. The caller supplies oxygen above the resting baseline.
+      const kcal = oxygen * kg * minutes / 200;
+      return Number.isFinite(kcal) && kcal >= 0 ? Math.round(kcal) : null;
+    }
+
+    function updateEnergy() {
+      const session = plan[currentDate.getDay()];
+      if (!session) return;
+      const date = dateKey(currentDate);
+      const log = logs[date] || {};
+      const body = weightForWorkout(date);
+      const strength = strengthDuration(session, log);
+      const speed = numeric(log.speed);
+      const slope = numeric(log.slope);
+      const duration = numeric(log.minutes);
+      const angle = log.slopeUnit === "°";
+      const grade = angle ? Math.tan(slope * Math.PI / 180) : slope / 100;
+      const validSlope = slope !== "" && slope >= 0 && (!angle || slope < 90);
+      const walkingReady = validSlope && speed !== "" && speed > 0 && duration !== "" && duration > 0;
+      const strengthKcal = body && strength.groups && strength.minutes > 0
+        ? activeCalories((3.5 - 1) * 3.5, body.kg, strength.minutes) : null;
+      const metersPerMinute = speed * 1000 / 60;
+      const walkingKcal = body && walkingReady
+        ? activeCalories(metersPerMinute * (0.1 + 1.8 * grade), body.kg, duration) : null;
+      const total = strengthKcal === null && walkingKcal === null
+        ? null : (strengthKcal ?? 0) + (walkingKcal ?? 0);
+
+      const displayKcal = value => value === null ? "—" : "≈ " + value + " kcal";
+      document.querySelector("#strength-kcal").textContent = displayKcal(strengthKcal);
+      document.querySelector("#walking-kcal").textContent = displayKcal(walkingKcal);
+      document.querySelector("#total-kcal").textContent = displayKcal(total);
+      document.querySelector("#energy-weight").textContent = body
+        ? "估算体重 " + body.kg.toFixed(1) + " kg" + (body.date === date ? "（当天）" : "（" + body.date + " 记录）")
+        : "填一次体重后即可估算，之后可沿用最近一次记录。";
+      document.querySelector("#strength-energy-note").textContent = strength.groups
+        ? "已填完 " + strength.groups + " 组 · " + (strength.estimated ? "估算用时 " : "实际用时 ") + strength.minutes.toFixed(1) + " 分钟"
+        : "填完一组的重量和次数即可开始估算，自重填 0 kg。";
+      document.querySelector("#walking-energy-note").textContent = angle && slope !== "" && !validSlope
+        ? "角度需小于 90°，请核对跑步机显示的单位。"
+        : walkingReady && (speed < 3 || speed > 6)
+          ? "当前速度超出步行公式的常用范围，结果仅供粗略参考。"
+          : "按跑步机显示填写坡度、平均速度和实际时长。";
+    }
+
+    function energyMarkup() {
+      return '<section class="card" aria-labelledby="energy-heading"><div class="section-head"><h2 id="energy-heading">训练消耗</h2>' +
+        '<span class="fine">活动热量估算</span></div><div class="energy-breakdown" aria-live="polite">' +
+        '<div><span class="energy-label" id="strength-energy-label">力量训练</span><strong class="energy-value" id="strength-kcal" aria-labelledby="strength-energy-label">—</strong></div>' +
+        '<div><span class="energy-label" id="walking-energy-label">爬坡走</span><strong class="energy-value" id="walking-kcal" aria-labelledby="walking-energy-label">—</strong></div>' +
+        '<div><span class="energy-label" id="total-energy-label">当前合计</span><strong class="energy-value" id="total-kcal" aria-labelledby="total-energy-label">—</strong></div></div>' +
+        '<p class="fine" id="energy-weight"></p><details class="energy-method"><summary>估算依据</summary>' +
+        '<p class="fine">显示高于静息的活动热量。力量以中等强度估算，填入实测用时可替代默认的每次 3 秒、组间 90 秒。动作负重用于确认组次。</p>' +
+        '<p class="fine">爬坡按步行公式估算，常用速度约 3–6 km/h。扶扶手、步态和实际强度会影响结果。</p>' +
+        '<p class="fine"><a href="https://pacompendium.com/conditioning-exercise/" target="_blank" rel="noopener noreferrer">力量训练参考</a> · ' +
+        '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11801430/pdf/#page=3" target="_blank" rel="noopener noreferrer">爬坡步行公式</a></p></details></section>';
     }
 
     function updateSummary() {
@@ -695,8 +794,13 @@
         '<span class="unit" id="kg-unit">kg</span></div></section>';
       if (!session) return;
       dayLog.insertAdjacentHTML("beforeend",
+        energyMarkup() +
         '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
         '<span class="fine">每个动作 4 组 × 8–12 次</span></div>' +
+        '<div class="logged-duration"><div class="card-line"><label for="strength-minutes">力量实际用时（选填）</label>' +
+        '<div class="unit-input weight-entry"><input id="strength-minutes" type="number" min="1" step="any" inputmode="decimal" data-key="strengthMinutes" ' +
+        'placeholder="—" aria-describedby="strength-duration-unit" value="' + numeric(log.strengthMinutes) + '"><span class="unit" id="strength-duration-unit">分钟</span></div></div>' +
+        '<p class="fine" id="strength-energy-note"></p></div>' +
         session.exercises.map((name, i) => exerciseMarkup(name, i, log.exercises?.[i])).join("") +
         '</section><section class="card"><div class="section-head"><h2>跑步机爬坡</h2>' +
         '<span class="fine">计划 ' + session.target + '</span></div><div class="cardio-fields">' +
@@ -705,8 +809,10 @@
         '<select aria-label="坡度单位" data-key="slopeUnit"><option value="%"' +
         (log.slopeUnit === "°" ? '' : ' selected') + '>%</option><option value="°"' +
         (log.slopeUnit === "°" ? ' selected' : '') + '>°</option></select></div></div>' +
+        '<div><label for="speed">平均速度（km/h）</label><input id="speed" type="number" min="0.1" step="any" inputmode="decimal" ' +
+        'data-key="speed" placeholder="—" value="' + numeric(log.speed) + '"></div>' +
         '<div><label for="minutes">时长（分钟）</label><input id="minutes" type="number" min="1" step="any" inputmode="decimal" ' +
-        'data-key="minutes" placeholder="—" value="' + numeric(log.minutes) + '"></div></div></section>');
+        'data-key="minutes" placeholder="—" value="' + numeric(log.minutes) + '"></div></div><p class="fine cardio-status" id="walking-energy-note"></p></section>');
     }
 
     function showDate(date) {
@@ -715,6 +821,7 @@
       renderDay();
       updateSummary();
       updateTrend();
+      updateEnergy();
       if (storageError) status("无法读取浏览器中的记录。本页关闭前请先导出新记录。", true);
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
@@ -792,12 +899,17 @@
             rows.push([date, "力量", "", name, Number(group) + 1, numeric(set.load), numeric(set.reps)]);
           }
         }
-        if (numeric(log.slope) !== "" || numeric(log.minutes) !== "") {
+        if (numeric(log.strengthMinutes) !== "") {
+          const row = [date, "力量用时"];
+          row[10] = log.strengthMinutes;
+          rows.push(row);
+        }
+        if (numeric(log.slope) !== "" || numeric(log.minutes) !== "" || numeric(log.speed) !== "") {
           rows.push([date, "爬坡", "", "", "", "", "", numeric(log.slope),
-            numeric(log.slope) === "" ? "" : log.slopeUnit === "°" ? "°" : "%", numeric(log.minutes)]);
+            numeric(log.slope) === "" ? "" : log.slopeUnit === "°" ? "°" : "%", numeric(log.minutes), "", numeric(log.speed)]);
         }
       }
-      return "\uFEFF" + rows.map(row => Array.from({ length: 10 }, (_, i) =>
+      return "\uFEFF" + rows.map(row => Array.from({ length: csvColumns.length }, (_, i) =>
         '"' + String(row[i] ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
     }
 
@@ -855,7 +967,8 @@
 
     function mergeCsv(contents, currentLogs) {
       const [header, ...rows] = readCsv(contents);
-      if (header?.length !== csvColumns.length || csvColumns.some((name, i) => name !== header[i].trim())) {
+      const columns = header?.length === legacyCsvColumns.length ? legacyCsvColumns : csvColumns;
+      if (header?.length !== columns.length || columns.some((name, i) => name !== header[i].trim())) {
         throw new Error("列名不匹配，请使用本工具导出的训练记录 CSV。");
       }
       if (!rows.length) throw new Error("CSV 中没有训练记录。");
@@ -875,8 +988,9 @@
 
       for (const [index, row] of rows.entries()) {
         try {
-          if (row.length !== csvColumns.length) throw new Error("列数不匹配");
-          const [date, type, weight, movement, group, load, reps, slope, unit, minutes] = row.map(cell => cell.trim());
+          if (row.length !== columns.length) throw new Error("列数不匹配");
+          const [date, type, weight, movement, group, load, reps, slope, unit, minutes,
+            strengthMinutes = "", speed = ""] = row.map(cell => cell.trim());
           const localDate = new Date(date + "T12:00:00");
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dateKey(localDate) !== date) throw new Error("日期无效");
           const entry = merged[date] ||= {};
@@ -896,10 +1010,15 @@
             const set = sets[groupNumber - 1] ||= {};
             mergeNumber(set, "load", nextLoad);
             mergeNumber(set, "reps", nextReps);
+          } else if (type === "力量用时") {
+            const value = importNumber(strengthMinutes, 1);
+            if (value === undefined) throw new Error("力量用时为空");
+            mergeNumber(entry, "strengthMinutes", value);
           } else if (type === "爬坡") {
             const nextSlope = importNumber(slope, 0);
             const nextMinutes = importNumber(minutes, 1);
-            if (nextSlope === undefined && nextMinutes === undefined) throw new Error("坡度和时长均为空");
+            const nextSpeed = importNumber(speed, 0.1);
+            if (nextSlope === undefined && nextMinutes === undefined && nextSpeed === undefined) throw new Error("坡度、速度和时长均为空");
             if (nextSlope !== undefined) {
               if (unit !== "%" && unit !== "°") throw new Error("坡度单位无效");
               if (numeric(entry.slope) === "") {
@@ -910,6 +1029,7 @@
               }
             }
             mergeNumber(entry, "minutes", nextMinutes);
+            mergeNumber(entry, "speed", nextSpeed);
           } else {
             throw new Error("记录类型无效");
           }
