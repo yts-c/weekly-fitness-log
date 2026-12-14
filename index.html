@@ -92,7 +92,7 @@
       border: 1px solid var(--line); border-radius: 11px; background: var(--background);
     }
     .phase-nav button {
-      min-height: 43px; min-width: 0; padding: 4px 0; border: 0; border-radius: 7px;
+      min-height: 44px; min-width: 0; padding: 4px 0; border: 0; border-radius: 7px;
       color: var(--muted); font-size: .875rem; white-space: nowrap; background: transparent;
     }
     .phase-nav button[aria-pressed="true"] {
@@ -110,7 +110,7 @@
       border: 1px solid var(--line); color: var(--ink); background: var(--surface-raised); border-radius: 9px;
     }
     .week-button:hover { border-color: var(--accent); }
-    .current-week { padding: 0 8px; margin: 3px auto 0; min-height: 28px; font-size: .875rem; color: var(--accent); border: 0; background: transparent; }
+    .current-week { padding: 0 8px; margin: 3px auto 0; min-height: 44px; font-size: .875rem; color: var(--accent); border: 0; background: transparent; }
     .current-week:hover { text-decoration: underline; }
     .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
     .day-button {
@@ -129,7 +129,7 @@
     .trend-card .section-head { gap: 8px; }
     .trend-range { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 10px; background: var(--field); }
     .trend-range button {
-      min-height: 40px; padding: 5px 9px; border: 0; border-radius: 8px;
+      min-height: 44px; padding: 5px 9px; border: 0; border-radius: 8px;
       color: var(--muted); font-size: .875rem; background: transparent; white-space: nowrap;
     }
     .trend-range button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
@@ -179,7 +179,7 @@
     .energy-label { display: block; color: var(--muted); font-size: .8125rem; }
     .energy-value { display: block; margin-top: 3px; color: var(--accent); font-size: clamp(.9rem, 3.9vw, 1.15rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .energy-method { margin-top: 7px; }
-    .energy-method summary { min-height: 40px; padding: 8px 0 2px; color: var(--accent); font-size: .875rem; }
+    .energy-method summary { min-height: 44px; padding: 8px 0 2px; color: var(--accent); font-size: .875rem; }
     .energy-method a { color: var(--accent); text-underline-offset: 3px; }
     .energy-method p + p { margin-top: 6px; }
     .workouts { padding-bottom: 8px; }
@@ -212,11 +212,11 @@
     .set-grid .set-label { white-space: nowrap; }
     .set-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .set-action, .temporary-action {
-      padding: 6px 10px; min-height: 42px; border: 1px solid var(--line);
+      padding: 6px 10px; min-height: 44px; border: 1px solid var(--line);
       border-radius: 9px; color: var(--accent); background: var(--field); font-size: .875rem;
     }
     .set-action:hover:not(:disabled), .temporary-action:hover:not(:disabled) { border-color: var(--accent); }
-    .remove-set { grid-column: 1 / -1; justify-self: end; min-height: 34px; }
+    .remove-set { grid-column: 1 / -1; justify-self: end; min-height: 44px; }
     .temporary-start p { margin: 8px 0 12px; }
     .temporary-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 7px; margin: 10px 0; }
     .temporary-add label { grid-column: 1 / -1; font-size: .875rem; color: var(--muted); }
@@ -257,15 +257,15 @@
       background: var(--surface-raised); box-shadow: 0 8px 24px #0006;
     }
     .undo-toast p { margin: 0; font-size: .875rem; color: var(--ink); }
-    .undo-toast button { flex: none; min-height: 36px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); font-weight: 600; }
+    .undo-toast button { flex: none; min-height: 44px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); font-weight: 600; }
     .confirm-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #000a; padding: 20px; }
     .confirm-box { width: min(100%, 360px); padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 16px 48px #000a; }
     .confirm-box p { margin: 0 0 14px; font-size: .9375rem; line-height: 1.55; }
     .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .confirm-actions button { min-height: 42px; padding: 6px 14px; border-radius: 9px; font-size: .875rem; }
+    .confirm-actions button { min-height: 44px; padding: 6px 14px; border-radius: 9px; font-size: .875rem; }
     .confirm-cancel { border: 1px solid var(--line); background: var(--field); color: var(--ink); }
     .confirm-ok { border: 1px solid var(--error); background: transparent; color: var(--error); font-weight: 600; }
-    .clear-day { margin: 0 2px 10px; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: .8125rem; }
+    .clear-day { margin: 0 2px 10px; min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: .8125rem; }
     .clear-day:hover { border-color: var(--error); color: var(--error); }
     @media (max-width: 370px) {
       .wrap { width: calc(100% - 24px); }
@@ -1710,8 +1710,12 @@
       const file = new Blob([makeCsv(logs)], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(file);
       const link = document.createElement("a");
+      const dates = Object.keys(logs).filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key) && hasData(logs[key])).sort();
+      const range = dates.length
+        ? (dates[0] === dates.at(-1) ? dates[0] : dates[0] + "_" + dates.at(-1))
+        : dateKey(new Date());
       link.href = url;
-      link.download = "训练记录-" + dateKey(new Date()) + ".csv";
+      link.download = "训练记录-" + range + ".csv";
       document.body.append(link);
       link.click();
       link.remove();
