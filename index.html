@@ -7,6 +7,9 @@
   <meta name="description" content="按周记录体重、力量训练和爬坡，保存在当前浏览器。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMwYjBlMTInLz48cGF0aCBkPSdNMTggMzJoMjgnIHN0cm9rZT0nI2ZmYmY2Mycgc3Ryb2tlLXdpZHRoPSc2JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PScxMCcgeT0nMjInIHdpZHRoPSc4JyBoZWlnaHQ9JzIwJyByeD0nMycgZmlsbD0nI2ZmYmY2MycvPjxyZWN0IHg9JzQ2JyB5PScyMicgd2lkdGg9JzgnIGhlaWdodD0nMjAnIHJ4PSczJyBmaWxsPScjZmZiZjYzJy8+PC9zdmc+">
   <title>每周训练记录</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/gym-night-960.webp" imagesrcset="assets/gym-night-480.webp 480w, assets/gym-night-960.webp 960w, assets/gym-night-1440.webp 1440w" imagesizes="100vw" fetchpriority="high">
   <style>
     :root {
       color-scheme: dark;
@@ -36,16 +39,18 @@
     }
     .wrap { width: min(100% - 32px, 686px); margin: auto; }
     .top {
-      display: grid; align-items: center; min-height: 124px; padding: 18px 0 24px;
-      background-color: #121518;
-      background-image:
-        linear-gradient(0deg, var(--background), #0b0e12a8 31%, #0b0e121c 65%, #0b0e1266),
-        linear-gradient(90deg, #090c107d, #090c1014 78%),
-        url("assets/gym-night.jpg");
-      background-position: center, center, center 54%;
-      background-repeat: no-repeat;
-      background-size: cover;
+      position: relative; display: grid; align-items: center; min-height: 124px; padding: 18px 0 24px;
+      background-color: #121518; overflow: hidden;
     }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; display: block; }
+    .top::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(0deg, var(--background), #0b0e12a8 31%, #0b0e121c 65%, #0b0e1266),
+        linear-gradient(90deg, #090c107d, #090c1014 78%);
+    }
+    .top .wrap { position: relative; z-index: 2; }
     .topbar, .section-head, .day-title, .card-line, .workout-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
@@ -232,6 +237,36 @@
     .backup-reminder p { flex: 1; min-width: 200px; margin: 0; font-size: .875rem; line-height: 1.5; color: var(--ink); }
     .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     #storage-recover { margin: 2px 3px 6px; }
+    .skip-link {
+      position: fixed; left: 12px; top: -60px; z-index: 20; padding: 10px 14px;
+      border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-weight: 600;
+      transition: top .15s ease;
+    }
+    .skip-link:focus { top: 12px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+      clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+    }
+    .day-button[aria-current="date"]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 2px var(--accent); }
+    .day-button[aria-current="date"]:not([aria-pressed="true"]) .day-week { color: var(--accent); }
+    .undo-toast {
+      position: fixed; left: 50%; transform: translateX(-50%); z-index: 15;
+      bottom: calc(70px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; gap: 12px; max-width: min(92vw, 480px);
+      padding: 10px 14px; border: 1px solid var(--control-line); border-radius: 12px;
+      background: var(--surface-raised); box-shadow: 0 8px 24px #0006;
+    }
+    .undo-toast p { margin: 0; font-size: .875rem; color: var(--ink); }
+    .undo-toast button { flex: none; min-height: 36px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); font-weight: 600; }
+    .confirm-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #000a; padding: 20px; }
+    .confirm-box { width: min(100%, 360px); padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 16px 48px #000a; }
+    .confirm-box p { margin: 0 0 14px; font-size: .9375rem; line-height: 1.55; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .confirm-actions button { min-height: 42px; padding: 6px 14px; border-radius: 9px; font-size: .875rem; }
+    .confirm-cancel { border: 1px solid var(--line); background: var(--field); color: var(--ink); }
+    .confirm-ok { border: 1px solid var(--error); background: transparent; color: var(--error); font-weight: 600; }
+    .clear-day { margin: 0 2px 10px; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: .8125rem; }
+    .clear-day:hover { border-color: var(--error); color: var(--error); }
     @media (max-width: 370px) {
       .wrap { width: calc(100% - 24px); }
       .card { padding: 13px; }
@@ -242,7 +277,12 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="top">
+    <picture class="hero-media">
+      <source type="image/webp" srcset="assets/gym-night-480.webp 480w, assets/gym-night-960.webp 960w, assets/gym-night-1440.webp 1440w" sizes="100vw">
+      <img src="assets/gym-night.jpg" srcset="assets/gym-night-480.jpg 480w, assets/gym-night-960.jpg 960w, assets/gym-night.jpg 1440w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    </picture>
     <div class="wrap">
       <div class="topbar">
         <h1>每周训练记录</h1>
@@ -255,7 +295,7 @@
       <p class="file-status" id="file-status" role="status"></p>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main">
     <div id="backup-reminder" class="backup-reminder" hidden>
       <p>本周尚未备份记录。导出 CSV 可防止浏览器清理导致丢失。</p>
       <div class="backup-actions">
@@ -274,10 +314,10 @@
       </div>
       <div class="week-days" id="days" role="group" aria-label="选择记录日期"></div>
     </section>
-    <section id="training-view" data-view-panel="training" aria-labelledby="view-training">
+    <section id="training-view" data-view-panel="training" role="tabpanel" aria-labelledby="view-training">
       <section id="day-log" aria-labelledby="day-heading"></section>
     </section>
-    <section id="weight-view" data-view-panel="weight" aria-labelledby="view-weight" hidden>
+    <section id="weight-view" data-view-panel="weight" role="tabpanel" aria-labelledby="view-weight" hidden>
       <section class="card">
         <div class="card-line">
           <h2><label for="weight">当日体重</label></h2>
@@ -308,11 +348,15 @@
           <canvas class="trend-canvas" id="trend-canvas" tabindex="0" aria-label="每周平均体重趋势图，可点选数据点，或用左右方向键切换周次">
             每周平均体重趋势图
           </canvas>
+          <table class="sr-only" id="trend-table" aria-label="每周平均体重数据表">
+            <thead><tr><th scope="col">周</th><th scope="col">平均体重（kg）</th><th scope="col">记录次数</th></tr></thead>
+            <tbody></tbody>
+          </table>
           <p class="fine" id="trend-change"></p>
         </div>
       </section>
     </section>
-    <section id="meal-view" data-view-panel="meal" aria-labelledby="view-meal" hidden></section>
+    <section id="meal-view" data-view-panel="meal" role="tabpanel" aria-labelledby="view-meal" hidden></section>
     <div id="record-meta">
       <p class="saved" id="save-status" role="status">输入后自动保存</p>
       <button type="button" class="temporary-action" id="storage-recover" hidden>重置本地存储并恢复保存</button>
@@ -321,12 +365,25 @@
     <noscript>请在支持 JavaScript 的浏览器中打开训练记录。</noscript>
   </main>
   <nav class="view-nav" id="view-nav" aria-label="主要页面">
-    <div class="wrap view-tabs">
-      <button id="view-training" type="button" data-view="training" aria-controls="training-view" aria-pressed="true">训练</button>
-      <button id="view-weight" type="button" data-view="weight" aria-controls="weight-view" aria-pressed="false">体重</button>
-      <button id="view-meal" type="button" data-view="meal" aria-controls="meal-view" aria-pressed="false">饮食</button>
+    <div class="wrap view-tabs" role="tablist" aria-label="主要页面">
+      <button id="view-training" type="button" role="tab" data-view="training" aria-controls="training-view" aria-pressed="true" aria-selected="true" tabindex="0">训练</button>
+      <button id="view-weight" type="button" role="tab" data-view="weight" aria-controls="weight-view" aria-pressed="false" aria-selected="false" tabindex="-1">体重</button>
+      <button id="view-meal" type="button" role="tab" data-view="meal" aria-controls="meal-view" aria-pressed="false" aria-selected="false" tabindex="-1">饮食</button>
     </div>
   </nav>
+  <div class="undo-toast" id="undo-toast" role="status" hidden>
+    <p id="undo-message"></p>
+    <button type="button" id="undo-action">撤销</button>
+  </div>
+  <div class="confirm-overlay" id="confirm-overlay" hidden>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirm-message">
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" class="confirm-cancel" id="confirm-cancel">取消</button>
+        <button type="button" class="confirm-ok" id="confirm-ok">确认清空</button>
+      </div>
+    </div>
+  </div>
   <script>
     "use strict";
 
@@ -505,6 +562,12 @@
     const fileStatus = document.querySelector("#file-status");
     const backupReminder = document.querySelector("#backup-reminder");
     const storageRecover = document.querySelector("#storage-recover");
+    const undoToast = document.querySelector("#undo-toast");
+    const undoMessage = document.querySelector("#undo-message");
+    const confirmOverlay = document.querySelector("#confirm-overlay");
+    const confirmMessage = document.querySelector("#confirm-message");
+    const confirmOk = document.querySelector("#confirm-ok");
+    const confirmCancel = document.querySelector("#confirm-cancel");
     let currentDate = new Date();
     let currentView = "training";
     let currentPhase = "strength";
@@ -606,6 +669,7 @@
       trendChange.textContent = trendSeries.length > 1
         ? "区间变化 " + sign + Math.abs(roundedDifference).toFixed(1) + " kg"
         : "记录另一周的体重后即可看到变化。";
+      updateTrendTable();
       showTrendWeek();
     }
 
@@ -827,6 +891,59 @@
       updateBackupReminder();
     }
 
+    let undoState = null;
+    let undoTimer;
+    function hideUndo() {
+      undoToast.hidden = true;
+      undoState = null;
+      clearTimeout(undoTimer);
+    }
+    function showUndo(message, restore) {
+      undoState = restore;
+      undoMessage.textContent = message;
+      undoToast.hidden = false;
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(hideUndo, 6000);
+    }
+
+    let confirmResolve = null;
+    function confirmDialog(message) {
+      confirmMessage.textContent = message;
+      confirmOverlay.hidden = false;
+      confirmCancel.focus();
+      return new Promise(resolve => { confirmResolve = resolve; });
+    }
+    function closeConfirm(result) {
+      confirmOverlay.hidden = true;
+      const resolve = confirmResolve;
+      confirmResolve = null;
+      if (resolve) resolve(result);
+    }
+
+    function updateTrendTable() {
+      const tbody = document.querySelector("#trend-table tbody");
+      tbody.innerHTML = trendSeries.map(week => {
+        const end = moveDays(week.start, 6);
+        return '<tr><th scope="row">' + chartDate(week.start) + "–" + chartDate(end) +
+          "</th><td>" + week.weight.toFixed(1) + "</td><td>" + week.count + "</td></tr>";
+      }).join("");
+    }
+
+    function tablistKeydown(event, container, selector, activate) {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      const tabs = [...container.querySelectorAll(selector)];
+      const index = tabs.indexOf(document.activeElement);
+      if (index < 0) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else next = tabs.length - 1;
+      tabs[next].focus();
+      activate(tabs[next]);
+    }
+
     function weightForWorkout(date) {
       let latest;
       for (const [key, log] of Object.entries(logs)) {
@@ -842,9 +959,10 @@
       let reps = 0;
       for (const [index, name] of session.exercises.entries()) {
         for (const set of Object.values(log.exercises?.[index] || {})) {
-          if (numeric(set?.load) === "" || !Number.isInteger(set?.reps) || set.reps < 1) continue;
+          if (!hasSet(set)) continue;
           groups += 1;
-          reps += set.reps * (unilateral.has(name) ? 2 : 1);
+          const setReps = Number.isInteger(set?.reps) && set.reps >= 1 ? set.reps : 0;
+          reps += setReps * (unilateral.has(name) ? 2 : 1);
         }
       }
       const logged = numeric(log.strengthMinutes);
@@ -946,6 +1064,8 @@
         button.setAttribute("aria-label", button.dataset.label + (logged ? "，已有记录" : ""));
       }
       exportButton.disabled = !Object.values(logs).some(hasData);
+      const clearDay = dayLog.querySelector("[data-clear-day]");
+      if (clearDay) clearDay.hidden = !hasData(logs[dateKey(currentDate)]);
     }
 
     function renderWeek() {
@@ -1100,7 +1220,8 @@
       dayLog.innerHTML = '<div class="day-title"><h2 id="day-heading">' + title + '</h2>' +
         (session?.time ? '<span class="day-time">' + session.time + '</span>' : '') + '</div>' +
         '<p class="fine training-progress"><span id="workouts-label">本周计划训练</span><strong id="workout-count">0 / 5</strong>' +
-        '<span id="temporary-count" hidden></span></p>';
+        '<span id="temporary-count" hidden></span></p>' +
+        '<button type="button" class="clear-day" data-clear-day' + (hasData(log) ? '' : ' hidden') + '>清空当天记录</button>';
       if (!session) {
         dayLog.insertAdjacentHTML("beforeend",
           '<section class="card temporary-start"><h2>休息日临时训练</h2><p class="fine">从动作库选动作，或只记录一次爬坡。</p>' +
@@ -1112,18 +1233,19 @@
         cardio: cardioMarkup(session, log), cooldown: cooldownMarkup(session), energy: energyMarkup()
       };
       const buttons = phases.map(([key, label]) =>
-        '<button type="button" data-phase="' + key + '" aria-controls="phase-' + key +
-        '" aria-pressed="' + String(key === currentPhase) + '">' + label + '</button>'
+        '<button type="button" role="tab" id="phase-tab-' + key + '" data-phase="' + key + '" aria-controls="phase-' + key +
+        '" aria-pressed="' + String(key === currentPhase) + '" aria-selected="' + String(key === currentPhase) +
+        '" tabindex="' + (key === currentPhase ? 0 : -1) + '">' + label + '</button>'
       ).join("");
       const panels = phases.map(([key]) =>
-        '<div id="phase-' + key + '" data-phase-panel="' + key + '"' +
+        '<div id="phase-' + key + '" data-phase-panel="' + key + '" role="tabpanel" aria-labelledby="phase-tab-' + key + '"' +
         (key === currentPhase ? '' : ' hidden') + '>' + content[key] + '</div>'
       ).join("");
       const cancelTemporary = session.temporary
         ? '<button type="button" class="temporary-action" data-cancel-temporary' +
           (hasWorkout(log) ? ' hidden' : '') + '>取消空白临时训练</button>' : "";
       dayLog.insertAdjacentHTML("beforeend",
-        '<div class="phase-nav" role="group" aria-label="训练步骤">' + buttons + '</div>' + panels + cancelTemporary);
+        '<div class="phase-nav" role="tablist" aria-label="训练步骤">' + buttons + '</div>' + panels + cancelTemporary);
     }
 
     function selectView(view) {
@@ -1131,7 +1253,10 @@
       currentView = view;
       for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
       for (const button of viewNav.querySelectorAll("button")) {
-        button.setAttribute("aria-pressed", String(button.dataset.view === view));
+        const active = button.dataset.view === view;
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
       }
       updateRecordMeta();
       window.scrollTo(0, 0);
@@ -1142,7 +1267,10 @@
       currentPhase = phase;
       for (const panel of dayLog.querySelectorAll("[data-phase-panel]")) panel.hidden = panel.dataset.phasePanel !== phase;
       for (const button of dayLog.querySelectorAll(".phase-nav [data-phase]")) {
-        button.setAttribute("aria-pressed", String(button.dataset.phase === phase));
+        const active = button.dataset.phase === phase;
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
       }
     }
 
@@ -1185,12 +1313,21 @@
       if (!deleting && count >= maxExerciseSets) return;
       if (deleting) {
         if (!Number.isInteger(remove) || remove < defaultSets || remove >= count) return;
-        if (hasSet(sets[remove]) && !window.confirm("删除第 " + (remove + 1) + " 组和已填写的记录？")) return;
+        const snapshotSets = structuredClone(log.exercises?.[index] || {});
+        const snapshotCount = log.setCounts?.[index];
         for (let set = remove; set < count - 1; set += 1) {
           if (sets[set + 1]) sets[set] = sets[set + 1];
           else delete sets[set];
         }
         delete sets[count - 1];
+        showUndo("已删除第 " + (remove + 1) + " 组", () => {
+          const target = logForCurrentDate();
+          (target.exercises ||= {})[index] = snapshotSets;
+          if (snapshotCount === undefined) delete (target.setCounts || {})[index];
+          else (target.setCounts ||= {})[index] = snapshotCount;
+          showDate(currentDate);
+          save();
+        });
       }
       const counts = log.setCounts ||= {};
       const nextCount = count + (deleting ? -1 : 1);
@@ -1290,6 +1427,23 @@
         const details = dayLog.querySelector('[data-exercise="' + (movements.length - 1) + '"]');
         details.open = true;
         details.querySelector("summary").focus();
+        return;
+      }
+      if (event.target.closest("[data-clear-day]")) {
+        const key = dateKey(currentDate);
+        if (!hasData(logs[key])) return;
+        const snapshot = structuredClone(logs[key]);
+        confirmDialog("清空当天（" + key + "）的全部记录？清空后短时间内可撤销。").then(ok => {
+          if (!ok) return;
+          delete logs[key];
+          showDate(currentDate);
+          save();
+          showUndo("已清空当天记录", () => {
+            logs[key] = snapshot;
+            showDate(currentDate);
+            save();
+          });
+        });
         return;
       }
       const setButton = event.target.closest(".add-set, [data-remove-set]");
@@ -1574,6 +1728,35 @@
       updateBackupReminder();
     });
     storageRecover.addEventListener("click", recoverStorage);
+
+    document.querySelector("#undo-action").addEventListener("click", () => {
+      const restore = undoState;
+      hideUndo();
+      if (restore) restore();
+    });
+    confirmOk.addEventListener("click", () => closeConfirm(true));
+    confirmCancel.addEventListener("click", () => closeConfirm(false));
+    confirmOverlay.addEventListener("keydown", event => {
+      if (event.key === "Escape") { closeConfirm(false); return; }
+      if (event.key === "Tab") {
+        const items = [confirmCancel, confirmOk];
+        const index = items.indexOf(document.activeElement);
+        event.preventDefault();
+        items[(index + (event.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      }
+    });
+    viewNav.addEventListener("keydown", event =>
+      tablistKeydown(event, viewNav, "[data-view]", button => selectView(button.dataset.view)));
+    dayLog.addEventListener("keydown", event => {
+      const list = event.target.closest(".phase-nav");
+      if (list) tablistKeydown(event, list, "[data-phase]", button => selectPhase(button.dataset.phase));
+    });
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
 
     document.querySelector("#previous").addEventListener("click", () => showDate(moveDays(currentDate, -7)));
     document.querySelector("#next").addEventListener("click", () => showDate(moveDays(currentDate, 7)));
