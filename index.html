@@ -320,7 +320,7 @@
       },
       4: {
         focus: "臀腿力量", time: "19:20–20:50", target: "30 分钟 · 低坡", guide: "legs",
-        exercises: ["腿举", "哑铃罗马尼亚硬拉", "臀桥", "坐姿腿弯举"]
+        exercises: ["哑铃高脚杯深蹲", "哑铃罗马尼亚硬拉", "臀桥", "俯卧腿弯举"]
       },
       5: {
         focus: "上肢补练", time: "14:00–15:45", target: "40–45 分钟", guide: "upper",
@@ -395,9 +395,9 @@
         cue: "让握把从肩旁起步，向上推时保持腰背稳定，再缓慢下放。",
         url: "https://musclewiki.com/exercise/machine-overhand-overhead-press"
       },
-      "腿举": {
-        cue: "双脚踩稳踏板，下放到臀部仍能贴住靠垫的深度，再用全脚掌推起。",
-        url: "https://exercisen.com/exercises/leg-press/"
+      "哑铃高脚杯深蹲": {
+        cue: "双手托住一只哑铃贴近胸前，双脚略宽于肩，下蹲到大腿接近平行，再用全脚掌站起。",
+        url: "https://www.acefitness.org/resources/everyone/exercise-library/362/goblet-squat/"
       },
       "哑铃罗马尼亚硬拉": {
         cue: "膝盖微弯、臀部往后坐，哑铃贴腿下放。大腿后侧有拉伸感时，用臀腿发力站直。",
@@ -407,9 +407,9 @@
         cue: "仰卧屈膝、双脚踩地，收紧臀部把髋抬起，再慢慢落回垫子。",
         url: "https://musclewiki.com/exercise/glute-bridge"
       },
-      "坐姿腿弯举": {
-        cue: "坐稳后弯膝，把脚跟往座椅下方带，慢慢伸膝回到起点。",
-        url: "https://musclewiki.com/exercise/machine-seated-leg-curl"
+      "俯卧腿弯举": {
+        cue: "俯卧在器械上，脚踝后侧抵住滚垫，屈膝把脚跟拉向臀部，再缓慢伸膝放回。",
+        url: "https://musclewiki.com/exercise/machine-lying-leg-curl"
       },
       "上斜器械推胸": {
         cue: "背贴靠垫，握把从胸口两侧启动，沿器械轨道斜向上推。",
@@ -462,6 +462,7 @@
     };
     const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推"]);
     const exerciseLibrary = Object.keys(exerciseDemos);
+    const legacyExerciseAliases = { "腿举": "哑铃高脚杯深蹲", "坐姿腿弯举": "俯卧腿弯举" };
     const defaultSets = 4;
     const maxExerciseSets = 100;
     const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
@@ -1380,16 +1381,17 @@
       function movementIndexForImport(entry, date, name) {
         const scheduled = plan[date.getDay()];
         if (scheduled) {
-          const index = scheduled.exercises.indexOf(name);
+          const index = scheduled.exercises.indexOf(legacyExerciseAliases[name] || name);
           if (index < 0) throw new Error("动作与当天计划不匹配");
           return index;
         }
-        if (!exerciseLibrary.includes(name)) throw new Error("动作不在训练库中");
+        const resolved = legacyExerciseAliases[name] || name;
+        if (!exerciseLibrary.includes(resolved)) throw new Error("动作不在训练库中");
         markTemporary(entry, date);
         const movements = entry.temporaryExercises ||= [];
-        const index = movements.indexOf(name);
+        const index = movements.indexOf(resolved);
         if (index >= 0) return index;
-        movements.push(name);
+        movements.push(resolved);
         added += 1;
         return movements.length - 1;
       }
