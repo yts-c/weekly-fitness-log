@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0e12">
   <meta name="description" content="按周记录体重、力量训练和爬坡，保存在当前浏览器。">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMwYjBlMTInLz48cGF0aCBkPSdNMTggMzJoMjgnIHN0cm9rZT0nI2ZmYmY2Mycgc3Ryb2tlLXdpZHRoPSc2JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PScxMCcgeT0nMjInIHdpZHRoPSc4JyBoZWlnaHQ9JzIwJyByeD0nMycgZmlsbD0nI2ZmYmY2MycvPjxyZWN0IHg9JzQ2JyB5PScyMicgd2lkdGg9JzgnIGhlaWdodD0nMjAnIHJ4PSczJyBmaWxsPScjZmZiZjYzJy8+PC9zdmc+">
   <title>每周训练记录</title>
   <style>
     :root {
@@ -223,6 +224,14 @@
     .saved { color: var(--muted); font-size: .875rem; line-height: 1.5; min-height: 21px; margin: 2px 3px; }
     .saved[data-error="true"] { color: var(--error); }
     .privacy { color: var(--muted); margin: 5px 3px 0; font-size: .875rem; line-height: 1.5; }
+    .backup-reminder {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 12px; padding: 12px 14px; margin-bottom: 12px;
+      border: 1px solid #775732; border-radius: 12px; background: #332519;
+    }
+    .backup-reminder p { flex: 1; min-width: 200px; margin: 0; font-size: .875rem; line-height: 1.5; color: var(--ink); }
+    .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    #storage-recover { margin: 2px 3px 6px; }
     @media (max-width: 370px) {
       .wrap { width: calc(100% - 24px); }
       .card { padding: 13px; }
@@ -247,6 +256,13 @@
     </div>
   </header>
   <main class="wrap">
+    <div id="backup-reminder" class="backup-reminder" hidden>
+      <p>本周尚未备份记录。导出 CSV 可防止浏览器清理导致丢失。</p>
+      <div class="backup-actions">
+        <button type="button" class="temporary-action" id="backup-export">立即导出</button>
+        <button type="button" class="temporary-action" id="backup-dismiss">本周不再提醒</button>
+      </div>
+    </div>
     <section class="card" aria-label="选择星期和日期">
       <div class="section-head">
         <button class="week-button" id="previous" type="button" aria-label="上一周">上周</button>
@@ -299,7 +315,8 @@
     <section id="meal-view" data-view-panel="meal" aria-labelledby="view-meal" hidden></section>
     <div id="record-meta">
       <p class="saved" id="save-status" role="status">输入后自动保存</p>
-      <p class="privacy">记录保存在当前浏览器。换设备时，先导出 CSV，再在新设备上导入。</p>
+      <button type="button" class="temporary-action" id="storage-recover" hidden>重置本地存储并恢复保存</button>
+      <p class="privacy">记录保存在当前浏览器。换设备时，先导出 CSV，再在新设备上导入。建议每周导出备份；添加到主屏幕或更换浏览器前同样先导出（不同入口的数据互不相通）。</p>
     </div>
     <noscript>请在支持 JavaScript 的浏览器中打开训练记录。</noscript>
   </main>
@@ -470,6 +487,8 @@
     const calorieCsvColumns = [...legacyCsvColumns, "力量用时（分钟）", "爬坡速度（km/h）"];
     const csvColumns = [...calorieCsvColumns, "动作组数"];
     const storageKey = "weekly-fitness-log-v1";
+    const storageBackupKey = storageKey + "-corrupt-backup";
+    const remindKey = storageKey + "-remind";
     const phases = [["warmup", "热身"], ["strength", "力量"], ["cardio", "爬坡"], ["cooldown", "放松"], ["energy", "消耗"]];
     const main = document.querySelector("main");
     const days = document.querySelector("#days");
@@ -484,6 +503,8 @@
     const importButton = document.querySelector("#import");
     const importFile = document.querySelector("#import-file");
     const fileStatus = document.querySelector("#file-status");
+    const backupReminder = document.querySelector("#backup-reminder");
+    const storageRecover = document.querySelector("#storage-recover");
     let currentDate = new Date();
     let currentView = "training";
     let currentPhase = "strength";
@@ -772,6 +793,38 @@
       }
       updateSummary();
       updateEnergy();
+      updateBackupReminder();
+    }
+
+    function currentWeekKey() {
+      return dateKey(weekStart(new Date()));
+    }
+
+    function markReminded() {
+      try { localStorage.setItem(remindKey, currentWeekKey()); } catch {}
+    }
+
+    function updateBackupReminder() {
+      const has = Object.values(logs).some(hasData);
+      let reminded = false;
+      try { reminded = localStorage.getItem(remindKey) === currentWeekKey(); } catch {}
+      backupReminder.hidden = !has || reminded;
+    }
+
+    function recoverStorage() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw !== null) localStorage.setItem(storageBackupKey, raw);
+        localStorage.setItem(storageKey, JSON.stringify(logs));
+        storageError = false;
+        storageRecover.hidden = true;
+        status("本地存储已重置，自动保存已恢复；无法读取的旧数据已另行备份。");
+      } catch {
+        status("浏览器仍无法写入存储，请先导出 CSV 保留记录。", true);
+      }
+      updateSummary();
+      updateEnergy();
+      updateBackupReminder();
     }
 
     function weightForWorkout(date) {
@@ -1101,6 +1154,8 @@
       updateTrend();
       updateEnergy();
       updateRecordMeta();
+      storageRecover.hidden = !storageError;
+      updateBackupReminder();
       if (storageError) status("无法读取浏览器中的记录。本页关闭前请先导出新记录。", true);
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
@@ -1166,7 +1221,7 @@
         syncExercise(details, sets);
       } else {
         log[input.dataset.key] = value;
-        if (input.dataset.key === "slope") log.slopeUnit = dayLog.querySelector("select").value;
+        if (input.dataset.key === "slope") log.slopeUnit = dayLog.querySelector('select[data-key="slopeUnit"]').value;
       }
       save();
       if (input.dataset.key === "weight") updateTrend();
@@ -1496,6 +1551,8 @@
     });
 
     exportButton.addEventListener("click", () => {
+      markReminded();
+      updateBackupReminder();
       const file = new Blob([makeCsv(logs)], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(file);
       const link = document.createElement("a");
@@ -1506,6 +1563,17 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
+
+    document.querySelector("#backup-export").addEventListener("click", () => {
+      markReminded();
+      updateBackupReminder();
+      exportButton.click();
+    });
+    document.querySelector("#backup-dismiss").addEventListener("click", () => {
+      markReminded();
+      updateBackupReminder();
+    });
+    storageRecover.addEventListener("click", recoverStorage);
 
     document.querySelector("#previous").addEventListener("click", () => showDate(moveDays(currentDate, -7)));
     document.querySelector("#next").addEventListener("click", () => showDate(moveDays(currentDate, 7)));
