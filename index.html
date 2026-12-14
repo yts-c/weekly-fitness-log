@@ -1166,7 +1166,7 @@
 
     function updateRecordMeta() {
       const session = sessionForDate(currentDate, logs[dateKey(currentDate)]);
-      recordMeta.hidden = currentView === "meal" || (currentView === "training" && !session);
+      recordMeta.hidden = !storageError && (currentView === "meal" || (currentView === "training" && !session));
     }
 
     function syncExercise(details, sets) {
