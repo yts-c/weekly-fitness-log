@@ -139,7 +139,8 @@
     }
     .trend-value { font-size: 1.4rem; color: var(--accent); }
     .trend-meta { flex: 1; text-align: right; color: var(--muted); font-size: .875rem; line-height: 1.45; }
-    .trend-canvas { display: block; width: 100%; height: 154px; margin-top: 4px; cursor: crosshair; border-radius: 5px; }
+    .trend-canvas { display: block; width: 100%; height: 170px; margin-top: 4px; cursor: crosshair; border-radius: 5px; }
+    .trend-legend { margin-top: 6px; }
     .trend-empty {
       margin-top: 10px; padding: 14px;
       border: 1px dashed var(--control-line); border-radius: 10px; background: var(--field);
@@ -334,22 +335,24 @@
         <div class="section-head">
           <h2 id="trend-title">体重趋势</h2>
           <div class="trend-range" id="trend-range" role="group" aria-label="体重趋势范围" hidden>
-            <button type="button" data-weeks="4" aria-pressed="true">4 周</button>
-            <button type="button" data-weeks="12" aria-pressed="false">12 周</button>
-            <button type="button" data-weeks="0" aria-pressed="false">全部</button>
+            <button type="button" data-days="7" aria-pressed="false">7 天</button>
+            <button type="button" data-days="30" aria-pressed="true">30 天</button>
+            <button type="button" data-days="90" aria-pressed="false">90 天</button>
+            <button type="button" data-days="0" aria-pressed="false">全部</button>
           </div>
         </div>
-        <p class="fine trend-empty" id="trend-empty">填一次体重就会出现第一个点。图上的点代表当周已记录体重的平均值。</p>
+        <p class="fine trend-empty" id="trend-empty">填一次体重就会出现第一个点。小点为当日体重，实线为 7 日移动平均。</p>
         <div id="trend-content" hidden>
           <div class="trend-reading" aria-live="polite">
             <strong class="trend-value" id="trend-value"></strong>
             <p class="trend-meta" id="trend-date"></p>
           </div>
-          <canvas class="trend-canvas" id="trend-canvas" tabindex="0" aria-label="每周平均体重趋势图，可点选数据点，或用左右方向键切换周次">
-            每周平均体重趋势图
+          <canvas class="trend-canvas" id="trend-canvas" tabindex="0" aria-label="每日体重与7日移动平均趋势图，可点选数据点，或用左右方向键切换日期">
+            每日体重与7日移动平均趋势图
           </canvas>
-          <table class="sr-only" id="trend-table" aria-label="每周平均体重数据表">
-            <thead><tr><th scope="col">周</th><th scope="col">平均体重（kg）</th><th scope="col">记录次数</th></tr></thead>
+          <p class="fine trend-legend">小点 = 当日体重 · 实线 = 7 日移动平均</p>
+          <table class="sr-only" id="trend-table" aria-label="每日体重数据表">
+            <thead><tr><th scope="col">日期</th><th scope="col">当日体重（kg）</th><th scope="col">7日均（kg）</th></tr></thead>
             <tbody></tbody>
           </table>
           <p class="fine" id="trend-change"></p>
@@ -581,9 +584,8 @@
     const trendDate = document.querySelector("#trend-date");
     const trendChange = document.querySelector("#trend-change");
     const axisNumber = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1, notation: "compact" });
-    let trendRangeWeeks = 4;
+    let trendRangeDays = 30;
     let trendSeries = [];
-    let trendStart;
     let trendSelection;
     let trendPositions = [];
 
@@ -620,21 +622,23 @@
       return typeof value === "number" && Number.isFinite(value) ? value : "";
     }
 
-    function weeklyWeights() {
-      const weeks = new Map();
+    function dailyWeights() {
+      const days = [];
       for (const [key, log] of Object.entries(logs)) {
         const weight = numeric(log?.weight);
         if (weight === "" || weight < 1) continue;
         const date = new Date(key + "T12:00:00");
         if (dateKey(date) !== key) continue;
-        const start = weekStart(date);
-        const week = dateKey(start);
-        const average = weeks.get(week) || { start, weight: 0, count: 0 };
-        average.count += 1;
-        average.weight += (weight - average.weight) / average.count;
-        weeks.set(week, average);
+        days.push({ date, kg: weight });
       }
-      return [...weeks.values()].sort((a, b) => a.start - b.start);
+      return days.sort((a, b) => a.date - b.date);
+    }
+
+    function movingAverageAt(days, date) {
+      const end = calendarDay(date);
+      const window = days.filter(point => calendarDay(point.date) <= end && calendarDay(point.date) >= end - 6);
+      if (!window.length) return null;
+      return window.reduce((sum, point) => sum + point.kg, 0) / window.length;
     }
 
     function chartDate(date) {
@@ -646,8 +650,8 @@
     }
 
     function updateTrend() {
-      const weeks = weeklyWeights();
-      const latest = weeks.at(-1);
+      const days = dailyWeights();
+      const latest = days.at(-1);
       trendRange.hidden = !latest;
       trendEmpty.hidden = Boolean(latest);
       trendContent.hidden = !latest;
@@ -659,26 +663,28 @@
       }
 
       const previousLatest = trendSeries.at(-1);
-      const followsLatest = previousLatest && dateKey(previousLatest.start) === trendSelection;
-      trendStart = trendRangeWeeks ? moveDays(latest.start, -7 * (trendRangeWeeks - 1)) : weeks[0].start;
-      trendSeries = weeks.filter(week => week.start >= trendStart);
-      if (followsLatest || !trendSeries.some(week => dateKey(week.start) === trendSelection)) trendSelection = dateKey(latest.start);
-      const difference = latest.weight - trendSeries[0].weight;
+      const followsLatest = previousLatest && dateKey(previousLatest.date) === trendSelection;
+      const start = trendRangeDays ? moveDays(latest.date, -(trendRangeDays - 1)) : days[0].date;
+      trendSeries = days.filter(point => point.date >= start)
+        .map(point => ({ ...point, ma: movingAverageAt(days, point.date) }));
+      if (followsLatest || !trendSeries.some(point => dateKey(point.date) === trendSelection)) trendSelection = dateKey(latest.date);
+      const maPoints = trendSeries.filter(point => point.ma !== null);
+      const difference = maPoints.length > 1 ? maPoints.at(-1).ma - maPoints[0].ma : 0;
       const roundedDifference = Math.round(difference * 10) / 10;
       const sign = roundedDifference < 0 ? "−" : roundedDifference > 0 ? "+" : "";
-      trendChange.textContent = trendSeries.length > 1
-        ? "区间变化 " + sign + Math.abs(roundedDifference).toFixed(1) + " kg"
-        : "记录另一周的体重后即可看到变化。";
+      trendChange.textContent = maPoints.length > 1
+        ? "区间变化（7日均） " + sign + Math.abs(roundedDifference).toFixed(1) + " kg"
+        : "记录更多天数后即可看到趋势线。";
       updateTrendTable();
-      showTrendWeek();
+      showTrendDay();
     }
 
-    function showTrendWeek() {
-      const selected = trendSeries.find(week => dateKey(week.start) === trendSelection);
+    function showTrendDay() {
+      const selected = trendSeries.find(point => dateKey(point.date) === trendSelection);
       if (!selected) return;
-      const end = moveDays(selected.start, 6);
-      trendValue.textContent = selected.weight.toFixed(1) + " kg";
-      trendDate.textContent = chartDate(selected.start) + "–" + chartDate(end) + " 周均 · " + selected.count + " 次记录";
+      trendValue.textContent = selected.kg.toFixed(1) + " kg";
+      trendDate.textContent = chartDate(selected.date) + " 当日 · 7日均 " +
+        (selected.ma === null ? "—" : selected.ma.toFixed(1)) + " kg";
       drawTrend();
     }
 
@@ -699,21 +705,21 @@
       const bottom = height - 26;
       const plotWidth = right - left;
       const plotHeight = bottom - top;
-      const first = calendarDay(trendStart);
-      const span = calendarDay(trendSeries.at(-1).start) - first;
-      const xAt = date => left + plotWidth * (span ? (calendarDay(date) - first) / span : 0.5);
+      const first = calendarDay(trendSeries[0].date);
+      const span = calendarDay(trendSeries.at(-1).date) - first;
+      const xAt = date => span ? left + plotWidth * ((calendarDay(date) - first) / span) : left + plotWidth / 2;
 
       let min = Infinity;
       let max = -Infinity;
-      for (const week of trendSeries) {
-        min = Math.min(min, week.weight);
-        max = Math.max(max, week.weight);
+      for (const point of trendSeries) {
+        min = Math.min(min, point.kg, point.ma ?? point.kg);
+        max = Math.max(max, point.kg, point.ma ?? point.kg);
       }
-      const padding = Math.max(0.6, (max - min) * 0.18, max * 0.00001);
+      const padding = Math.max(0.4, (max - min) * 0.18);
       min = Math.max(0, min - padding);
-      max = Math.min(Number.MAX_VALUE, max + padding);
+      max += padding;
       const yAt = weight => bottom - plotHeight * ((weight - min) / (max - min));
-      trendPositions = trendSeries.map(week => ({ x: xAt(week.start), y: yAt(week.weight), key: dateKey(week.start) }));
+      trendPositions = trendSeries.map(point => ({ x: xAt(point.date), y: yAt(point.kg), key: dateKey(point.date) }));
 
       const theme = getComputedStyle(trendCanvas);
       const accent = theme.getPropertyValue("--accent");
@@ -734,24 +740,23 @@
 
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      const weekSpan = span / 7;
-      const tickCount = Math.min(4, weekSpan + 1);
+      const tickCount = Math.min(4, trendSeries.length);
       for (let i = 0; i < tickCount; i += 1) {
-        const step = tickCount > 1 ? Math.round(i * weekSpan / (tickCount - 1)) : 0;
-        const date = moveDays(trendStart, step * 7);
-        const label = weekSpan >= 52 ? date.getFullYear() + "/" + (date.getMonth() + 1) : chartDate(date);
-        const tickX = xAt(date);
+        const point = trendSeries[Math.round(i * (trendSeries.length - 1) / (tickCount - 1 || 1))];
+        const label = chartDate(point.date);
+        const tickX = xAt(point.date);
         const halfLabel = ctx.measureText(label).width / 2;
         ctx.fillText(label, Math.max(halfLabel, Math.min(width - halfLabel, tickX)), bottom + 8);
       }
 
-      if (trendPositions.length > 1) {
+      const maPoints = trendSeries.filter(point => point.ma !== null);
+      if (maPoints.length > 1) {
         const trace = new Path2D();
-        trace.moveTo(trendPositions[0].x, trendPositions[0].y);
-        for (const point of trendPositions.slice(1)) trace.lineTo(point.x, point.y);
+        trace.moveTo(xAt(maPoints[0].date), yAt(maPoints[0].ma));
+        for (const point of maPoints.slice(1)) trace.lineTo(xAt(point.date), yAt(point.ma));
         const area = new Path2D(trace);
-        area.lineTo(trendPositions.at(-1).x, bottom);
-        area.lineTo(trendPositions[0].x, bottom);
+        area.lineTo(xAt(maPoints.at(-1).date), bottom);
+        area.lineTo(xAt(maPoints[0].date), bottom);
         area.closePath();
         const gradient = ctx.createLinearGradient(0, top, 0, bottom);
         gradient.addColorStop(0, "#ffbf6347");
@@ -766,19 +771,28 @@
       for (const point of trendPositions) {
         const selected = point.key === trendSelection;
         ctx.beginPath();
-        ctx.arc(point.x, point.y, selected ? 5 : 3, 0, Math.PI * 2);
-        ctx.fillStyle = selected ? accent : surface;
-        ctx.strokeStyle = selected ? surface : accent;
-        ctx.lineWidth = selected ? 2 : 1.5;
+        ctx.arc(point.x, point.y, selected ? 5 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = selected ? accent : "#ffbf6366";
+        ctx.strokeStyle = selected ? surface : "transparent";
+        ctx.lineWidth = selected ? 2 : 0;
         ctx.fill();
+        if (selected) ctx.stroke();
+      }
+      const selectedPoint = trendPositions.find(point => point.key === trendSelection);
+      if (selectedPoint) {
+        ctx.strokeStyle = "#ffbf6333";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(selectedPoint.x, top);
+        ctx.lineTo(selectedPoint.x, bottom);
         ctx.stroke();
       }
     }
 
     trendRange.addEventListener("click", event => {
-      const button = event.target.closest("[data-weeks]");
+      const button = event.target.closest("[data-days]");
       if (!button) return;
-      trendRangeWeeks = Number(button.dataset.weeks);
+      trendRangeDays = Number(button.dataset.days);
       for (const item of trendRange.querySelectorAll("button")) item.setAttribute("aria-pressed", String(item === button));
       trendSelection = undefined;
       updateTrend();
@@ -789,7 +803,7 @@
       const x = event.clientX - trendCanvas.getBoundingClientRect().left;
       const nearest = trendPositions.reduce((best, point) => Math.abs(point.x - x) < Math.abs(best.x - x) ? point : best);
       trendSelection = nearest.key;
-      showTrendWeek();
+      showTrendDay();
     });
 
     trendCanvas.addEventListener("keydown", event => {
@@ -799,7 +813,7 @@
       const next = selectedIndex + (event.key === "ArrowLeft" ? -1 : 1);
       const point = trendPositions[Math.max(0, Math.min(trendPositions.length - 1, next))];
       trendSelection = point.key;
-      showTrendWeek();
+      showTrendDay();
     });
 
     new ResizeObserver(drawTrend).observe(trendCanvas);
@@ -922,11 +936,10 @@
 
     function updateTrendTable() {
       const tbody = document.querySelector("#trend-table tbody");
-      tbody.innerHTML = trendSeries.map(week => {
-        const end = moveDays(week.start, 6);
-        return '<tr><th scope="row">' + chartDate(week.start) + "–" + chartDate(end) +
-          "</th><td>" + week.weight.toFixed(1) + "</td><td>" + week.count + "</td></tr>";
-      }).join("");
+      tbody.innerHTML = trendSeries.map(point =>
+        '<tr><th scope="row">' + chartDate(point.date) + "</th><td>" + point.kg.toFixed(1) +
+        "</td><td>" + (point.ma === null ? "—" : point.ma.toFixed(1)) + "</td></tr>"
+      ).join("");
     }
 
     function tablistKeydown(event, container, selector, activate) {

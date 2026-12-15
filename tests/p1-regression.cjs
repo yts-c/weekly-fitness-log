@@ -50,8 +50,8 @@ const results=[]; const check=(n,ok,d='')=>{results.push({n,ok});console.log((ok
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   await sleep(300);
 
-  // P1-4 today indicator
-  await ev('document.querySelectorAll("#days button")[1].click(); true');
+  // P1-4 today indicator (select a day that is NOT today)
+  await ev(`(() => { const btns=[...document.querySelectorAll('#days button')]; const ti=btns.findIndex(b=>b.getAttribute('aria-current')==='date'); const start=weekStart(currentDate); let pick=-1; for(let i=0;i<7;i++){ if(i!==ti && plan[moveDays(start,i).getDay()]){pick=i;break;} } btns[pick].click(); return true; })()`);
   const today=await ev(`(() => { const t=document.querySelector('.day-button[aria-current="date"]'); const o=document.querySelector('.day-button:not([aria-current]):not([aria-pressed="true"])'); const tc=getComputedStyle(t), oc=getComputedStyle(o); return { todayShadow: tc.boxShadow!=='none', otherShadow: oc.boxShadow!=='none', todayWeekColor: getComputedStyle(t.querySelector('.day-week')).color, otherWeekColor: getComputedStyle(o.querySelector('.day-week')).color }; })()`);
   check('P1-4 今天有可视标识', today.todayShadow===true&&today.otherShadow===false&&today.todayWeekColor!==today.otherWeekColor, JSON.stringify(today));
 
