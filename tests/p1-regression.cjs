@@ -52,8 +52,8 @@ const results=[]; const check=(n,ok,d='')=>{results.push({n,ok});console.log((ok
 
   // P1-4 today indicator (select a day that is NOT today)
   await ev(`(() => { const btns=[...document.querySelectorAll('#days button')]; const ti=btns.findIndex(b=>b.getAttribute('aria-current')==='date'); const start=weekStart(currentDate); let pick=-1; for(let i=0;i<7;i++){ if(i!==ti && plan[moveDays(start,i).getDay()]){pick=i;break;} } btns[pick].click(); return true; })()`);
-  const today=await ev(`(() => { const t=document.querySelector('.day-button[aria-current="date"]'); const o=document.querySelector('.day-button:not([aria-current]):not([aria-pressed="true"])'); const tc=getComputedStyle(t), oc=getComputedStyle(o); return { todayShadow: tc.boxShadow!=='none', otherShadow: oc.boxShadow!=='none', todayWeekColor: getComputedStyle(t.querySelector('.day-week')).color, otherWeekColor: getComputedStyle(o.querySelector('.day-week')).color }; })()`);
-  check('P1-4 今天有可视标识', today.todayShadow===true&&today.otherShadow===false&&today.todayWeekColor!==today.otherWeekColor, JSON.stringify(today));
+  const today=await ev(`(() => { const t=document.querySelector('.day-button[aria-current="date"]'); const o=document.querySelector('.day-button:not([aria-current]):not([aria-pressed="true"])'); const tc=getComputedStyle(t), oc=getComputedStyle(o); return { todayDot:getComputedStyle(t.querySelector('.log-mark')).backgroundColor,otherDot:getComputedStyle(o.querySelector('.log-mark')).backgroundColor, todayWeekColor: getComputedStyle(t.querySelector('.day-week')).color, otherWeekColor: getComputedStyle(o.querySelector('.day-week')).color }; })()`);
+  check('P1-4 今天有可视标识', today.todayDot!==today.otherDot&&today.todayWeekColor!==today.otherWeekColor, JSON.stringify(today));
 
   // P1-5 a11y tabs + skip + trend table
   const tabs=await ev(`(() => { const vl=document.querySelector('.view-tabs'); const pt=document.querySelector('.phase-nav'); const tab=document.querySelector('.phase-nav [data-phase="strength"]'); return { viewRole: vl.getAttribute('role'), phaseRole: pt&&pt.getAttribute('role'), tabRole: tab&&tab.getAttribute('role'), selected: tab&&tab.getAttribute('aria-selected'), tabindex: tab&&tab.tabIndex, panelRole: document.querySelector('#phase-strength').getAttribute('role'), skip: !!document.querySelector('.skip-link') }; })()`);
@@ -86,7 +86,7 @@ const results=[]; const check=(n,ok,d='')=>{results.push({n,ok});console.log((ok
   await ev('document.querySelector("#view-training").click(); true');
   await ev('document.querySelectorAll("#days button")[1].click(); true');
   const b3=await ev(`(async () => { const d=document.querySelector('#phase-strength [data-exercise="0"]'); d.open=true; const r=d.querySelector('[data-key="reps"][data-set="0"]'); r.value='10'; r.dispatchEvent(new Event('input',{bubbles:true})); await new Promise(r=>setTimeout(r,150)); [...document.querySelectorAll('.phase-nav [data-phase]')].find(x=>x.dataset.phase==='energy').click(); return { count: d.querySelector('.group-count').textContent, note: document.querySelector('#strength-energy-note').textContent }; })()`,true);
-  check('P1-6 组数口径一致', /1\/4/.test(b3.count)&&/已填完 1 组/.test(b3.note), JSON.stringify(b3));
+  check('P1-6 仅填次数不计完成', /0\/4/.test(b3.count)&&/填完一组/.test(b3.note), JSON.stringify(b3));
 
   // P1-3 delete set + undo
   await ev(`[...document.querySelectorAll('.phase-nav [data-phase]')].find(x=>x.dataset.phase==='strength').click(); true`);

@@ -145,8 +145,15 @@ function getJson(pathname) {
       summary: document.querySelector('#phase-strength [data-exercise="0"] summary strong')?.textContent
     };
   })()`, true);
-  check('旧 CSV 腿举可导入到新动作', importState.load === 40 && importState.reps === 10, JSON.stringify(importState));
-  check('导入成功提示', String(importState.error) === 'false' && importState.status.includes('已导入'), importState.status);
+  check('不同动作冲突时不覆盖', importState.error==='true' && !importState.load && importState.status.includes('不同动作'), importState.status);
+  const history = await evaluate(`(() => {
+    const k = dateKey(moveDays(currentDate,-14));
+    const original = {[k]:{exerciseNames:{0:'腿举',3:'坐姿腿弯举'},exercises:{0:{0:{load:40,reps:10}},3:{0:{load:20,reps:8}}}}};
+    const csv=makeCsv(original);
+    const next=mergeCsv(csv,{}).merged;
+    return {csv:makeCsv(next)===csv,first:next[k].exerciseNames[0],last:next[k].exerciseNames[3],weight:next[k].exercises[0][0].load};
+  })()`);
+  check('旧 CSV 独立导入保留原名和重量',history.csv && history.first==='腿举' && history.last==='坐姿腿弯举' && history.weight===40,JSON.stringify(history));
 
   // Export contains new names only
   const exported = await evaluate(`(() => {
@@ -184,7 +191,7 @@ function getJson(pathname) {
 
   // Screenshot Thursday strength
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await evaluate('document.querySelectorAll("#days button")[3].click(); true');
+  await evaluate('showFileStatus("");document.querySelectorAll("#days button")[3].click(); true');
   await sleep(300);
   const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   fs.writeFileSync(path.join(SHOTS, 'weekly-fitness-swap-thursday.png'), Buffer.from(shot.data, 'base64'));

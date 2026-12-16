@@ -50,22 +50,25 @@ const getJson=p=>new Promise((res,rej)=>{http.get({host:'127.0.0.1',port:PORT,pa
   const rem1=await evaluate('!document.querySelector("#backup-reminder").hidden');
   check('P0-4 有数据未备份时提醒出现', rem1===true);
   // click 立即导出 -> download + reminded + hidden
-  await evaluate('document.querySelector("#backup-export").click(); true');
+  await evaluate('document.querySelector("#manage").click();document.querySelector("#export").click();true');
   await sleep(800);
   const dlFiles=fs.readdirSync(DL).filter(f=>f.endsWith('.csv'));
-  const rem2=await evaluate(`({hidden:document.querySelector('#backup-reminder').hidden, remind:localStorage.getItem('weekly-fitness-log-v1-remind')})`);
-  check('P0-4 立即导出产生 CSV', dlFiles.length>0, dlFiles.join(','));
-  check('P0-4 导出后提醒消失并记录周', rem2.hidden===true && !!rem2.remind, JSON.stringify(rem2));
+  check('P0-4 导出产生 CSV', dlFiles.length>0, dlFiles.join(','));
+  await evaluate('document.querySelector("#confirm-cancel").click();true');
+  check('取消下载确认仍提醒',await evaluate('!backupReminder.hidden && !localStorage.getItem(backupKey)'));
+  await evaluate('document.querySelector("#export").click();document.querySelector("#confirm-ok").click();true');
+  const rem2=await evaluate('({hidden:backupReminder.hidden, at:JSON.parse(localStorage.getItem(backupKey)).at})');
+  check('P0-4 确认保存才更新备份时间', rem2.hidden && !!rem2.at, JSON.stringify(rem2));
   // reload -> still hidden (reminded this week)
   await evaluate('location.reload(); true'); await waitFor('document.readyState==="complete"&&document.querySelectorAll("#days button").length===7','reload2'); await sleep(300);
   const rem3=await evaluate('document.querySelector("#backup-reminder").hidden');
   check('P0-4 本周已备份不再提醒', rem3===true);
-  // dismiss path: clear remind, reload, dismiss
-  await evaluate(`localStorage.removeItem('weekly-fitness-log-v1-remind'); location.reload(); true`); await waitFor('document.readyState==="complete"&&document.querySelectorAll("#days button").length===7','reload3'); await sleep(300);
+  // Editing after confirmation restores the reminder.
+  await evaluate(`const w=document.querySelector('#weight');w.value='89';w.dispatchEvent(new Event('input',{bubbles:true}));true`); await waitFor('document.readyState==="complete"&&document.querySelectorAll("#days button").length===7','reload3'); await sleep(300);
   const rem4=await evaluate('!document.querySelector("#backup-reminder").hidden');
   await evaluate('document.querySelector("#backup-dismiss").click(); true'); await sleep(200);
   const rem5=await evaluate(`({hidden:document.querySelector('#backup-reminder').hidden, remind:!!localStorage.getItem('weekly-fitness-log-v1-remind')})`);
-  check('P0-4 清除后提醒重现', rem4===true);
+  check('P0-4 编辑后提醒重现', rem4===true);
   check('P0-4 dismiss 隐藏并记录', rem5.hidden===true&&rem5.remind===true, JSON.stringify(rem5));
 
   // P0-1 slope unit on temp day (variant: picker retains selection)

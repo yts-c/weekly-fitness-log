@@ -35,7 +35,9 @@ const results = []; const check = (n, ok, d='') => { results.push({n,ok}); conso
   await ev(`(() => { const d=document.querySelector('#phase-strength [data-exercise="0"]'); d.open=true; d.querySelector('.add-set').click(); return true; })()`); await sleep(150);
   check('触控 remove-set ≥44', (await H('[data-remove-set]')) >= 44, String(await H('[data-remove-set]')));
   check('触控 set-action ≥44', (await H('.set-action.add-set')) >= 44, String(await H('.set-action.add-set')));
+  await ev('document.querySelector("#back").click();document.querySelector("#manage").click();true');
   check('触控 clear-day ≥44', (await H('[data-clear-day]')) >= 44, String(await H('[data-clear-day]')));
+  await ev('document.querySelector("#close-menu").click();document.querySelector("[data-exercise] summary").click();true');
   // undo button
   await ev(`(() => { const d=document.querySelector('#phase-strength [data-exercise="0"]'); const l=d.querySelector('[data-key="load"][data-set="4"]'); l.value='20'; l.dispatchEvent(new Event('input',{bubbles:true})); return true; })()`); await sleep(120);
   await ev('document.querySelector(\'#phase-strength [data-exercise="0"] [data-remove-set="4"]\').click(); true'); await sleep(150);

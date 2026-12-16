@@ -13,15 +13,15 @@
   <style>
     :root {
       color-scheme: dark;
-      --background: #0b0e12;
-      --surface: #15191f;
+      --background: #0e1013;
+      --surface: #191c21;
       --surface-raised: #1b2028;
       --field: #0e1218;
       --ink: #f4f5f7;
-      --muted: #b8bec9;
-      --line: #2e3540;
+      --muted: #adb2bb;
+      --line: #2b2e33;
       --control-line: #414b59;
-      --accent: #ffbf63;
+      --accent: #ffb552;
       --accent-ink: #201509;
       --error: #ff9989;
       --radius: 17px;
@@ -51,7 +51,7 @@
         linear-gradient(90deg, #090c107d, #090c1014 78%);
     }
     .top .wrap { position: relative; z-index: 2; }
-    .topbar, .section-head, .day-title, .card-line, .workout-caption {
+    .topbar, .section-head, .card-line, .workout-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     h1, h2, p { margin: 0; }
@@ -60,12 +60,6 @@
       letter-spacing: -.045em; text-shadow: 0 2px 14px #000b;
     }
     h2 { font-size: 1.125rem; line-height: 1.45; }
-    .file-actions { display: flex; flex: none; gap: 6px; }
-    .file-button {
-      flex: none; min-height: 44px; border: 1px solid #f4f5f752; border-radius: 9px;
-      background: #0e1218c7; color: var(--ink); padding: 8px 10px; font-size: .875rem;
-    }
-    .file-button:hover:not(:disabled) { background: var(--surface-raised); border-color: var(--accent); }
     .file-status { font-size: .875rem; line-height: 1.55; color: var(--accent); }
     .file-status:not(:empty) { margin-top: 12px; }
     .file-status[data-error="true"] { color: var(--error); }
@@ -103,13 +97,6 @@
     .weight-average { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
     .weight-average strong, .inline-kcal { color: var(--accent); font-variant-numeric: tabular-nums; }
     a[href="#weight"] { color: var(--accent); text-underline-offset: 3px; }
-    .week-heading { text-align: center; flex: 1; min-width: 0; }
-    .week-heading h2 { font-variant-numeric: tabular-nums; font-size: clamp(.93rem, 4.2vw, 1.13rem); }
-    .week-button {
-      min-width: 48px; min-height: 44px; padding: 0 6px; flex: none; font-size: .875rem;
-      border: 1px solid var(--line); color: var(--ink); background: var(--surface-raised); border-radius: 9px;
-    }
-    .week-button:hover { border-color: var(--accent); }
     .current-week { padding: 0 8px; margin: 3px auto 0; min-height: 44px; font-size: .875rem; color: var(--accent); border: 0; background: transparent; }
     .current-week:hover { text-decoration: underline; }
     .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
@@ -145,9 +132,6 @@
       margin-top: 10px; padding: 14px;
       border: 1px dashed var(--control-line); border-radius: 10px; background: var(--field);
     }
-    .day-title { gap: 8px; margin: 14px 2px 5px; flex-wrap: wrap; }
-    .day-title h2 { font-size: 1.25rem; }
-    .day-time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
     .unit-input { display: flex; align-items: center; gap: 8px; }
     input[type="number"], select {
       width: 100%; min-width: 0; min-height: 44px; padding: 7px 9px; border: 1px solid var(--control-line);
@@ -230,13 +214,6 @@
     .saved { color: var(--muted); font-size: .875rem; line-height: 1.5; min-height: 21px; margin: 2px 3px; }
     .saved[data-error="true"] { color: var(--error); }
     .privacy { color: var(--muted); margin: 5px 3px 0; font-size: .875rem; line-height: 1.5; }
-    .backup-reminder {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px 12px; padding: 12px 14px; margin-bottom: 12px;
-      border: 1px solid #775732; border-radius: 12px; background: #332519;
-    }
-    .backup-reminder p { flex: 1; min-width: 200px; margin: 0; font-size: .875rem; line-height: 1.5; color: var(--ink); }
-    .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     #storage-recover { margin: 2px 3px 6px; }
     .skip-link {
       position: fixed; left: 12px; top: -60px; z-index: 20; padding: 10px 14px;
@@ -248,8 +225,6 @@
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
       clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap;
     }
-    .day-button[aria-current="date"]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 2px var(--accent); }
-    .day-button[aria-current="date"]:not([aria-pressed="true"]) .day-week { color: var(--accent); }
     .undo-toast {
       position: fixed; left: 50%; transform: translateX(-50%); z-index: 15;
       bottom: calc(70px + env(safe-area-inset-bottom));
@@ -266,7 +241,7 @@
     .confirm-actions button { min-height: 44px; padding: 6px 14px; border-radius: 9px; font-size: .875rem; }
     .confirm-cancel { border: 1px solid var(--line); background: var(--field); color: var(--ink); }
     .confirm-ok { border: 1px solid var(--error); background: transparent; color: var(--error); font-weight: 600; }
-    .clear-day { margin: 0 2px 10px; min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: .8125rem; }
+
     .clear-day:hover { border-color: var(--error); color: var(--error); }
     @media (max-width: 370px) {
       .wrap { width: calc(100% - 24px); }
@@ -274,6 +249,126 @@
       .week-days { gap: 3px; }
       .cardio-fields { gap: 9px; }
       select { width: 65px; }
+    }
+    .brand,.subline,.view-tabs button,#menu>button,.week-button,.number,.metrics .card-line>div{display:flex;align-items:center}
+    .brand{font-weight:600;gap:7px;font-size:13px;letter-spacing:.8px}
+    .brand svg,.metrics svg,.metrics strong,.day-button[aria-current=date]:not([aria-pressed=true]) .day-week{color:var(--accent)}
+    #manage,#back,#close-menu,.return-list{border:0;min-height:44px;color:var(--ink);background:transparent}
+    #manage{border-radius:100%;width:44px;background:#111317c9;position:relative;letter-spacing:2px}
+    #manage.attention:after{position:absolute;top:4px;right:3px;content:"";width:7px;height:7px;background:var(--accent);border-radius:100%}
+    .top{padding:12px 0 7px}
+    .top::after{background:linear-gradient(0deg,var(--background),transparent 52%),linear-gradient(90deg,#0a0c10 0%,#0a0c10e3 27%,#11121730 87%)}
+    h1{font-size:clamp(26px,7.4vw,32px);margin-top:11px;letter-spacing:-.6px}
+    .subline{color:#dddfe5;gap:3px;font-size:13px;margin-left:-12px;flex-wrap:wrap}
+    .week-button{width:42px;justify-content:center;border:0;background:transparent;color:inherit;min-height:44px;padding:0}
+    #slot{padding-left:12px;border-left:1px solid #ffffff45;margin-left:4px;white-space:nowrap}
+    #current{margin:0 0 0 auto}
+    #menu{color:var(--ink);background:#1b1e23;width:min(100%,510px);max-width:100%;border:0;border-radius:24px 24px 0 0;margin:auto auto 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom))}
+    #menu::backdrop{background:#000a}
+    #menu>button{border:0;border-top:1px solid #36393e;width:100%;min-height:55px;gap:12px;color:var(--ink);background:none;padding:0;font-size:15px}
+    #menu .clear-day,.remove-movement{color:var(--error)}
+    #menu #close-menu{width:44px;display:grid;place-items:center}
+    #backup-dismiss{min-height:44px;color:var(--accent);background:none;border:0;padding:0}
+    #backup-text{margin-top:8px}
+    #backup-changes{padding-bottom:8px}
+    #conflict{color:var(--error);line-height:1.6;padding:10px;background:var(--surface)}
+    #conflict button{margin:8px 6px 0 0}
+    .week-days{margin:0 0 16px;gap:4px}
+    .day-button{border:0;border-radius:14px;min-height:60px;background:transparent;position:relative;align-content:center;line-height:1.25}
+    .day-week{font-size:12px}
+    .day-number{font-size:17px}
+    .log-mark{width:4px;height:4px}
+    .day-button[aria-current=date] .log-mark{background:var(--accent)}
+    .day-button[aria-current=date][aria-pressed=true] .log-mark{background:var(--accent-ink)}
+    .day-button[data-logged=true]:not([aria-current]) .log-mark{width:11px;height:3px;border-radius:2px;background:#888f9b}
+    .day-button[data-logged=true][aria-pressed=true] .log-mark{background:#402808}
+    .card{border:0;box-shadow:none}
+    .metrics{font-size:13px;color:var(--muted);margin-bottom:9px}
+    .metrics .card-line>div{gap:6px;align-items:baseline}
+    .metrics b{color:var(--ink);font-size:26px;line-height:1.1;letter-spacing:-.7px}
+    #goal{font-size:18px;color:#999fa9;margin-left:-4px;font-weight:600}
+    .track,.track span{display:flex;gap:3px}
+    .track{margin:13px 0 10px;gap:7px;border-radius:3px}
+    .track i{height:5px;border-radius:3px;flex:1;background:#383c43}
+    .track .lit{background:var(--accent)}
+    .phase-nav{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0;margin-bottom:16px;top:0}
+    .phase-nav button{height:47px;position:relative;font-size:15px}
+    .phase-nav button[aria-pressed=true]{color:var(--accent);background:none}
+    .phase-nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);background:currentColor;width:28px;height:3px;border-radius:4px}
+    .workouts{background:none;padding:0}
+    .workout-caption h2{font-size:15px}
+    .workout-caption .fine,.hint,.saved,.training-progress{font-size:13px}
+    .movements{border-radius:var(--radius);background:var(--surface);padding:0 14px}
+    .movements details:first-child{border:none}
+    .movements summary{min-height:62px;gap:10px;font-size:15px}
+    .number{justify-content:center;min-width:30px;height:30px;border-radius:100%;background:#292d34;color:#c4c7cd;font-weight:600;font-size:12px}
+    [data-state=done] .number{background:var(--accent);color:var(--accent-ink);font-size:16px}
+    [data-state=partial] .number{background:#392f22;color:var(--accent)}
+    [data-state]:not([data-state=empty]) .group-count{color:var(--accent)}
+    .chevron{transform:rotate(-45deg);margin:0 3px 0 0;border-color:#9299a3}
+    .hint,.saved,.training-progress{text-align:center}
+    .hint{margin:12px 0}
+    .entry-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px}
+    .editing :is(.brand,#manage,.week-button,#current,#days,.metrics,.phase-nav,.workout-caption,.temporary-add,.training-progress,.progress-hint,[data-cancel-temporary],.movements details:not([open]),.movements summary,.exercise-demo .demo-link){display:none}
+    .editing .topbar{justify-content:flex-start}
+    .editing .subline{margin-left:0;min-height:44px}
+    .editing .subline .demo-link{margin-left:auto;font-size:13px;text-decoration:none}
+    .editing h1{font-size:23px;margin-top:3px}
+    .editing .movements{padding:0;background:none}
+    .editing details{border:0}
+    .editing .top{margin-bottom:9px}
+    #back{padding:0;color:var(--muted);font-size:14px}
+    .set-grid{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 32px;text-align:center;padding:16px 14px 12px;border-radius:17px 17px 0 0;background:var(--surface);margin:0;gap:8px}
+    .set-grid .set-label{font-size:13px;color:var(--ink)}
+    .set-grid input{text-align:center}
+    .set-grid .set-check{font-size:18px;color:var(--accent)}
+    .set-actions{padding:0 14px 16px;background:var(--surface);border-radius:0 0 17px 17px}
+    .set-actions button{flex:1;white-space:nowrap;font-size:13px;font-weight:600;background:#292d33;border:0}
+    .return-list,.temporary-start .temporary-action{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;min-height:46px;font-size:15px;font-weight:650}
+    .exercise-demo{margin:14px 0;padding:12px}
+    .history{display:block;color:var(--accent);margin-bottom:12px}
+    .history select{width:100%;margin-top:6px}
+    .view-tabs button{flex-direction:column;justify-content:center;gap:3px;font-size:12px;height:54px}
+    .view-tabs button[aria-pressed=true]{border-color:transparent;background:none}
+    .view-nav{background:#13161b}
+    .weigh-columns,.chart-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+    .chart-heading{flex-wrap:wrap}
+    .chart-heading h2{color:var(--ink);font-size:15px}
+    .chart-heading .fine{font-size:12px}
+    .weigh-columns>div:last-child{text-align:right}
+    .weigh-columns strong{display:block;color:var(--accent);font-size:17px;line-height:44px}
+    #weight{width:100px;min-height:44px;color:var(--ink);font-size:28px;line-height:1.2;font-weight:650;letter-spacing:-.5px;background:transparent;padding:0;border:0;border-radius:0;border-bottom:1px dashed var(--control-line)}
+    #weight:placeholder-shown{font-size:16px}
+    #weight[aria-invalid=true]{border-color:var(--error)}
+    .weigh-columns .unit-input{gap:4px}
+    .weight-average{margin-top:8px;padding-top:8px;font-size:12px}
+    .weight-average strong{color:var(--ink)}
+    .trend-range{justify-content:space-between;background:var(--surface);margin-bottom:12px}
+    .trend-value{font-size:17px}
+    .trend-reading{margin:10px 0}
+    .trend-meta,.trend-legend{font-size:12px}
+    .set-grid .set-check:not(.complete){color:var(--muted)}
+    .set-grid .complete{font-weight:650}
+    .saved[data-error=true]{background:#301c1c;padding:10px;border-radius:10px}
+    .training-progress{margin-bottom:6px}
+    .top .demo-link{white-space:nowrap}
+    .metrics .card-line{flex-wrap:wrap;gap:6px}
+    #menu:focus{outline:none}
+    .editing #back:focus-visible{outline-offset:-1px;border-radius:6px}
+    .editing .subline{gap:5px}
+    @media(max-width:390px){.editing #slot{display:none}}
+    
+    .trend-range button{flex:1}
+    .logged-duration{margin-top:12px}
+    .meal-list{gap:16px 14px;padding:18px 0}
+    .meal-list dt{font-weight:600}
+    .undo-toast{width:max-content;bottom:calc(83px + env(safe-area-inset-bottom))}
+    @media(max-width:370px){
+      .movements{padding:0 10px}.movements summary{gap:6px;font-size:14px}
+      .set-grid{padding-inline:9px;gap:5px}.set-grid>span,.set-grid .set-label{font-size:12px}
+      .set-actions{padding-inline:9px}.set-actions button{font-size:12px;padding-inline:5px}
+      .metrics,.subline,.group-count,.workout-caption .fine{font-size:12px}
+      .editing #slot{display:none}.workout-caption{gap:5px}
     }
   </style>
 </head>
@@ -286,60 +381,61 @@
     </picture>
     <div class="wrap">
       <div class="topbar">
-        <h1>每周训练记录</h1>
-        <div class="file-actions">
-          <button class="file-button" id="import" type="button" aria-label="导入 CSV">导入</button>
-          <button class="file-button" id="export" type="button" aria-label="导出 CSV" disabled>导出</button>
-          <input id="import-file" type="file" accept=".csv,text/csv" hidden>
-        </div>
+        <span class="brand"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12M1 12h2M21 12h2"/></svg>每周训练记录</span>
+        <button type="button" id="manage" aria-label="数据管理与备份">•••</button>
+        <button type="button" id="back" hidden>‹　力量训练</button>
+      </div>
+      <h1 id="headline"></h1>
+      <div class="subline">
+        <button class="week-button" id="previous" type="button" aria-label="上一周"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span id="week-range"></span>
+        <button class="week-button" id="next" type="button" aria-label="下一周"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <span id="slot"></span>
+        <button class="current-week" id="current" type="button" hidden>回到本周</button>
       </div>
       <p class="file-status" id="file-status" role="status"></p>
     </div>
   </header>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="section-head"><h2 id="menu-title">数据管理</h2><button id="close-menu" aria-label="关闭"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="fine" id="backup-text"></p><p class="fine" id="backup-changes"></p>
+    <div id="backup-reminder" hidden><button id="backup-dismiss">本周不再提醒</button></div>
+    <button id="export" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出 CSV</button>
+    <button id="import"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>导入 CSV</button>
+    <input id="import-file" type="file" accept=".csv,text/csv" hidden>
+    <button class="clear-day" data-clear-day hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>清空当天记录</button>
+    <p class="privacy">数据只保存在当前浏览器。清理浏览器数据、更换设备或添加到主屏幕前，请先导出 CSV 并确认文件已保存。</p>
+  </dialog>
   <main class="wrap" id="main">
-    <div id="backup-reminder" class="backup-reminder" hidden>
-      <p>本周尚未备份记录。导出 CSV 可防止浏览器清理导致丢失。</p>
-      <div class="backup-actions">
-        <button type="button" class="temporary-action" id="backup-export">立即导出</button>
-        <button type="button" class="temporary-action" id="backup-dismiss">本周不再提醒</button>
-      </div>
+    <div id="conflict" role="alert" hidden>其他页面同时修改了同一条记录，已保留先保存的版本。请在关闭前导出本页草稿核对。
+      <button class="temporary-action" id="download-draft">导出冲突草稿</button>
+      <button class="temporary-action" id="dismiss-conflict">知道了</button>
     </div>
-    <section class="card" aria-label="选择星期和日期">
-      <div class="section-head">
-        <button class="week-button" id="previous" type="button" aria-label="上一周">上周</button>
-        <div class="week-heading">
-          <h2 id="week-range"></h2>
-          <button class="current-week" id="current" type="button" hidden>回到本周</button>
-        </div>
-        <button class="week-button" id="next" type="button" aria-label="下一周">下周</button>
-      </div>
-      <div class="week-days" id="days" role="group" aria-label="选择记录日期"></div>
-    </section>
+    <div class="week-days" id="days" role="group" aria-label="选择记录日期"></div>
     <section id="training-view" data-view-panel="training" role="tabpanel" aria-labelledby="view-training">
       <section id="day-log" aria-labelledby="day-heading"></section>
     </section>
     <section id="weight-view" data-view-panel="weight" role="tabpanel" aria-labelledby="view-weight" hidden>
-      <section class="card">
-        <div class="card-line">
-          <h2><label for="weight">当日体重</label></h2>
-          <div class="unit-input weight-entry">
-            <input id="weight" type="number" min="1" step="any" inputmode="decimal" data-key="weight" placeholder="—" aria-describedby="kg-unit">
-            <span class="unit" id="kg-unit">kg</span>
+      <section class="card weigh-in">
+        <div class="weigh-columns">
+          <div>
+            <label for="weight">当日体重</label>
+            <div class="unit-input"><input id="weight" type="number" min="1" step="any" inputmode="decimal" data-key="weight" placeholder="点此填写" aria-describedby="kg-unit"><span class="unit" id="kg-unit">kg</span></div>
           </div>
+          <div><span>7 日均值</span><strong id="week-rolling">— kg</strong></div>
         </div>
-        <p class="card-line fine weight-average">
-          <span id="weight-label">本周平均体重</span><strong id="average" aria-labelledby="weight-label">— kg</strong>
-        </p>
+        <p class="card-line fine weight-average"><span id="weight-label">本周平均体重</span><strong id="average" aria-labelledby="weight-label">— kg</strong></p>
       </section>
-      <section class="card trend-card" aria-labelledby="trend-title">
-        <div class="section-head">
-          <h2 id="trend-title">体重趋势</h2>
           <div class="trend-range" id="trend-range" role="group" aria-label="体重趋势范围" hidden>
             <button type="button" data-days="7" aria-pressed="false">7 天</button>
             <button type="button" data-days="30" aria-pressed="true">30 天</button>
             <button type="button" data-days="90" aria-pressed="false">90 天</button>
             <button type="button" data-days="0" aria-pressed="false">全部</button>
           </div>
+      <section class="card trend-card" aria-labelledby="trend-title">
+        <div class="chart-heading">
+          <h2 id="trend-title">体重趋势</h2>
+          <p class="fine" id="trend-change"></p>
         </div>
         <p class="fine trend-empty" id="trend-empty">填一次体重就会出现第一个点。小点为当日体重，实线为 7 日移动平均。</p>
         <div id="trend-content" hidden>
@@ -355,7 +451,6 @@
             <thead><tr><th scope="col">日期</th><th scope="col">当日体重（kg）</th><th scope="col">7日均（kg）</th></tr></thead>
             <tbody></tbody>
           </table>
-          <p class="fine" id="trend-change"></p>
         </div>
       </section>
     </section>
@@ -363,15 +458,15 @@
     <div id="record-meta">
       <p class="saved" id="save-status" role="status">输入后自动保存</p>
       <button type="button" class="temporary-action" id="storage-recover" hidden>重置本地存储并恢复保存</button>
-      <p class="privacy">记录保存在当前浏览器。换设备时，先导出 CSV，再在新设备上导入。建议每周导出备份；添加到主屏幕或更换浏览器前同样先导出（不同入口的数据互不相通）。</p>
+
     </div>
     <noscript>请在支持 JavaScript 的浏览器中打开训练记录。</noscript>
   </main>
   <nav class="view-nav" id="view-nav" aria-label="主要页面">
     <div class="wrap view-tabs" role="tablist" aria-label="主要页面">
-      <button id="view-training" type="button" role="tab" data-view="training" aria-controls="training-view" aria-pressed="true" aria-selected="true" tabindex="0">训练</button>
-      <button id="view-weight" type="button" role="tab" data-view="weight" aria-controls="weight-view" aria-pressed="false" aria-selected="false" tabindex="-1">体重</button>
-      <button id="view-meal" type="button" role="tab" data-view="meal" aria-controls="meal-view" aria-pressed="false" aria-selected="false" tabindex="-1">饮食</button>
+      <button id="view-training" type="button" role="tab" data-view="training" aria-controls="training-view" aria-pressed="true" aria-selected="true" tabindex="0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12M1 12h2M21 12h2"/></svg>训练</button>
+      <button id="view-weight" type="button" role="tab" data-view="weight" aria-controls="weight-view" aria-pressed="false" aria-selected="false" tabindex="-1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M7 8q5-4 10 0M12 11l3-4"/></svg>体重</button>
+      <button id="view-meal" type="button" role="tab" data-view="meal" aria-controls="meal-view" aria-pressed="false" aria-selected="false" tabindex="-1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6q0 3 3 3t3-3V3M7 3v18M19 21V3q-5 2-5 10h5"/></svg>饮食</button>
     </div>
   </nav>
   <div class="undo-toast" id="undo-toast" role="status" hidden>
@@ -539,7 +634,34 @@
     };
     const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推"]);
     const exerciseLibrary = Object.keys(exerciseDemos);
-    const legacyExerciseAliases = { "腿举": "哑铃高脚杯深蹲", "坐姿腿弯举": "俯卧腿弯举" };
+    const previousNames = { 0: "腿举", 3: "坐姿腿弯举" };
+    // Old Thursday entries stored positions only. Do not infer an exercise across the equipment change.
+    const unknownName = i => previousNames[i] + " / " + plan[4].exercises[i] + "（待确认）";
+    const historicalNames = Object.keys(previousNames).flatMap(i => [previousNames[i], unknownName(i)]);
+    function recordedAt(log, i) {
+      return log?.setCounts?.[i] || Object.values(log?.exercises?.[i] || {}).some(hasSet);
+    }
+    function scheduledNames(date, log) {
+      const names = [...plan[date.getDay()].exercises];
+      if (date.getDay() !== 4) return names;
+      for (const i of Object.keys(previousNames)) {
+        const saved = log?.exerciseNames?.[i];
+        if ([names[i], previousNames[i], unknownName(i)].includes(saved)) names[i] = saved;
+        else if (recordedAt(log,i) && dateKey(date) < "2026-12-15") names[i] = unknownName(i);
+      }
+      return names;
+    }
+    function pinName(log, i, name) {
+      if (currentDate.getDay() === 4 && previousNames[i]) (log.exerciseNames ||= {})[i] = name;
+    }
+    function completeSet(set) {
+      return numeric(set?.load) !== "" && set.load >= 0 && Number.isInteger(set.reps) && set.reps > 0;
+    }
+    function hasTraining(log) {
+      return (numeric(log?.slope) !== "" && log.slope >= 0 && (log.slopeUnit !== "°" || log.slope < 90)
+        && log.speed > 0 && log.minutes >= 1) ||
+        Object.values(log?.exercises || {}).some(sets => Object.values(sets || {}).some(completeSet));
+    }
     const defaultSets = 4;
     const maxExerciseSets = 100;
     const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
@@ -564,6 +686,13 @@
     const importFile = document.querySelector("#import-file");
     const fileStatus = document.querySelector("#file-status");
     const backupReminder = document.querySelector("#backup-reminder");
+    const menu=document.querySelector("#menu");
+    document.querySelector("#manage").onclick=()=>{updateBackupReminder();menu.showModal();};
+    document.querySelector("#close-menu").onclick=()=>menu.close();
+    menu.onclick=e=>{if(e.target===menu) {
+      const r=menu.getBoundingClientRect();
+      if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)menu.close();
+    }};
     const storageRecover = document.querySelector("#storage-recover");
     const undoToast = document.querySelector("#undo-toast");
     const undoMessage = document.querySelector("#undo-message");
@@ -614,10 +743,6 @@
       return moveDays(date, -((date.getDay() + 6) % 7));
     }
 
-    function formatDate(date) {
-      return date.getFullYear() + "." + (date.getMonth() + 1) + "." + date.getDate();
-    }
-
     function numeric(value) {
       return typeof value === "number" && Number.isFinite(value) ? value : "";
     }
@@ -651,7 +776,10 @@
 
     function updateTrend() {
       const days = dailyWeights();
+      const rolling=movingAverageAt(days,currentDate);
+      document.querySelector("#week-rolling").textContent=(rolling===null?"—":rolling.toFixed(1))+" kg";
       const latest = days.at(-1);
+      trendChange.hidden=!latest;
       trendRange.hidden = !latest;
       trendEmpty.hidden = Boolean(latest);
       trendContent.hidden = !latest;
@@ -667,7 +795,8 @@
       const start = trendRangeDays ? moveDays(latest.date, -(trendRangeDays - 1)) : days[0].date;
       trendSeries = days.filter(point => point.date >= start)
         .map(point => ({ ...point, ma: movingAverageAt(days, point.date) }));
-      if (followsLatest || !trendSeries.some(point => dateKey(point.date) === trendSelection)) trendSelection = dateKey(latest.date);
+      if (trendSeries.some(point=>dateKey(point.date)===dateKey(currentDate))) trendSelection=dateKey(currentDate);
+      else if (followsLatest || !trendSeries.some(point => dateKey(point.date) === trendSelection)) trendSelection = dateKey(latest.date);
       const maPoints = trendSeries.filter(point => point.ma !== null);
       const difference = maPoints.length > 1 ? maPoints.at(-1).ma - maPoints[0].ma : 0;
       const roundedDifference = Math.round(difference * 10) / 10;
@@ -772,7 +901,7 @@
         const selected = point.key === trendSelection;
         ctx.beginPath();
         ctx.arc(point.x, point.y, selected ? 5 : 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = selected ? accent : "#ffbf6366";
+        ctx.fillStyle = selected ? accent : "#adb2bb";
         ctx.strokeStyle = selected ? surface : "transparent";
         ctx.lineWidth = selected ? 2 : 0;
         ctx.fill();
@@ -835,9 +964,9 @@
 
     function sessionForDate(date, log) {
       const planned = plan[date.getDay()];
-      if (planned) return planned;
+      if (planned) return { ...planned, exercises: scheduledNames(date, log) };
       if (log?.temporary !== true && !hasWorkout(log)) return null;
-      const exercises = log?.temporaryExercises || [];
+      const exercises = (log?.temporaryExercises || []).filter(name => exerciseLibrary.includes(name) || historicalNames.includes(name));
       const first = Object.values(plan).find(session => session.exercises.includes(exercises[0]));
       return { focus: "临时训练", exercises, guide: first?.guide, temporary: true };
     }
@@ -858,43 +987,126 @@
       saveStatus.dataset.error = String(error);
     }
 
+    const backupKey = storageKey + "-backup-v2";
+    const clean = x => JSON.parse(JSON.stringify(x));
+    const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+    let baseline = clean(logs), writeFailed = false, pendingWrite = Promise.resolve(), writing = 0;
+    function readLatest() {
+      const data = JSON.parse(localStorage.getItem(storageKey) ?? "{}");
+      if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("存储内容异常");
+      return data;
+    }
+    function exclusive(fn) {
+      if (navigator.locks) return navigator.locks.request(storageKey,fn);
+      return Promise.resolve().then(fn);
+    }
+    // Three-way merge under a cross-tab lock. Arrays and structural edits are atomic.
+    function mergeEdits(base, edited, remote) {
+      if (equal(edited,base)) return remote;
+      if (equal(remote,base) || equal(edited,remote)) return edited;
+      const object = v => v && typeof v === "object" && !Array.isArray(v);
+      if (!object(edited) || !object(remote) || (base !== undefined && !object(base))) throw new Error("conflict");
+      for (const key of ["temporaryExercises","exerciseNames","setCounts"]) {
+        if (!equal(edited[key],remote[key]) && !equal(edited.exercises,remote.exercises)
+            && (!equal(base?.exercises,remote.exercises) && !equal(base?.[key],edited[key])
+              || !equal(base?.exercises,edited.exercises) && !equal(base?.[key],remote[key]))) throw new Error("conflict");
+      }
+      const out = {...remote};
+      for (const k of new Set([...Object.keys(base || {}),...Object.keys(edited)])) {
+        const value = mergeEdits(base?.[k],edited[k],remote[k]);
+        if (value === undefined) delete out[k];
+        else out[k]=value;
+      }
+      return out;
+    }
     function save() {
       const key = dateKey(currentDate);
       if (!hasData(logs[key])) delete logs[key];
-      try {
-        if (storageError) throw new Error("Existing storage unavailable");
-        localStorage.setItem(storageKey, JSON.stringify(logs));
-        if (main.querySelector('[aria-invalid="true"]')) status("请检查标红的数字，该项尚未保存。", true);
-        else status("已自动保存");
-      } catch {
-        status("浏览器未能保存记录，本页关闭前请先导出 CSV。", true);
-      }
       updateSummary();
       updateEnergy();
       updateBackupReminder();
+      writing++;
+      pendingWrite = exclusive(() => {
+        if (storageError) throw new Error("unavailable");
+        const latest = readLatest(), local = clean(logs);
+        let combined;
+        try { combined = mergeEdits(baseline,local,latest); }
+        catch {
+          // Keep the most recently committed value. Never silently discard the other draft.
+          conflictDraft = local;
+          logs = latest;
+          baseline = clean(latest);
+          refreshKeepingDetail();
+          document.querySelector("#conflict").hidden=false;
+          hideUndo();
+          return;
+        }
+        localStorage.setItem(storageKey, JSON.stringify(combined));
+        baseline = clean(combined);
+        writeFailed = false;
+        if (!equal(combined,local)) { logs=combined; refreshKeepingDetail(); }
+        if (main.querySelector('[aria-invalid="true"]')) status("请检查标红的数字，该项尚未保存。",true);
+        else status("已自动保存");
+      }).catch(() => {
+        writeFailed = true;
+        updateRecordMeta();
+        status("浏览器未能保存记录，本页关闭前请先导出 CSV。", true);
+      }).finally(()=>{writing--;});
+      return pendingWrite;
     }
 
-    function currentWeekKey() {
-      return dateKey(weekStart(new Date()));
+    function syncOtherTab() {
+      if (storageError || writing || writeFailed) return;
+      try {
+        const latest=readLatest();
+        if (equal(baseline,latest)) return;
+        const key=dateKey(currentDate), changed=!equal(logs[key],latest[key]);
+        baseline=clean(latest);
+        logs=latest;
+        if (changed) refreshKeepingDetail();
+        else {updateSummary();updateTrend();updateEnergy();updateBackupReminder();}
+        status("已同步其他页面的更新");
+      } catch { status("无法读取最新记录，请先导出 CSV。",true); }
     }
-
-    function markReminded() {
-      try { localStorage.setItem(remindKey, currentWeekKey()); } catch {}
+    window.addEventListener("storage", e=>{
+      if (e.key===storageKey || e.key===null) syncOtherTab();
+      if (e.key===backupKey || e.key===remindKey) updateBackupReminder();
+    });
+    window.addEventListener("pageshow",syncOtherTab);
+    document.addEventListener("visibilitychange",()=>{if (!document.hidden) syncOtherTab();});
+    function currentWeekKey() { return dateKey(weekStart(new Date())); }
+    function backupState() {
+      const hashes={};
+      for (const [key,day] of Object.entries(logs)) {
+        if (!hasData(day)) continue;
+        let hash=2166136261;
+        for (const ch of JSON.stringify(day)) hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+        hashes[key]=hash;
+      }
+      return hashes;
     }
-
     function updateBackupReminder() {
-      const has = Object.values(logs).some(hasData);
-      let reminded = false;
-      try { reminded = localStorage.getItem(remindKey) === currentWeekKey(); } catch {}
-      backupReminder.hidden = !has || reminded;
+      let backup={}, dismissed=false;
+      try {
+        backup=JSON.parse(localStorage.getItem(backupKey)||"{}") || {};
+        dismissed=localStorage.getItem(remindKey)===currentWeekKey();
+      } catch {}
+      const now=backupState(), previous=backup.days||{};
+      const changed=[...new Set([...Object.keys(now),...Object.keys(previous)])].filter(k=>now[k]!==previous[k]).length;
+      const time=backup.at ? new Date(backup.at).toLocaleString("zh-CN",{hour12:false}) : "尚未确认备份";
+      document.querySelector("#backup-text").textContent=(backup.at?"上次确认备份 · ":"")+time;
+      document.querySelector("#backup-changes").textContent=changed ? changed+" 天的记录有变化" : "暂无待备份的变化";
+      backupReminder.hidden=!changed||dismissed;
+      document.querySelector("#manage").classList.toggle("attention",!backupReminder.hidden);
     }
-
     function recoverStorage() {
       try {
         const raw = localStorage.getItem(storageKey);
         if (raw !== null) localStorage.setItem(storageBackupKey, raw);
         localStorage.setItem(storageKey, JSON.stringify(logs));
+        baseline = clean(logs);
         storageError = false;
+        writeFailed = false;
         storageRecover.hidden = true;
         status("本地存储已重置，自动保存已恢复；无法读取的旧数据已另行备份。");
       } catch {
@@ -921,7 +1133,8 @@
     }
 
     let confirmResolve = null;
-    function confirmDialog(message) {
+    function confirmDialog(message, ok = "确认清空") {
+      confirmOk.textContent = ok;
       confirmMessage.textContent = message;
       confirmOverlay.hidden = false;
       confirmCancel.focus();
@@ -972,7 +1185,7 @@
       let reps = 0;
       for (const [index, name] of session.exercises.entries()) {
         for (const set of Object.values(log.exercises?.[index] || {})) {
-          if (!hasSet(set)) continue;
+          if (!completeSet(set)) continue;
           groups += 1;
           const setReps = Number.isInteger(set?.reps) && set.reps >= 1 ? set.reps : 0;
           reps += setReps * (unilateral.has(name) ? 2 : 1);
@@ -1011,6 +1224,26 @@
       const total = strengthKcal === null && walkingKcal === null
         ? null : (strengthKcal ?? 0) + (walkingKcal ?? 0);
 
+      const goal=session.exercises.reduce((n,_,i)=>n+exerciseSetCount(log,i),0);
+      document.querySelector("#finished").textContent=strength.groups;
+      document.querySelector("#goal").textContent=" / "+goal;
+      document.querySelector("#burn").textContent=total??"—";
+      document.querySelector("#percent").textContent=goal?Math.round(strength.groups/goal*100)+"%":"—";
+      document.querySelector("#estimate").textContent=(strength.groups?"力量"+(strength.estimated?"约 ":" ")+Math.round(strength.minutes)+" 分钟 · ":"")+(body?"消耗估算":"待记录体重");
+      const track=dayLog.querySelector(".track");
+      track.replaceChildren();
+      if (goal>0 && goal<=36) {
+        session.exercises.forEach((_,i)=>{
+          const count=exerciseSetCount(log,i), group=document.createElement("span");
+          group.style.flex=count;
+          for(let n=0;n<count;n++) {
+            const mark=document.createElement("i");
+            if (completeSet(log.exercises?.[i]?.[n])) mark.className="lit";
+            group.append(mark);
+          }
+          track.append(group);
+        });
+      } else track.innerHTML='<i class="lit" style="flex:none;width:'+(goal?100*strength.groups/goal:0)+'%"></i>';
       const displayKcal = value => value === null ? "—" : "≈ " + value + " kcal";
       document.querySelector("#strength-kcal").textContent = displayKcal(strengthKcal);
       document.querySelector("#walking-kcal").textContent = displayKcal(walkingKcal);
@@ -1035,12 +1268,16 @@
           : "按跑步机显示填写坡度、平均速度和实际时长。";
     }
 
-    function energyMarkup() {
+    function energyMarkup(log) {
       return '<section class="card" aria-labelledby="energy-heading"><div class="section-head"><h2 id="energy-heading">训练消耗</h2>' +
         '<span class="fine">活动热量估算</span></div><div class="energy-breakdown" aria-live="polite">' +
         '<div><span class="energy-label" id="strength-energy-label">力量训练</span><strong class="energy-value" id="strength-kcal" aria-labelledby="strength-energy-label">—</strong></div>' +
         '<div><span class="energy-label" id="walking-energy-label">爬坡走</span><strong class="energy-value" id="walking-kcal" aria-labelledby="walking-energy-label">—</strong></div>' +
         '<div><span class="energy-label" id="total-energy-label">当前合计</span><strong class="energy-value" id="total-kcal" aria-labelledby="total-energy-label">—</strong></div></div>' +
+        '<div class="logged-duration"><div class="card-line"><label for="strength-minutes">力量实际用时（选填）</label>' +
+        '<div class="unit-input weight-entry"><input id="strength-minutes" type="number" min="1" step="any" inputmode="decimal" data-key="strengthMinutes" ' +
+        'placeholder="—" aria-describedby="strength-duration-unit" value="' + numeric(log.strengthMinutes) + '"><span class="unit" id="strength-duration-unit">分钟</span></div></div>' +
+        '<p class="fine" id="strength-energy-note"></p><p class="fine inline-kcal" id="strength-inline" hidden></p></div>' +
         '<p class="fine" id="energy-weight"></p><p class="fine" id="energy-weight-link" hidden><a href="#weight" data-open-weight>记录体重</a></p>' +
         '<details class="energy-method"><summary>估算依据</summary>' +
         '<p class="fine">显示高于静息的活动热量。力量以中等强度估算，填入实测用时可替代默认的每次 3 秒、组间 90 秒。动作负重用于确认组次。</p>' +
@@ -1058,7 +1295,7 @@
       let planned = 0;
       let temporary = 0;
       for (const [offset, log] of week.entries()) {
-        if (!hasWorkout(log)) continue;
+        if (!hasTraining(log)) continue;
         if (plan[moveDays(start, offset).getDay()]) planned += 1;
         else temporary += 1;
       }
@@ -1077,15 +1314,15 @@
         button.setAttribute("aria-label", button.dataset.label + (logged ? "，已有记录" : ""));
       }
       exportButton.disabled = !Object.values(logs).some(hasData);
-      const clearDay = dayLog.querySelector("[data-clear-day]");
+      const clearDay = document.querySelector("[data-clear-day]");
       if (clearDay) clearDay.hidden = !hasData(logs[dateKey(currentDate)]);
     }
 
     function renderWeek() {
       const start = weekStart(currentDate);
-      const end = moveDays(start, 6);
-      document.querySelector("#week-range").textContent = formatDate(start) + " – " +
-        (start.getFullYear() === end.getFullYear() ? (end.getMonth() + 1) + "." + end.getDate() : formatDate(end));
+      const otherYear=currentDate.getFullYear()!==new Date().getFullYear();
+      document.querySelector("#week-range").textContent=(otherYear?currentDate.getFullYear()+".":"")+
+        (currentDate.getMonth()+1)+"月"+currentDate.getDate()+"日 · 周"+weekdays[currentDate.getDay()];
       document.querySelector("#current").hidden = dateKey(start) === dateKey(weekStart(new Date()));
       days.replaceChildren();
       for (let offset = 0; offset < 7; offset += 1) {
@@ -1110,32 +1347,37 @@
     function exerciseMarkup(name, index, log, expanded = false) {
       const recorded = log.exercises?.[index];
       const sets = recorded || {};
-      const count = Object.values(sets).filter(hasSet).length;
+      const count = Object.values(sets).filter(completeSet).length;
       const setCount = exerciseSetCount(log, index);
       const demo = exerciseDemos[name];
+      const history = historicalNames.includes(name) && name.endsWith("（待确认）") && currentDate.getDay()===4
+        ? '<label class="history">旧记录未保存动作名称，请核对<select data-history><option value="">选择实际动作</option><option>'+previousNames[index]+'</option><option>'+plan[4].exercises[index]+'</option></select></label>' : "";
+      const removeAction = log.temporary ? '<button type="button" class="temporary-action remove-movement" data-remove-movement>移除此动作</button>' : "";
       const demoMarkup = demo ? '<div class="exercise-demo"><p>' + demo.cue + '</p>' +
         '<a class="demo-link" href="' + demo.url + '" target="_blank" rel="noopener noreferrer" ' +
         'aria-label="查看' + name + '的示范（新标签页）">查看动作示范</a></div>' : "";
       const rows = Array.from({ length: setCount }, (_, set) =>
-        '<span class="set-label">第 ' + (set + 1) + ' 组</span>' +
+        '<span class="set-label">' + (set + 1) + '</span>' +
         '<input type="number" min="0" step="any" inputmode="decimal" placeholder="—" data-key="load" data-set="' + set +
         '" aria-label="' + name + '第' + (set + 1) + '组重量，公斤" value="' + numeric(sets[set]?.load) + '">' +
         '<input type="number" min="1" step="1" inputmode="numeric" placeholder="—" data-key="reps" data-set="' + set +
         '" aria-label="' + name + '第' + (set + 1) + '组次数' + (unilateral.has(name) ? '，每侧' : '') +
         '" value="' + numeric(sets[set]?.reps) + '">' +
+        '<span class="set-check '+(completeSet(sets[set])?"complete":"")+'" data-check="'+set+'">'+(completeSet(sets[set])?'✓':'○')+'</span>' +
         (set >= defaultSets ? '<button type="button" class="set-action remove-set" data-remove-set="' + set +
           '" aria-label="删除' + name + '第' + (set + 1) + '组">删除第 ' + (set + 1) + ' 组</button>' : '')
       ).join("");
       return '<details name="strength-exercises" data-exercise="' + index + '"' + (expanded ? ' open' : '') +
-        '><summary><strong>' + name + '</strong><span class="group-count">' + count + '/' + setCount +
+        ' data-state="'+(count===setCount?'done':count?'partial':'empty')+'"><summary><span class="number" aria-hidden="true">'+(count===setCount?'✓':String(index+1).padStart(2,"0"))+'</span><strong>' + name + '</strong><span class="group-count">' + count + '/' + setCount +
         ' 组</span><span class="chevron" aria-hidden="true"></span></summary>' +
-        demoMarkup +
+        '<div class="entry-title"><b class="entry-count">已完成 '+count+' / '+setCount+' 组</b><span class="fine">自重填 0 kg</span></div>' + history +
         '<div class="set-grid"><span>组次</span><span>重量（kg）</span><span>次数' +
-        (unilateral.has(name) ? '（每侧）' : '') + '</span>' + rows + '</div>' +
+        (unilateral.has(name) ? '（每侧）' : '') + '</span><span>完成</span>' + rows + '</div>' +
         '<div class="set-actions"><button type="button" class="set-action copy-weight"' +
         (numeric(sets[0]?.load) === "" ? ' disabled' : '') + '>沿用第 1 组重量</button>' +
         '<button type="button" class="set-action add-set"' + (setCount >= maxExerciseSets ? ' disabled' : '') +
-        '>＋ 加一组</button></div></details>';
+        '>＋ 加一组</button></div><p class="fine hint">填完重量和次数后自动计入进度</p>' +
+        '<button type="button" class="return-list" data-back>返回动作列表</button>' + demoMarkup + removeAction + '</details>';
     }
 
     function guideMarkup(id, title, summary, contents) {
@@ -1200,11 +1442,8 @@
       return '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
         '<span class="fine">' + (session.temporary ? '按实际训练记录' : '计划每个动作 4 组 × 8–12 次') + '</span></div>' +
         (session.temporary ? temporaryPickerMarkup(session) : '') +
-        '<div class="logged-duration"><div class="card-line"><label for="strength-minutes">力量实际用时（选填）</label>' +
-        '<div class="unit-input weight-entry"><input id="strength-minutes" type="number" min="1" step="any" inputmode="decimal" data-key="strengthMinutes" ' +
-        'placeholder="—" aria-describedby="strength-duration-unit" value="' + numeric(log.strengthMinutes) + '"><span class="unit" id="strength-duration-unit">分钟</span></div></div>' +
-        '<p class="fine" id="strength-energy-note"></p><p class="fine inline-kcal" id="strength-inline" hidden></p></div>' +
-        session.exercises.map((name, i) => exerciseMarkup(name, i, log)).join("") + '</section>';
+        '<div class="movements">'+
+        session.exercises.map((name, i) => exerciseMarkup(name, i, log)).join("") + '</div><p class="fine hint progress-hint">填完重量和次数后自动计入进度</p></section>';
     }
 
     function cardioMarkup(session, log) {
@@ -1230,20 +1469,19 @@
       weightInput.value = numeric(log.weight);
       weightInput.removeAttribute("aria-invalid");
       mealView.innerHTML = mealsMarkup(weekday, Boolean(session));
-      dayLog.innerHTML = '<div class="day-title"><h2 id="day-heading">' + title + '</h2>' +
-        (session?.time ? '<span class="day-time">' + session.time + '</span>' : '') + '</div>' +
-        '<p class="fine training-progress"><span id="workouts-label">本周计划训练</span><strong id="workout-count">0 / 5</strong>' +
-        '<span id="temporary-count" hidden></span></p>' +
-        '<button type="button" class="clear-day" data-clear-day' + (hasData(log) ? '' : ' hidden') + '>清空当天记录</button>';
+      dayLog.innerHTML = '<h2 id="day-heading" class="sr-only">'+title+'</h2>' +
+        '<p class="fine training-progress"><span id="workouts-label">本周计划训练</span><strong id="workout-count">0 / 5</strong><span id="temporary-count" hidden></span></p>';
+      updateHeader();
       if (!session) {
         dayLog.insertAdjacentHTML("beforeend",
           '<section class="card temporary-start"><h2>休息日临时训练</h2><p class="fine">从动作库选动作，或只记录一次爬坡。</p>' +
           '<button type="button" class="temporary-action" data-start-temporary>＋ 记录临时训练</button></section>');
         return;
       }
+      dayLog.insertAdjacentHTML("beforeend",'<section class="card metrics" aria-label="今日进度"><div class="card-line"><div><b id="finished"></b><span id="goal"></span> 组</div><div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-7 7-7 13a7 7 0 0 0 14 0c0-4-2-7-3-8 0 2-1 3-2 3 1-3 0-6-2-8Zm0 11c-1 3-3 3-3 5a3 3 0 0 0 6 0c0-2-2-3-3-5Z"/></svg> <b id="burn"></b> kcal</div></div><div class="track"></div><div class="card-line"><span>力量进度 <strong id="percent"></strong></span><span id="estimate"></span></div></section>');
       const content = {
         warmup: warmupMarkup(session), strength: strengthMarkup(session, log),
-        cardio: cardioMarkup(session, log), cooldown: cooldownMarkup(session), energy: energyMarkup()
+        cardio: cardioMarkup(session, log), cooldown: cooldownMarkup(session), energy: energyMarkup(log)
       };
       const buttons = phases.map(([key, label]) =>
         '<button type="button" role="tab" id="phase-tab-' + key + '" data-phase="' + key + '" aria-controls="phase-' + key +
@@ -1259,11 +1497,74 @@
           (hasWorkout(log) ? ' hidden' : '') + '>取消空白临时训练</button>' : "";
       dayLog.insertAdjacentHTML("beforeend",
         '<div class="phase-nav" role="tablist" aria-label="训练步骤">' + buttons + '</div>' + panels + cancelTemporary);
+      dayLog.append(dayLog.querySelector('.training-progress'));
     }
 
+    function updateHeader() {
+      const session=sessionForDate(currentDate,logs[dateKey(currentDate)]);
+      const detail=currentView==="training" && currentPhase==="strength" && dayLog.querySelector("details[data-exercise][open]");
+      document.body.classList.toggle("editing",!!detail);
+      document.querySelector("#back").hidden=!detail;
+      document.querySelector("#headline").textContent=detail?detail.querySelector("strong").textContent:
+        currentView==="weight"?"体重趋势":currentView==="meal"?"每日饮食":session?.focus||"休息日";
+      const slot=document.querySelector("#slot");
+      slot.textContent=detail?"每组 8–12 次":currentView==="training"?session?.time||"":"";
+      slot.hidden=!slot.textContent||!document.querySelector("#current").hidden&&!detail;
+      document.querySelector(".top .demo-link")?.remove();
+      const demo=detail && detail.querySelector(".demo-link");
+      if(demo) {
+        const link=demo.cloneNode(true);
+        link.textContent="▷ 动作示范";
+        document.querySelector(".subline").append(link);
+      }
+    }
+    function closeDetail(focus=true) {
+      const detail=dayLog.querySelector("details[data-exercise][open]");
+      if(detail) detail.open=false;
+      updateHeader();
+      if(focus && detail) {window.scrollTo(0,0);detail.querySelector("summary").focus({preventScroll:true});}
+    }
+    function openDetail(detail,scroll=true) {
+      for (const other of dayLog.querySelectorAll("details[data-exercise][open]")) if(other!==detail) other.open=false;
+      detail.open=true;
+      updateHeader();
+      if(scroll){window.scrollTo(0,0);document.querySelector("#back").focus({preventScroll:true});}
+    }
+    function refreshKeepingDetail() {
+      const opened=dayLog.querySelector("details[data-exercise][open]");
+      const i=opened?.dataset.exercise, name=opened?.querySelector("strong").textContent;
+      const key=document.activeElement?.dataset?.key, set=document.activeElement?.dataset?.set;
+      showDate(currentDate);
+      const next=dayLog.querySelector('[data-exercise="'+i+'"]');
+      if(next && (next.querySelector("strong").textContent===name || name.endsWith("（待确认）"))) openDetail(next,false);
+      if(key) {
+        const field=set===undefined ? document.querySelector('[data-key="'+key+'"]') :
+          next?.querySelector('[data-key="'+key+'"][data-set="'+set+'"]');
+        field?.focus({preventScroll:true});
+      }
+    }
+    document.querySelector("#back").onclick=()=>closeDetail();
+    dayLog.addEventListener("click",event=>{
+      const detail=event.target.closest("details[data-exercise]");
+      if(!detail)return;
+      if(event.target.closest("summary")){
+        event.preventDefault();
+        openDetail(detail);
+      }
+      if(event.target.closest("[data-back]"))closeDetail();
+    });
+    dayLog.addEventListener("toggle",e=>{
+      if(e.target.matches("details[data-exercise]"))updateHeader();
+    },true);
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && confirmOverlay.hidden && !menu.open && document.body.classList.contains("editing"))closeDetail();
+    });
+
     function selectView(view) {
-      if (view === currentView) return;
+      if (view === currentView) { closeDetail(); return; }
+      closeDetail(false);
       currentView = view;
+      updateHeader();
       for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
       for (const button of viewNav.querySelectorAll("button")) {
         const active = button.dataset.view === view;
@@ -1277,6 +1578,7 @@
     }
 
     function selectPhase(phase) {
+      closeDetail(false);
       currentPhase = phase;
       for (const panel of dayLog.querySelectorAll("[data-phase-panel]")) panel.hidden = panel.dataset.phasePanel !== phase;
       for (const button of dayLog.querySelectorAll(".phase-nav [data-phase]")) {
@@ -1288,6 +1590,7 @@
     }
 
     function showDate(date) {
+      closeDetail(false);
       currentDate = date;
       renderWeek();
       renderDay();
@@ -1298,6 +1601,7 @@
       storageRecover.hidden = !storageError;
       updateBackupReminder();
       if (storageError) status("无法读取浏览器中的记录。本页关闭前请先导出新记录。", true);
+      else if (writeFailed) status("浏览器未能保存记录，请先导出 CSV。",true);
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
 
@@ -1307,13 +1611,20 @@
 
     function updateRecordMeta() {
       const session = sessionForDate(currentDate, logs[dateKey(currentDate)]);
-      recordMeta.hidden = !storageError && (currentView === "meal" || (currentView === "training" && !session));
+      recordMeta.hidden = !storageError && !writeFailed && (currentView === "meal" || (currentView === "training" && !session));
     }
 
     function syncExercise(details, sets) {
-      const count = Object.values(sets).filter(hasSet).length;
+      const count = Object.values(sets).filter(completeSet).length;
       const setCount = exerciseSetCount(logForCurrentDate(), details.dataset.exercise);
       details.querySelector(".group-count").textContent = count + "/" + setCount + " 组";
+      details.querySelector(".entry-count").textContent="已完成 "+count+" / "+setCount+" 组";
+      details.dataset.state=count===setCount?"done":count?"partial":"empty";
+      details.querySelector(".number").textContent=count===setCount?"✓":String(+details.dataset.exercise+1).padStart(2,"0");
+      for (const mark of details.querySelectorAll("[data-check]")) {
+        mark.classList.toggle("complete",completeSet(sets[mark.dataset.check]));
+        mark.textContent=completeSet(sets[mark.dataset.check])?"✓":"○";
+      }
       details.querySelector(".copy-weight").disabled = numeric(sets[0]?.load) === "";
     }
 
@@ -1326,22 +1637,37 @@
       if (!deleting && count >= maxExerciseSets) return;
       if (deleting) {
         if (!Number.isInteger(remove) || remove < defaultSets || remove >= count) return;
-        const snapshotSets = structuredClone(log.exercises?.[index] || {});
-        const snapshotCount = log.setCounts?.[index];
+        const key = dateKey(currentDate);
+        const movement = sessionForDate(currentDate, log).exercises[index];
+        const removed = structuredClone(sets[remove]);
         for (let set = remove; set < count - 1; set += 1) {
           if (sets[set + 1]) sets[set] = sets[set + 1];
           else delete sets[set];
         }
         delete sets[count - 1];
-        showUndo("已删除第 " + (remove + 1) + " 组", () => {
-          const target = logForCurrentDate();
-          (target.exercises ||= {})[index] = snapshotSets;
-          if (snapshotCount === undefined) delete (target.setCounts || {})[index];
-          else (target.setCounts ||= {})[index] = snapshotCount;
-          showDate(currentDate);
+        showUndo(key.slice(5) + " 已删除第 " + (remove + 1) + " 组", () => {
+          const day = new Date(key + "T12:00:00");
+          const target = logs[key] || {};
+          const position = sessionForDate(day, target)?.exercises.indexOf(movement) ?? -1;
+          if (position < 0 || exerciseSetCount(target, position) !== count - 1) {
+            showFileStatus("动作或组数已变化，未覆盖新记录。",true);
+            return;
+          }
+          logs[key] = target;
+          const rows = (target.exercises ||= {})[position] ||= {};
+          for (let j=count-1; j>remove; j--) {
+            if (rows[j-1]) rows[j] = rows[j-1];
+            else delete rows[j];
+          }
+          if (removed) rows[remove] = removed;
+          else delete rows[remove];
+          (target.setCounts ||= {})[position] = count;
+          if (day.getDay()===4 && previousNames[position]) (target.exerciseNames ||= {})[position]=movement;
+          refreshKeepingDetail();
           save();
         });
       }
+      pinName(log,index,details.querySelector("summary strong").textContent);
       const counts = log.setCounts ||= {};
       const nextCount = count + (deleting ? -1 : 1);
       if (nextCount === defaultSets) delete counts[index];
@@ -1349,7 +1675,9 @@
       const session = sessionForDate(currentDate, log);
       details.outerHTML = exerciseMarkup(session.exercises[index], index, log, true);
       save();
-      dayLog.querySelector('[data-exercise="' + index + '"] .add-set').focus();
+      const replacement=dayLog.querySelector('[data-exercise="'+index+'"]');
+      openDetail(replacement,false);
+      replacement.querySelector(".add-set").focus({preventScroll:true});
     }
 
     main.addEventListener("input", event => {
@@ -1365,6 +1693,7 @@
       const log = logForCurrentDate();
       const details = input.closest("[data-exercise]");
       if (details) {
+        pinName(log, details.dataset.exercise, details.querySelector("summary strong").textContent);
         const sets = (log.exercises ||= {})[details.dataset.exercise] ||= {};
         const entry = sets[input.dataset.set] ||= {};
         entry[input.dataset.key] = value;
@@ -1380,6 +1709,14 @@
     dayLog.addEventListener("change", event => {
       const select = event.target;
       if (!(select instanceof HTMLSelectElement)) return;
+      if (select.hasAttribute("data-history")) {
+        const i=select.closest("[data-exercise]").dataset.exercise;
+        if (![previousNames[i],plan[4].exercises[i]].includes(select.value)) return;
+        pinName(logForCurrentDate(),i,select.value);
+        refreshKeepingDetail();
+        save();
+        return;
+      }
       if (select.id === "temporary-movement") {
         dayLog.querySelector("[data-add-movement]").disabled = select.value === "";
         return;
@@ -1389,7 +1726,7 @@
       save();
     });
 
-    dayLog.addEventListener("click", event => {
+    document.addEventListener("click", event => {
       const phaseButton = event.target.closest("[data-phase]");
       if (phaseButton) {
         selectPhase(phaseButton.dataset.phase);
@@ -1438,20 +1775,44 @@
         renderDay();
         save();
         const details = dayLog.querySelector('[data-exercise="' + (movements.length - 1) + '"]');
-        details.open = true;
-        details.querySelector("summary").focus();
+        openDetail(details);
+        return;
+      }
+      if (event.target.closest("[data-remove-movement]")) {
+        const log = logs[dateKey(currentDate)];
+        const i = Number(event.target.closest("[data-exercise]").dataset.exercise);
+        if (!log?.temporaryExercises?.[i]) return;
+        const key = dateKey(currentDate), name = log.temporaryExercises[i], before = JSON.stringify(log);
+        confirmDialog("移除「" + name + "」及其组次记录？其他动作、体重和爬坡会保留。","确认移除").then(ok => {
+          if (!ok) return;
+          if (JSON.stringify(logs[key]) !== before) return showFileStatus("记录已变化，请重新操作。",true);
+          const entry = logs[key];
+          entry.temporaryExercises.splice(i,1);
+          for (const field of ["exercises","setCounts"]) {
+            const shifted = {};
+            for (const [j,value] of Object.entries(entry[field] || {})) {
+              if (+j !== i) shifted[+j > i ? j-1 : j] = value;
+            }
+            entry[field]=shifted;
+          }
+          showDate(currentDate);
+          save();
+        });
         return;
       }
       if (event.target.closest("[data-clear-day]")) {
+        menu.close();
         const key = dateKey(currentDate);
         if (!hasData(logs[key])) return;
         const snapshot = structuredClone(logs[key]);
         confirmDialog("清空当天（" + key + "）的全部记录？清空后短时间内可撤销。").then(ok => {
           if (!ok) return;
+          if (!equal(logs[key],snapshot)) return showFileStatus("当天数据已变化，请核对后重新清空。",true);
           delete logs[key];
           showDate(currentDate);
           save();
           showUndo("已清空当天记录", () => {
+            if (hasData(logs[key])) return showFileStatus("当天已有新记录，未覆盖。",true);
             logs[key] = snapshot;
             showDate(currentDate);
             save();
@@ -1603,12 +1964,23 @@
       function movementIndexForImport(entry, date, name) {
         const scheduled = plan[date.getDay()];
         if (scheduled) {
-          const index = scheduled.exercises.indexOf(legacyExerciseAliases[name] || name);
+          let index = scheduled.exercises.indexOf(name);
+          if (date.getDay() === 4 && index < 0) {
+            index = Number(Object.keys(previousNames).find(i => [previousNames[i], unknownName(i)].includes(name)) ?? -1);
+          }
           if (index < 0) throw new Error("动作与当天计划不匹配");
+          if (date.getDay() === 4 && previousNames[index]) {
+            const existing = scheduledNames(date, entry)[index];
+            if (recordedAt(entry,index) && existing !== name && existing !== unknownName(index)) {
+              throw new Error("同一天已有不同动作「" + existing + "」，请先核对，未覆盖数据");
+            }
+            if (existing !== name) added += 1;
+            (entry.exerciseNames ||= {})[index] = name;
+          }
           return index;
         }
-        const resolved = legacyExerciseAliases[name] || name;
-        if (!exerciseLibrary.includes(resolved)) throw new Error("动作不在训练库中");
+        const resolved = name;
+        if (!exerciseLibrary.includes(resolved) && !historicalNames.includes(resolved)) throw new Error("动作不在训练库中");
         markTemporary(entry, date);
         const movements = entry.temporaryExercises ||= [];
         const index = movements.indexOf(resolved);
@@ -1690,22 +2062,25 @@
       fileStatus.dataset.error = String(error);
     }
 
-    importButton.addEventListener("click", () => importFile.click());
+    importButton.addEventListener("click", () => {menu.close(); importFile.click();});
     importFile.addEventListener("change", async () => {
       const file = importFile.files[0];
       if (!file) return;
       importButton.disabled = true;
       try {
         const contents = await file.text();
-        const result = mergeCsv(contents, logs);
-        try {
-          if (storageError) throw new Error("Existing storage unavailable");
+        await pendingWrite;
+        if (storageError || writeFailed) throw new Error("请先恢复本地存储并导出当前记录。");
+        const result = await exclusive(() => {
+          const current = readLatest();
+          const result = mergeCsv(contents, current);
           localStorage.setItem(storageKey, JSON.stringify(result.merged));
-        } catch {
-          throw new Error("浏览器未能保存导入记录，请保留原 CSV。");
-        }
-        logs = result.merged;
-        showDate(currentDate);
+          baseline = clean(result.merged);
+          logs = result.merged;
+          hideUndo();
+          showDate(currentDate);
+          return result;
+        });
         const merged = result.added ? "已导入 " + result.added + " 项" : "没有新增记录";
         const conflicts = result.conflicts ? "，保留 " + result.conflicts + " 项已有值" : "";
         showFileStatus(merged + conflicts + "。");
@@ -1717,31 +2092,42 @@
       }
     });
 
-    exportButton.addEventListener("click", () => {
-      markReminded();
-      updateBackupReminder();
-      const file = new Blob([makeCsv(logs)], { type: "text/csv;charset=utf-8" });
+    let conflictDraft;
+    exportButton.addEventListener("click", () => downloadCsv(logs));
+    document.querySelector("#download-draft").onclick=()=>downloadCsv(conflictDraft,true);
+    document.querySelector("#dismiss-conflict").onclick=()=>{document.querySelector("#conflict").hidden=true;};
+    function downloadCsv(entries, draft=false) {
+      const snapshot = backupState();
+      const file = new Blob([makeCsv(entries)], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(file);
       const link = document.createElement("a");
-      const dates = Object.keys(logs).filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key) && hasData(logs[key])).sort();
+      const dates = Object.keys(entries).filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key) && hasData(entries[key])).sort();
       const range = dates.length
         ? (dates[0] === dates.at(-1) ? dates[0] : dates[0] + "_" + dates.at(-1))
         : dateKey(new Date());
       link.href = url;
-      link.download = "训练记录-" + range + ".csv";
+      link.download = (draft?"冲突草稿-":"训练记录-") + range + ".csv";
       document.body.append(link);
       link.click();
       link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      menu.close();
+      if (draft) return;
+      confirmCancel.textContent="暂不确认";
+      confirmDialog("请在下载或文件列表中核对「"+link.download+"」。确认保存后才会更新备份时间。","已保存文件").then(ok=>{
+        confirmCancel.textContent="取消";
+        if (!ok) return;
+        try {
+          localStorage.setItem(backupKey, JSON.stringify({ at:Date.now(), days:snapshot }));
+          localStorage.removeItem(remindKey);
+          updateBackupReminder();
+          showFileStatus("已确认保存备份。");
+        } catch { showFileStatus("无法记录备份时间，请保留 CSV 文件。",true); }
+      });
+    }
 
-    document.querySelector("#backup-export").addEventListener("click", () => {
-      markReminded();
-      updateBackupReminder();
-      exportButton.click();
-    });
     document.querySelector("#backup-dismiss").addEventListener("click", () => {
-      markReminded();
+      try { localStorage.setItem(remindKey, currentWeekKey()); } catch {}
       updateBackupReminder();
     });
     storageRecover.addEventListener("click", recoverStorage);

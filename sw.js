@@ -1,4 +1,4 @@
-const VERSION = "wf-shell-v1";
+const VERSION = "wf-shell-v12";
 const SHELL = [
   "./",
   "./index.html",
@@ -23,7 +23,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== VERSION).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith("wf-shell-") && key !== VERSION).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -36,8 +36,9 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request)
         .then(response => {
+          if (!response.ok) throw new Error("Page unavailable");
           const copy = response.clone();
-          caches.open(VERSION).then(cache => cache.put("./index.html", copy));
+          caches.open(VERSION).then(cache => cache.put("./index.html", copy)).catch(() => {});
           return response;
         })
         .catch(() => caches.match("./index.html").then(hit => hit || caches.match("./")))
@@ -47,8 +48,9 @@ self.addEventListener("fetch", event => {
 
   event.respondWith(
     caches.match(request).then(hit => hit || fetch(request).then(response => {
+      if (!response.ok) return response;
       const copy = response.clone();
-      caches.open(VERSION).then(cache => cache.put(request, copy));
+      caches.open(VERSION).then(cache => cache.put(request, copy)).catch(() => {});
       return response;
     }))
   );
