@@ -4,11 +4,19 @@
 
 线上地址：https://yts-c.github.io/weekly-fitness-log/
 
+## V1.3 训练记录
+
+- 点「开始训练」计时，点右上角计时器暂停或继续。暂停时训练计时和休息倒计时都会停止，刷新页面可恢复本次训练。也可以直接填写记录，跳过计时。
+- 每场训练的组间休息默认关闭。开始前或训练中点「休息 关闭」，选 60、90 或 120 秒。计时运行中填全一组的重量和次数就会倒计时，全部组数完成后不再触发。可以加减 15 秒、跳过或关闭。结束提醒只在页面内显示，没有锁屏通知。
+- 动作详情显示此前最近一次完成该动作的记录，包括临时训练。「沿用上次重量」只补空白重量，次数需要自己填写。
+- 点「结束训练」可补记爬坡或查看训练总结。训练容量按已完成组的重量乘次数累计，按单侧记录的动作计算双侧。动作和完成组数一致时可比较训练容量。热量沿用「消耗」页的力量与爬坡估算，训练总时长不直接计为力量训练时长。
+- CSV 保留计时信息。进行中的训练以导出时的时长为准，导入后暂停。仍可导入旧版 CSV。
+
 ## 目录
 
 - `dist/`：网页本体（`index.html` + `assets/` + `manifest.webmanifest` + `sw.js`）。本地开发直接看这里。
 - 仓库根目录：发布内容（Pages 指向根），即 `dist/` 的内容加上 `tests/` 与本 README。
-- `tests/`：六套无头 Chrome 回归测试。
+- `tests/`：七套无头 Chrome 回归测试。
 
 ## 本地运行
 
@@ -29,6 +37,7 @@ node tests/p1-regression.cjs     # 离线、撤销、今天标识、无障碍和
 node tests/polish-regression.cjs # 触控尺寸、备份文件名
 node tests/trend-regression.cjs  # 体重趋势与七日均值
 node tests/v12-regression.cjs    # 跨日撤销、多标签页、历史动作和录入进度
+node tests/v13-regression.cjs    # 训练计时、组间休息、上次成绩、总结与计时备份
 ```
 
 ## 数据与备份
@@ -44,4 +53,4 @@ node tests/v12-regression.cjs    # 跨日撤销、多标签页、历史动作和
 
 将 `dist/` 内容上传到仓库根（GitHub Contents / Trees API），等待 `pages-build-deployment` 工作流完成。修改 hero 图、图标等被 Service Worker 预缓存的资源时，需 bump `sw.js` 的 `VERSION` 以刷新离线缓存。
 
-标准版标签为 `v1.0-baseline`，本轮更新前的标签为 `v1.0-pre-v1.1`。回退网页前请先导出记录。
+标准版标签为 `v1.0-baseline`，V1.1 前的标签为 `v1.0-pre-v1.1`，V1.3 前的回退点为 `v1.2`。回退网页前请先导出记录。

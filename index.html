@@ -253,7 +253,7 @@
     .brand,.subline,.view-tabs button,#menu>button,.week-button,.number,.metrics .card-line>div{display:flex;align-items:center}
     .brand{font-weight:600;gap:7px;font-size:13px;letter-spacing:.8px}
     .brand svg,.metrics svg,.metrics strong,.day-button[aria-current=date]:not([aria-pressed=true]) .day-week{color:var(--accent)}
-    #manage,#back,#close-menu,.return-list{border:0;min-height:44px;color:var(--ink);background:transparent}
+    #manage,#back,#close-menu{border:0;min-height:44px;color:var(--ink);background:transparent}
     #manage{border-radius:100%;width:44px;background:#111317c9;position:relative;letter-spacing:2px}
     #manage.attention:after{position:absolute;top:4px;right:3px;content:"";width:7px;height:7px;background:var(--accent);border-radius:100%}
     .top{padding:12px 0 7px}
@@ -324,7 +324,7 @@
     .set-grid .set-check{font-size:18px;color:var(--accent)}
     .set-actions{padding:0 14px 16px;background:var(--surface);border-radius:0 0 17px 17px}
     .set-actions button{flex:1;white-space:nowrap;font-size:13px;font-weight:600;background:#292d33;border:0}
-    .return-list,.temporary-start .temporary-action{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;min-height:46px;font-size:15px;font-weight:650}
+    .temporary-start .temporary-action{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;min-height:46px;font-size:15px;font-weight:650}
     .exercise-demo{margin:14px 0;padding:12px}
     .history{display:block;color:var(--accent);margin-bottom:12px}
     .history select{width:100%;margin-top:6px}
@@ -370,6 +370,78 @@
       .metrics,.subline,.group-count,.workout-caption .fine{font-size:12px}
       .editing #slot{display:none}.workout-caption{gap:5px}
     }
+    /* Workout controls and exercise history */
+    .session-btn,#session-clock,#return-session {
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+      font:inherit;font-weight:600;color:var(--ink);background:transparent;border:none;border-radius:11px;
+    }
+    #session-clock{margin-left:auto;min-width:98px;background:#13161be8;padding:0 12px;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+    #session-clock:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%}
+    #session-clock.paused{color:var(--accent)}
+    #return-session{font-size:14px;color:var(--accent);width:100%;background:var(--surface);margin:0 0 12px}
+    .topbar{gap:8px}
+    #session-actions,.entry-actions,.rest-buttons,.rest-options{display:flex;gap:9px;align-items:center}
+    #session-actions{margin:12px 0}
+    .session-main,.session-secondary{flex:1;min-height:47px;font-size:15px;padding:6px 10px}
+    .session-main{background:var(--accent);color:var(--accent-ink)}
+    .session-secondary{background:#252931;color:var(--ink)}
+    .entry-actions .session-main{flex:1.45}
+    .entry-actions{margin:14px 0 8px}
+    .rest-btn{color:var(--accent);font-size:13px;padding:0 6px}
+    .entry-title{margin-bottom:6px;gap:6px}
+    .entry-title .entry-count{font-size:16px}
+    .set-grid{grid-template-columns:25px minmax(68px,1.14fr) minmax(56px,1fr) minmax(48px,.88fr) 30px;gap:8px 7px;padding:14px 12px 8px}
+    .set-grid>span:not(.set-check){font-size:12px}
+    .set-grid .set-label{font-size:14px;color:var(--ink);font-weight:600}
+    .set-grid .last-set{font-size:13px;overflow-wrap:anywhere}
+    .set-grid input{padding:7px 3px}
+    .set-grid .next-up:not([aria-invalid=true]){border-color:#906836}
+    .set-grid .set-label.next-up{color:var(--accent)}
+    .set-actions{display:flex;gap:4px;padding:5px 8px 6px;flex-wrap:wrap;justify-content:space-between}
+    .set-actions .set-action{background:transparent;font-size:13px;padding:0 5px;flex:0 1 auto}
+    .set-actions .set-action:only-child{flex:1}
+    .set-actions .set-action:not(.copy-history):first-child{margin-right:auto}
+    .set-actions .set-action:disabled{opacity:.55}
+    .set-actions .set-action:not(:disabled):active,.rest-btn:active{background:#ffffff0c}
+    .history-note{font-size:12px;line-height:1.5;text-align:center;color:var(--muted);margin:10px 0}
+    .rest-card,.rest-ready{padding:14px 15px 12px;background:linear-gradient(103deg,#30271d,#211e1c);border-radius:17px;color:#fff3e2;margin:12px 0}
+    .rest-ready{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 14px}
+    .rest-ready button{color:var(--accent);font-size:13px}
+    .rest-next{font-size:12px;color:#d6c3aa;margin-top:3px}
+    .rest-card strong{font-size:34px;line-height:1.15;color:var(--accent);letter-spacing:-1.3px;font-variant-numeric:tabular-nums}
+    .rest-track{margin:11px 0 12px;height:5px;border-radius:8px;background:#ffffff1f;overflow:hidden}
+    .rest-track i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+    .rest-buttons button,.rest-options button{flex:1;background:#ffffff0d;font-size:13px;padding:0 4px}
+    .rest-buttons button:nth-child(2){color:var(--accent);background:#ffb55220}
+    .rest-options .selected{color:var(--accent-ink);background:var(--accent)}
+    #session-dialog{width:min(100%,490px);max-width:100%;max-height:93dvh;background:#171a20;color:var(--ink);border:none;border-radius:23px 23px 0 0;margin:auto auto 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+    #session-dialog::backdrop{background:#000a}
+    #session-dialog h2{font-size:21px}
+    #session-dialog h3{margin:18px 0 8px;font-size:16px}
+    #session-dialog p{margin:5px 0 14px;line-height:1.65}
+    .sheet-close{color:var(--muted);font-size:14px;padding:0 8px}
+    .session-stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7px;padding:16px 13px 13px;border-radius:15px 15px 0 0;background:#22262c}
+    .session-stats div{display:grid;gap:4px;color:var(--muted);font-size:12px}
+    .session-stats strong{font-size:clamp(18px,5.7vw,24px);font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.6px;overflow-wrap:anywhere}
+    .sum-volume{background:#22262c;border-radius:0 0 15px 15px;padding:12px 13px;color:var(--muted);font-size:14px;border-top:1px solid #ffffff12}
+    .sum-volume strong{color:var(--accent)}
+    .breakdown{border-radius:15px;padding:0 12px;background:#22262c;margin-bottom:12px}
+    .breakdown .card-line{min-height:52px;font-size:14px;padding:8px 0;overflow-wrap:anywhere}
+    .breakdown .card-line+.card-line{border-top:1px solid #ffffff10}
+    .breakdown .card-line span+span{color:var(--muted);text-align:right;font-size:13px}
+    .breakdown b{color:var(--ink)}
+    .compare{font-size:14px;border-radius:15px;padding:13px;background:#32281d;color:#ffe1bb}
+    @media(max-width:365px){
+      .brand{font-size:12px;gap:4px;letter-spacing:0}
+      #session-clock{font-size:12px;padding:0 8px;min-width:80px}
+      .topbar{gap:4px}
+      .set-grid{padding-inline:8px;gap:7px 4px;grid-template-columns:21px minmax(60px,1fr) minmax(47px,1fr) minmax(43px,.87fr) 25px}
+      .set-grid>span:not(.set-check),.set-grid .last-set{font-size:12px}
+      .set-actions .set-action{font-size:12px;padding-inline:2px}
+      .entry-actions button,.session-main,.session-secondary{font-size:14px;padding-inline:6px}
+      #session-dialog{padding-inline:13px}
+      .rest-buttons,.rest-options{gap:5px}
+    }
   </style>
 </head>
 <body>
@@ -382,8 +454,9 @@
     <div class="wrap">
       <div class="topbar">
         <span class="brand"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12M1 12h2M21 12h2"/></svg>每周训练记录</span>
-        <button type="button" id="manage" aria-label="数据管理与备份">•••</button>
         <button type="button" id="back" hidden>‹　力量训练</button>
+        <button type="button" id="session-clock" data-session="toggle" hidden></button>
+        <button type="button" id="manage" aria-label="数据管理与备份">•••</button>
       </div>
       <h1 id="headline"></h1>
       <div class="subline">
@@ -396,6 +469,7 @@
       <p class="file-status" id="file-status" role="status"></p>
     </div>
   </header>
+  <dialog id="session-dialog" aria-labelledby="session-title"></dialog>
   <dialog id="menu" aria-labelledby="menu-title">
     <div class="section-head"><h2 id="menu-title">数据管理</h2><button id="close-menu" aria-label="关闭"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p class="fine" id="backup-text"></p><p class="fine" id="backup-changes"></p>
@@ -411,6 +485,7 @@
       <button class="temporary-action" id="download-draft">导出冲突草稿</button>
       <button class="temporary-action" id="dismiss-conflict">知道了</button>
     </div>
+    <button type="button" id="return-session" data-session="jump" hidden></button>
     <div class="week-days" id="days" role="group" aria-label="选择记录日期"></div>
     <section id="training-view" data-view-panel="training" role="tabpanel" aria-labelledby="view-training">
       <section id="day-log" aria-labelledby="day-heading"></section>
@@ -667,7 +742,8 @@
     const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
     const legacyCsvColumns = ["日期", "类型", "体重（kg）", "动作", "组次", "重量（kg）", "次数", "爬坡坡度", "坡度单位", "爬坡时长（分钟）"];
     const calorieCsvColumns = [...legacyCsvColumns, "力量用时（分钟）", "爬坡速度（km/h）"];
-    const csvColumns = [...calorieCsvColumns, "动作组数"];
+    const groupCsvColumns = [...calorieCsvColumns, "动作组数"];
+    const csvColumns = [...groupCsvColumns,"训练计时（毫秒）","计时状态"];
     const storageKey = "weekly-fitness-log-v1";
     const storageBackupKey = storageKey + "-corrupt-backup";
     const remindKey = storageKey + "-remind";
@@ -958,14 +1034,14 @@
     }
 
     function hasData(log) {
-      return numeric(log?.weight) !== "" || hasWorkout(log) ||
+      return numeric(log?.weight) !== "" || hasWorkout(log) || !!log?.clock ||
         log?.temporary === true || Object.keys(log?.setCounts || {}).length > 0;
     }
 
     function sessionForDate(date, log) {
       const planned = plan[date.getDay()];
       if (planned) return { ...planned, exercises: scheduledNames(date, log) };
-      if (log?.temporary !== true && !hasWorkout(log)) return null;
+      if (log?.temporary !== true && !hasWorkout(log) && !log?.clock) return null;
       const exercises = (log?.temporaryExercises || []).filter(name => exerciseLibrary.includes(name) || historicalNames.includes(name));
       const first = Object.values(plan).find(session => session.exercises.includes(exercises[0]));
       return { focus: "临时训练", exercises, guide: first?.guide, temporary: true };
@@ -1013,6 +1089,7 @@
       }
       const out = {...remote};
       for (const k of new Set([...Object.keys(base || {}),...Object.keys(edited)])) {
+        if (k==="clock" && !equal(base?.clock,edited.clock) && !equal(base?.clock,remote.clock) && !equal(edited.clock,remote.clock)) throw new Error("conflict");
         const value = mergeEdits(base?.[k],edited[k],remote[k]);
         if (value === undefined) delete out[k];
         else out[k]=value;
@@ -1030,7 +1107,10 @@
         if (storageError) throw new Error("unavailable");
         const latest = readLatest(), local = clean(logs);
         let combined;
-        try { combined = mergeEdits(baseline,local,latest); }
+        try {
+          combined = mergeEdits(baseline,local,latest);
+          if (Object.values(combined).filter(day=>activeClock(day?.clock)).length>1) throw new Error("conflict");
+        }
         catch {
           // Keep the most recently committed value. Never silently discard the other draft.
           conflictDraft = local;
@@ -1064,7 +1144,7 @@
         baseline=clean(latest);
         logs=latest;
         if (changed) refreshKeepingDetail();
-        else {updateSummary();updateTrend();updateEnergy();updateBackupReminder();}
+        else {updateSummary();updateTrend();updateEnergy();updateBackupReminder();updateSessionUI();refreshHistory();}
         status("已同步其他页面的更新");
       } catch { status("无法读取最新记录，请先导出 CSV。",true); }
     }
@@ -1304,7 +1384,7 @@
       temporaryCount.hidden = temporary === 0;
       temporaryCount.textContent = " · 临时 " + temporary + " 次";
       const cancelTemporary = dayLog.querySelector("[data-cancel-temporary]");
-      if (cancelTemporary) cancelTemporary.hidden = hasWorkout(logs[dateKey(currentDate)]);
+      if (cancelTemporary) cancelTemporary.hidden = hasWorkout(todayLog()) || !!currentClock();
       const isCurrentWeek = dateKey(start) === dateKey(weekStart(new Date()));
       document.querySelector("#weight-label").textContent = (isCurrentWeek ? "本周" : "当周") + "平均体重";
       document.querySelector("#workouts-label").textContent = (isCurrentWeek ? "本周" : "当周") + "计划训练";
@@ -1344,7 +1424,281 @@
       }
     }
 
+    // Look up the exercise by name, including reordered temporary workouts.
+    function lastPerformance(name, before = dateKey(currentDate)) {
+      if (!name || name.endsWith("（待确认）")) return null;
+      for (const key of Object.keys(logs).filter(k=>k<before && /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().reverse()) {
+        const previous = logs[key];
+        if (!previous?.exercises) continue;
+        const session = sessionForDate(new Date(key+"T12:00:00"),previous);
+        const index = session?.exercises.indexOf(name) ?? -1;
+        const sets = previous.exercises[index];
+        if (index >= 0 && sets && Object.values(sets).some(completeSet)) return {key,sets};
+      }
+      return null;
+    }
+
+    function previousSet(history, i) {
+      const row = history?.sets[i];
+      return completeSet(row) ? row.load+" × "+row.reps : "—";
+    }
+
+    const sessionDialog = document.querySelector("#session-dialog");
+    const clockButton = document.querySelector("#session-clock");
+    const pendingRest = new Map();
+    const restOptions = [0,60,90,120];
+    const todayLog = () => logs[dateKey(currentDate)];
+    const currentClock = () => todayLog()?.clock;
+    const activeClock = c => c && (c.state==="running" || c.state==="paused");
+    const elapsedMs = c => c ? c.ms + (c.state==="running" ? Math.max(0,Date.now()-c.since) : 0) : 0;
+    const remainingSeconds = c => c?.rest && c.until ? Math.max(0,Math.ceil((c.until-elapsedMs(c))/1000)) : 0;
+    function timeText(seconds) {
+      const n=Math.floor(seconds), h=Math.floor(n/3600);
+      const pad=n=>String(n).padStart(2,"0");
+      return (h?h+":":"")+pad(Math.floor(n/60)%60)+":"+pad(n%60);
+    }
+    function otherClock() {
+      return Object.keys(logs).find(k=>k!==dateKey(currentDate) && activeClock(logs[k]?.clock));
+    }
+    function restSetting() {
+      const c=currentClock();
+      return activeClock(c) ? c.rest : pendingRest.get(dateKey(currentDate)) || 0;
+    }
+    function button(action,label,cls="") {
+      return '<button type="button" class="session-btn '+cls+'" data-session="'+action+'">'+label+'</button>';
+    }
+    function restButton() {
+      const duration=restSetting();
+      return button("settings",'<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 2h4M12 6V2M18 8l2-2M12 14l3-4"/></svg>休息 '+(duration?duration+" 秒":"关闭"),"rest-btn");
+    }
+    function stopRest(c) {
+      if (!c) return;
+      delete c.until; delete c.span; delete c.trigger;
+    }
+    function trackSet(log, details, set, wasComplete, isComplete) {
+      const c=log.clock;
+      if(!activeClock(c) || !c.rest) return;
+      const trigger=details.dataset.exercise+"-"+set;
+      if(!isComplete && trigger===c.trigger) stopRest(c);
+      if(wasComplete || !isComplete || c.state!=="running") return;
+      const session=sessionForDate(currentDate,log);
+      const count=session.exercises.reduce((n,_,i)=>n+exerciseSetCount(log,i),0);
+      stopRest(c);
+      if(strengthDuration(session,log).groups >= count) return;
+      c.until=elapsedMs(c)+c.rest*1000;
+      c.span=c.rest;
+      c.trigger=trigger;
+    }
+    function updateSessionUI() {
+      const c=currentClock(), active=activeClock(c), other=otherClock();
+      const onTraining=currentView==="training";
+      const detail=dayLog.querySelector("details[data-exercise][open]");
+      const controls=dayLog.querySelector("#session-actions");
+      const jump=document.querySelector("#return-session");
+      jump.hidden=!other;
+      if (other) jump.textContent="返回 "+other.slice(5).replace("-","/")+" 的训练 ›";
+      clockButton.hidden=!active;
+      if(active){
+        const paused=c.state==="paused";
+        clockButton.setAttribute("aria-label",paused?"继续训练":"暂停训练");
+        clockButton.innerHTML='<span data-elapsed></span><span aria-hidden="true">'+(paused?"▶":"Ⅱ")+'</span>';
+        clockButton.classList.toggle("paused",paused);
+      }
+      if (!controls) return;
+      const start=button("start","▷　开始训练","session-main");
+      const finish=button("finish","结束训练","session-secondary");
+      const result=button("summary","查看训练总结","session-main");
+      controls.innerHTML=(active?finish:c?.state==="ended"?result:other?"":start)+(c?.state==="ended"?"":restButton());
+      controls.hidden=!!detail||!onTraining||!!other&&!active&&!c;
+      const actions=detail?.querySelector(".entry-actions");
+      if(actions){
+        const next=detail.nextElementSibling;
+        actions.innerHTML=(active?finish:c?.state==="ended"?button("summary","训练总结","session-secondary"):other?"":button("start","开始训练","session-secondary"))+
+          button(next?"next":"climb",next?"下个动作　›":"记录爬坡　›","session-main");
+        highlightNext(detail);
+        const options=detail.querySelector(".rest-choice");
+        options.innerHTML=c?.state==="ended"?"":restButton();
+      }
+      if (!dayLog.querySelector("#rest-slot")) controls.insertAdjacentHTML("afterend",'<div id="rest-slot" hidden></div>');
+      const slot=dayLog.querySelector("#rest-slot");
+      if (slot) {
+        if (detail) actions.before(slot);
+        else controls.after(slot);
+      }
+      renderTime();
+    }
+    function renderTime() {
+      const c=currentClock(), active=activeClock(c);
+      const elapsed=clockButton.querySelector("[data-elapsed]");
+      if (active && elapsed) {
+        const label=(c.state==="paused"?"已暂停 ":"")+timeText(elapsedMs(c)/1000);
+        if (elapsed.textContent!==label) elapsed.textContent=label;
+      }
+      const slot=dayLog.querySelector("#rest-slot");
+      if(!slot)return;
+      const left=remainingSeconds(c);
+      const mode=!active || !c.rest || !c.until ? "hidden" : left>0 ? c.state : "ready";
+      if (slot.dataset.mode!==mode){
+        slot.dataset.mode=mode;
+        slot.hidden=mode==="hidden";
+        if(mode==="ready")slot.innerHTML='<div class="rest-ready" role="status">休息结束，可以开始下一组了'+button("skip","知道了")+'</div>';
+        else if(mode==="hidden")slot.replaceChildren();
+        else slot.innerHTML='<div class="rest-card"><div class="card-line"><div><b>'+(mode==="paused"?"休息已暂停":"组间休息")+'</b><div class="rest-next"></div></div><strong data-rest-time></strong></div><div class="rest-track"><i></i></div><div class="rest-buttons">'+button("minus","−15 秒")+button("skip","跳过休息")+button("plus","+15 秒")+'</div></div>';
+      }
+      if(left>0 && active){
+        const open=dayLog.querySelector("details[data-exercise][open]");
+        const next=open?.querySelector(".set-check:not(.complete)");
+        const cue=slot.querySelector(".rest-next");
+        const hint=next?"接下来 · 第 "+(Number(next.dataset.check)+1)+" 组":open?"本动作已完成":"休息后继续训练";
+        if(cue && cue.textContent!==hint)cue.textContent=hint;
+        const text=slot.querySelector("[data-rest-time]");
+        if(text && text.textContent!==timeText(left)){
+          text.textContent=timeText(left);
+          slot.querySelector("i").style.width=Math.min(100,left/c.span*100)+"%";
+        }
+      }
+    }
+    function panel(title,content) {
+      sessionDialog.innerHTML='<div class="card-line"><h2 id="session-title">'+title+'</h2>'+button("close","关闭","sheet-close")+'</div>'+content;
+      sessionDialog.querySelector(".sheet-close").setAttribute("aria-label","关闭面板");
+      if (!sessionDialog.open) sessionDialog.showModal();
+      sessionDialog.scrollTop=0;
+    }
+    function showRestOptions(){
+      panel("组间休息",'<p class="fine">仅本次训练生效。开始训练后，每组重量和次数填全时自动倒计时。更改时长从下一组生效，关闭会立即停止倒计时。</p><div class="rest-options">'+
+        restOptions.map(n=>button("rest-"+n,n?n+" 秒":"关闭",n===restSetting()?"selected":"")).join("")+'</div>');
+      sessionDialog.querySelectorAll(".rest-options button").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.classList.contains("selected"))));
+    }
+    function summaryStats(session,log) {
+      const items=session.exercises.map((name,i)=>{
+        const rows=Object.values(log.exercises?.[i]||{}).filter(completeSet);
+        const factor=unilateral.has(name)?2:1;
+        return {name,groups:rows.length,volume:rows.reduce((v,r)=>v+r.load*r.reps*factor,0)};
+      });
+      return {items,volume:items.reduce((n,i)=>n+i.volume,0),groups:items.reduce((n,i)=>n+i.groups,0),
+        goal:session.exercises.reduce((n,_,i)=>n+exerciseSetCount(log,i),0)};
+    }
+    function comparableWorkout(stats) {
+      if (!stats.items.length || stats.items.some(i=>!i.groups || i.name.endsWith("（待确认）"))) return null;
+      for(const key of Object.keys(logs).filter(k=>k<dateKey(currentDate)).sort().reverse()){
+        if(!logs[key]?.exercises) continue;
+        const session=sessionForDate(new Date(key+"T12:00:00"),logs[key]);
+        if(!session || session.exercises.length!==stats.items.length)continue;
+        const prev=summaryStats(session,logs[key]);
+        if(stats.items.every(item=>prev.items.some(p=>p.name===item.name && p.groups===item.groups)))return {key,volume:prev.volume};
+      }
+      return null;
+    }
+    const kgText=n=>n.toLocaleString("zh-CN",{maximumFractionDigits:2})+" kg";
+    function showReport(){
+      const log=todayLog(),session=sessionForDate(currentDate,log);
+      if(!session || log.clock?.state!=="ended")return;
+      const stats=summaryStats(session,log), prev=comparableWorkout(stats);
+      const energy=document.querySelector("#total-kcal").textContent.replace(" kcal","");
+      const delta=prev?Math.round((stats.volume-prev.volume)*100)/100:0;
+      const walking=log.minutes>0 && log.speed>0 && numeric(log.slope)!=="" && (log.slopeUnit!=="°" || log.slope<90);
+      const metric=(name,val,unit)=>'<div><span>'+name+'</span><strong>'+val+'</strong><span>'+unit+'</span></div>';
+      panel("训练总结",'<p class="fine">'+dateKey(currentDate)+'　·　'+session.focus+'</p><div class="session-stats">'+
+        metric("训练时长",timeText(elapsedMs(log.clock)/1000),"不含暂停")+metric("完成组数",stats.groups+" / "+stats.goal,"力量训练")+metric("估算消耗",energy,"kcal")+
+        '</div><div class="card-line sum-volume"><span>累计训练容量</span><strong>'+kgText(stats.volume)+'</strong></div><h3>训练明细</h3><div class="breakdown">'+
+        stats.items.map(i=>'<div class="card-line"><span>'+i.name+'</span><span>'+i.groups+' 组　<b>'+kgText(i.volume)+'</b></span></div>').join("")+
+        '<div class="card-line"><span>爬坡走</span><span>'+(walking?log.slope+(log.slopeUnit||"%")+" · "+log.speed+" km/h · "+log.minutes+" 分钟":
+        (numeric(log.minutes)!==""||numeric(log.speed)!==""||numeric(log.slope)!==""?"记录未填全":"未记录"))+'</span></div></div>'+
+        (prev?'<p class="compare">与 '+prev.key+' 相比，相同动作和组数的训练容量'+(delta===0?'持平':(delta>0?'增加 ':'减少 ')+kgText(Math.abs(delta)))+'。</p>':'')+
+        '<p class="fine">容量按已完成组的重量 × 次数相加，每侧计次的动作按双侧计算。活动消耗沿用「消耗」页估算。</p>'+
+        '<div class="entry-actions">'+(otherClock()?'':button("resume","继续训练","session-secondary"))+button("home","返回训练首页","session-main")+'</div>');
+    }
+    function finishPrompt(){
+      const log=todayLog(),session=sessionForDate(currentDate,log);
+      const stats=summaryStats(session,log);
+      const ready=log.minutes>0 && log.speed>0 && numeric(log.slope)!=="" && (log.slopeUnit!=="°"||log.slope<90);
+      panel("结束本次训练？",'<p class="fine">已完成 '+stats.groups+" / "+stats.goal+" 组，用时 "+timeText(elapsedMs(log.clock)/1000)+"。"+
+        (ready?"已记录 "+log.minutes+" 分钟爬坡。":"还没有填全爬坡记录。")+"未完成的组不计入训练容量。</p>"+
+        (ready?"":button("climb","补记爬坡","rest-btn"))+
+        '<div class="entry-actions">'+button("close","返回训练","session-secondary")+button("end","结束并查看总结","session-main")+'</div>');
+    }
+
+    document.addEventListener("click",event=>{
+      const action=event.target.closest("[data-session]")?.dataset.session;
+      if (!action)return;
+      const key=dateKey(currentDate), c=currentClock();
+      const detail=dayLog.querySelector("details[data-exercise][open]");
+      if (action==="settings")return showRestOptions();
+      if (action==="summary")return showReport();
+      if (action==="finish" && activeClock(c))return finishPrompt();
+      sessionDialog.close();
+      if (action==="close")return;
+      if (action==="jump"){
+        const other=otherClock();
+        if(other){selectView("training");showDate(new Date(other+"T12:00:00"));window.scrollTo(0,0);}
+        return;
+      }
+      if(action==="next" && detail?.nextElementSibling)return openDetail(detail.nextElementSibling);
+      if(action==="home" || action==="climb"){
+        selectPhase(action==="home"?"strength":"cardio");
+        window.scrollTo(0,0);
+        return;
+      }
+      if(action.startsWith("rest-")){
+        const seconds=Number(action.slice(5));
+        if(!restOptions.includes(seconds))return;
+        if(activeClock(c)){
+          c.rest=seconds;
+          if(!seconds)stopRest(c);
+          save();
+        } else pendingRest.set(key,seconds);
+        updateSessionUI();
+        return;
+      }
+      if(action==="start" && !c && !otherClock()){
+        const log=logForCurrentDate();
+        log.clock={state:"running",ms:0,since:Date.now(),rest:restSetting()};
+        pendingRest.delete(key);
+        if(!detail && currentPhase==="strength"){
+          const first=dayLog.querySelector("details[data-exercise]:not([data-state=done])");
+          if(first)openDetail(first);
+        }
+      }else if(action==="resume" && c?.state==="ended" && !otherClock()){
+        c.state="running";c.since=Date.now();c.rest=0;
+        selectPhase("strength");
+        window.scrollTo(0,0);
+      }else if(activeClock(c)){
+        if(action==="toggle" || action==="end"){
+          const running=c.state==="running";
+          c.ms=elapsedMs(c);
+          c.state=action==="end"?"ended":running?"paused":"running";
+          c.since=c.state==="running"?Date.now():0;
+          if(action==="end"){stopRest(c);c.rest=0;}
+        }else if(action==="skip")stopRest(c);
+        else if((action==="plus"||action==="minus") && remainingSeconds(c)>0){
+          c.until+=action==="plus"?15000:-15000;
+          c.span=Math.max(c.span,remainingSeconds(c));
+        }else return;
+      }else return;
+      updateSessionUI();
+      save();
+      if(action==="end")showReport();
+    });
+    sessionDialog.addEventListener("click",event=>{
+      if(event.target!==sessionDialog)return;
+      const r=sessionDialog.getBoundingClientRect();
+      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)sessionDialog.close();
+    });
+    setInterval(()=>{if(!document.hidden && activeClock(currentClock()))renderTime();},500);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderTime();});
+
+    function refreshHistory() {
+      for (const detail of dayLog.querySelectorAll("[data-exercise]")) {
+        const history=lastPerformance(detail.querySelector("summary strong").textContent);
+        detail.querySelector(".prior-label").textContent=history?"上次 "+history.key.slice(5).replace("-","/"):"上次";
+        detail.querySelector(".copy-history").hidden=!history;
+        detail.querySelectorAll(".last-set").forEach((field,i)=>field.textContent=previousSet(history,i));
+        detail.querySelector(".history-note").textContent=history?"上次记录为 kg × 次，沿用重量只填空白格":"暂无同动作记录 · 自重填 0 kg";
+      }
+    }
+
     function exerciseMarkup(name, index, log, expanded = false) {
+      const prior=lastPerformance(name);
       const recorded = log.exercises?.[index];
       const sets = recorded || {};
       const count = Object.values(sets).filter(completeSet).length;
@@ -1357,7 +1711,7 @@
         '<a class="demo-link" href="' + demo.url + '" target="_blank" rel="noopener noreferrer" ' +
         'aria-label="查看' + name + '的示范（新标签页）">查看动作示范</a></div>' : "";
       const rows = Array.from({ length: setCount }, (_, set) =>
-        '<span class="set-label">' + (set + 1) + '</span>' +
+        '<span class="set-label">' + (set + 1) + '</span><span class="last-set">'+previousSet(prior,set)+'</span>' +
         '<input type="number" min="0" step="any" inputmode="decimal" placeholder="—" data-key="load" data-set="' + set +
         '" aria-label="' + name + '第' + (set + 1) + '组重量，公斤" value="' + numeric(sets[set]?.load) + '">' +
         '<input type="number" min="1" step="1" inputmode="numeric" placeholder="—" data-key="reps" data-set="' + set +
@@ -1370,14 +1724,14 @@
       return '<details name="strength-exercises" data-exercise="' + index + '"' + (expanded ? ' open' : '') +
         ' data-state="'+(count===setCount?'done':count?'partial':'empty')+'"><summary><span class="number" aria-hidden="true">'+(count===setCount?'✓':String(index+1).padStart(2,"0"))+'</span><strong>' + name + '</strong><span class="group-count">' + count + '/' + setCount +
         ' 组</span><span class="chevron" aria-hidden="true"></span></summary>' +
-        '<div class="entry-title"><b class="entry-count">已完成 '+count+' / '+setCount+' 组</b><span class="fine">自重填 0 kg</span></div>' + history +
-        '<div class="set-grid"><span>组次</span><span>重量（kg）</span><span>次数' +
-        (unilateral.has(name) ? '（每侧）' : '') + '</span><span>完成</span>' + rows + '</div>' +
-        '<div class="set-actions"><button type="button" class="set-action copy-weight"' +
-        (numeric(sets[0]?.load) === "" ? ' disabled' : '') + '>沿用第 1 组重量</button>' +
-        '<button type="button" class="set-action add-set"' + (setCount >= maxExerciseSets ? ' disabled' : '') +
-        '>＋ 加一组</button></div><p class="fine hint">填完重量和次数后自动计入进度</p>' +
-        '<button type="button" class="return-list" data-back>返回动作列表</button>' + demoMarkup + removeAction + '</details>';
+        '<div class="entry-title"><b class="entry-count">已完成 '+count+' / '+setCount+' 组</b><span class="rest-choice"></span></div>'+history+
+        '<div class="set-grid"><span>组</span><span class="prior-label">'+(prior?"上次 "+prior.key.slice(5).replace("-","/"):"上次")+'</span><span>重量 kg</span><span>'+
+        (unilateral.has(name)?'每侧次数':'次数')+'</span><span>完成</span>'+rows+'</div>'+
+        '<div class="set-actions"><button type="button" class="set-action copy-history"'+(prior?'':' hidden')+'>沿用上次重量</button>'+
+        '<button type="button" class="set-action copy-weight"'+(numeric(sets[0]?.load)===""?' disabled':'')+'>用首组重量</button>'+
+        '<button type="button" class="set-action add-set"'+(setCount>=maxExerciseSets?' disabled':'')+'>＋ 加组</button></div>'+
+        '<p class="history-note" role="status">'+(prior?'上次记录为 kg × 次，沿用重量只填空白格':'暂无同动作记录 · 自重填 0 kg')+'</p>'+
+        '<div class="entry-actions"></div>'+demoMarkup+removeAction+'</details>';
     }
 
     function guideMarkup(id, title, summary, contents) {
@@ -1479,6 +1833,7 @@
         return;
       }
       dayLog.insertAdjacentHTML("beforeend",'<section class="card metrics" aria-label="今日进度"><div class="card-line"><div><b id="finished"></b><span id="goal"></span> 组</div><div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-7 7-7 13a7 7 0 0 0 14 0c0-4-2-7-3-8 0 2-1 3-2 3 1-3 0-6-2-8Zm0 11c-1 3-3 3-3 5a3 3 0 0 0 6 0c0-2-2-3-3-5Z"/></svg> <b id="burn"></b> kcal</div></div><div class="track"></div><div class="card-line"><span>力量进度 <strong id="percent"></strong></span><span id="estimate"></span></div></section>');
+      dayLog.insertAdjacentHTML("beforeend",'<div id="session-actions"></div><div id="rest-slot" hidden></div>');
       const content = {
         warmup: warmupMarkup(session), strength: strengthMarkup(session, log),
         cardio: cardioMarkup(session, log), cooldown: cooldownMarkup(session), energy: energyMarkup(log)
@@ -1498,9 +1853,11 @@
       dayLog.insertAdjacentHTML("beforeend",
         '<div class="phase-nav" role="tablist" aria-label="训练步骤">' + buttons + '</div>' + panels + cancelTemporary);
       dayLog.append(dayLog.querySelector('.training-progress'));
+      updateSessionUI();
     }
 
     function updateHeader() {
+      updateSessionUI();
       const session=sessionForDate(currentDate,logs[dateKey(currentDate)]);
       const detail=currentView==="training" && currentPhase==="strength" && dayLog.querySelector("details[data-exercise][open]");
       document.body.classList.toggle("editing",!!detail);
@@ -1551,13 +1908,12 @@
         event.preventDefault();
         openDetail(detail);
       }
-      if(event.target.closest("[data-back]"))closeDetail();
     });
     dayLog.addEventListener("toggle",e=>{
       if(e.target.matches("details[data-exercise]"))updateHeader();
     },true);
     document.addEventListener("keydown",e=>{
-      if(e.key==="Escape" && confirmOverlay.hidden && !menu.open && document.body.classList.contains("editing"))closeDetail();
+      if(e.key==="Escape" && !sessionDialog.open && confirmOverlay.hidden && !menu.open && document.body.classList.contains("editing"))closeDetail();
     });
 
     function selectView(view) {
@@ -1580,6 +1936,7 @@
     function selectPhase(phase) {
       closeDetail(false);
       currentPhase = phase;
+      updateSessionUI();
       for (const panel of dayLog.querySelectorAll("[data-phase-panel]")) panel.hidden = panel.dataset.phasePanel !== phase;
       for (const button of dayLog.querySelectorAll(".phase-nav [data-phase]")) {
         const active = button.dataset.phase === phase;
@@ -1590,6 +1947,7 @@
     }
 
     function showDate(date) {
+      if(sessionDialog.open)sessionDialog.close();
       closeDetail(false);
       currentDate = date;
       renderWeek();
@@ -1614,6 +1972,14 @@
       recordMeta.hidden = !storageError && !writeFailed && (currentView === "meal" || (currentView === "training" && !session));
     }
 
+    function highlightNext(details) {
+      details.querySelectorAll(".next-up").forEach(el=>el.classList.remove("next-up"));
+      const next=details.querySelector(".set-check:not(.complete)");
+      if(!next)return;
+      const reps=next.previousElementSibling,load=reps.previousElementSibling;
+      for(const node of [load,reps,load.previousElementSibling.previousElementSibling])node.classList.add("next-up");
+    }
+
     function syncExercise(details, sets) {
       const count = Object.values(sets).filter(completeSet).length;
       const setCount = exerciseSetCount(logForCurrentDate(), details.dataset.exercise);
@@ -1625,6 +1991,7 @@
         mark.classList.toggle("complete",completeSet(sets[mark.dataset.check]));
         mark.textContent=completeSet(sets[mark.dataset.check])?"✓":"○";
       }
+      highlightNext(details);
       details.querySelector(".copy-weight").disabled = numeric(sets[0]?.load) === "";
     }
 
@@ -1640,6 +2007,7 @@
         const key = dateKey(currentDate);
         const movement = sessionForDate(currentDate, log).exercises[index];
         const removed = structuredClone(sets[remove]);
+        if(log.clock?.trigger?.startsWith(index+"-"))stopRest(log.clock);
         for (let set = remove; set < count - 1; set += 1) {
           if (sets[set + 1]) sets[set] = sets[set + 1];
           else delete sets[set];
@@ -1696,7 +2064,10 @@
         pinName(log, details.dataset.exercise, details.querySelector("summary strong").textContent);
         const sets = (log.exercises ||= {})[details.dataset.exercise] ||= {};
         const entry = sets[input.dataset.set] ||= {};
+        const wasComplete=completeSet(entry);
         entry[input.dataset.key] = value;
+        trackSet(log,details,input.dataset.set,wasComplete,completeSet(entry));
+        renderTime();
         syncExercise(details, sets);
       } else {
         log[input.dataset.key] = value;
@@ -1753,7 +2124,7 @@
       }
       if (event.target.closest("[data-cancel-temporary]")) {
         const log = logForCurrentDate();
-        if (hasWorkout(log)) return;
+        if (hasWorkout(log) || log.clock) return;
         delete log.temporary;
         delete log.temporaryExercises;
         delete log.exercises;
@@ -1787,6 +2158,7 @@
           if (!ok) return;
           if (JSON.stringify(logs[key]) !== before) return showFileStatus("记录已变化，请重新操作。",true);
           const entry = logs[key];
+          stopRest(entry.clock);
           entry.temporaryExercises.splice(i,1);
           for (const field of ["exercises","setCounts"]) {
             const shifted = {};
@@ -1826,22 +2198,26 @@
         changeSetCount(setButton.closest("[data-exercise]"), remove === undefined ? undefined : Number(remove));
         return;
       }
-      const button = event.target.closest(".copy-weight");
+      const button=event.target.closest(".copy-weight,.copy-history");
       if (!button) return;
-      const details = button.closest("[data-exercise]");
-      const sets = logForCurrentDate().exercises?.[details.dataset.exercise];
-      const weight = numeric(sets?.[0]?.load);
-      if (weight === "") return;
+      const details=button.closest("[data-exercise]");
+      const i=details.dataset.exercise,name=details.querySelector("summary strong").textContent;
+      const log=logForCurrentDate(),sets=(log.exercises ||= {})[i] ||= {};
+      const prior=button.matches(".copy-history")?lastPerformance(name):null;
+      let copied=0;
       for (const input of details.querySelectorAll('[data-key="load"]')) {
-        const entry = sets[input.dataset.set] ||= {};
-        if (input.value === "" && numeric(entry.load) === "") {
-          entry.load = weight;
-          input.value = weight;
-          input.removeAttribute("aria-invalid");
-        }
+        const n=input.dataset.set;
+        if (input.value!=="" || input.validity.badInput || numeric(sets[n]?.load)!=="") continue;
+        const source=prior?.sets[n];
+        const weight=button.matches(".copy-history")?(completeSet(source)?source.load:""):numeric(sets[0]?.load);
+        if (weight==="") continue;
+        (sets[n] ||= {}).load=weight;
+        input.value=weight;
+        input.removeAttribute("aria-invalid");
+        copied++;
       }
-      syncExercise(details, sets);
-      save();
+      details.querySelector(".history-note").textContent=copied?"已补入 "+copied+" 组重量，保留已填数值":"没有可补入的空白重量";
+      if(copied){pinName(log,i,name);syncExercise(details,sets);save();}
     });
 
     function makeCsv(entries) {
@@ -1851,6 +2227,12 @@
         if (numeric(log.weight) !== "") rows.push([date, "体重", log.weight]);
         const session = sessionForDate(new Date(date + "T12:00:00"), log);
         if (session?.temporary) rows.push([date, "临时训练"]);
+        if (log.clock) {
+          const row=[date,"训练计时"];
+          row[13]=elapsedMs(log.clock);
+          row[14]=log.clock.state==="ended"?"已结束":"已暂停";
+          rows.push(row);
+        }
         for (const [index, name] of (session?.exercises || []).entries()) {
           if (session.temporary) rows.push([date, "临时动作", "", name]);
           const setCount = exerciseSetCount(log, index);
@@ -1932,7 +2314,7 @@
 
     function mergeCsv(contents, currentLogs) {
       const [header, ...rows] = readCsv(contents);
-      const columns = [legacyCsvColumns, calorieCsvColumns, csvColumns].find(candidate =>
+      const columns = [legacyCsvColumns, calorieCsvColumns, groupCsvColumns, csvColumns].find(candidate =>
         header?.length === candidate.length && candidate.every((name, i) => name === header[i].trim())
       );
       if (!columns) {
@@ -1994,12 +2376,22 @@
         try {
           if (row.length !== columns.length) throw new Error("列数不匹配");
           const [date, type, weight, movement, group, load, reps, slope, unit, minutes,
-            strengthMinutes = "", speed = "", setCount = ""] = row.map(cell => cell.trim());
+            strengthMinutes = "", speed = "", setCount = "", elapsed = "", clockState = ""] = row.map(cell => cell.trim());
           const localDate = new Date(date + "T12:00:00");
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dateKey(localDate) !== date) throw new Error("日期无效");
           const entry = merged[date] ||= {};
 
-          if (type === "体重") {
+          if (type==="训练计时") {
+            const ms=importNumber(elapsed,0,true);
+            if (!Number.isSafeInteger(ms) || !["已结束","已暂停"].includes(clockState)) throw new Error("计时记录无效");
+            if (!plan[localDate.getDay()]) markTemporary(entry,localDate);
+            const state=clockState==="已结束"?"ended":"paused";
+            if (!entry.clock) {
+              if (state==="paused" && Object.values(merged).some(log=>activeClock(log?.clock))) throw new Error("请先结束进行中的训练再导入另一场暂停记录");
+              entry.clock={ms,state,since:0,rest:0};
+              added++;
+            } else if (entry.clock.state!==state||entry.clock.ms!==ms) conflicts++;
+          } else if (type === "体重") {
             const value = importNumber(weight, 1);
             if (value === undefined) throw new Error("体重为空");
             mergeNumber(entry, "weight", value);
