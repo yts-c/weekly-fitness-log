@@ -537,6 +537,99 @@
       #progress-view .subhead{margin:10px 1px 6px}
       #progress-days{padding:8px 0}
     }
+
+    .plan-ui :is(h1,h2,h3,p){font:inherit;margin:0;color:inherit}
+    .plan-ui svg{display:block;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;fill:none}
+    .plan-ui button{appearance:none;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:none;color:inherit;font:inherit;font-weight:580;line-height:1.35;padding:0;margin:0;border:0;box-shadow:none;border-radius:12px}
+    .plan-ui button:active{opacity:.72}
+    .plan-ui button:disabled{opacity:.32}
+    .plan-ui .hrow,.plan-ui .brand,.plan-ui .pack,.plan-ui .unit,.plan-ui .actions{display:flex;align-items:center;gap:8px}
+    .plan-ui .hrow{justify-content:space-between}
+    .plan-ui .brand{font-size:13px;letter-spacing:.6px;font-weight:600}
+    .plan-ui .brand svg,.plan-ui .gold,.plan-ui .tool{color:var(--accent)}
+    .plan-ui .title{align-items:baseline;margin:16px 0 8px}
+    .plan-ui h1{font-weight:700;font-size:26px;letter-spacing:-.5px;line-height:1.3}
+    .plan-ui .title span{color:#e1e5eb;font-size:13px}
+    .plan-ui .meta{color:var(--muted);font-size:12px}
+    .plan-ui .meta b{color:var(--ink);font-weight:600}
+    .plan-ui h2{font-size:17px;font-weight:660}
+    .plan-ui h3{font-size:14px;font-weight:610}
+    .plan-ui .tool{font-size:13px;gap:6px;min-width:46px}
+    #plan-list{padding:0 16px 17px}
+    .plan-ui .list{border-radius:18px;background:var(--surface);padding:0 13px;margin-top:4px}
+    .plan-ui .unit{min-height:72px;gap:11px;padding:7px 0;white-space:normal;color:var(--ink)}
+    .plan-ui .unit+.unit{border-top:1px solid var(--line)}
+    .plan-ui .unit.new .ill{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+    .plan-ui .ill{display:grid;width:45px;height:45px;place-items:center;flex:none;background:linear-gradient(145deg,#313740,#22262d);border-radius:12px;color:#d7dce4}
+    .plan-ui .ill svg{width:37px;height:37px;stroke-width:2;stroke-linejoin:round}
+    .plan-ui .ill .pad{stroke:var(--accent);stroke-width:4.5}
+    .plan-ui .ill .metal{stroke:#9ca6b3;stroke-width:2.3}
+    .plan-ui .copy{flex:1;min-width:0;display:grid;gap:4px;text-align:left;overflow-wrap:anywhere}
+    .plan-ui .copy strong{font-size:15px;font-weight:615}
+    .plan-ui .copy small,.plan-ui .sub{font-size:12px;font-weight:450;color:var(--muted);line-height:1.45}
+    .plan-ui .copy .change{color:var(--accent);font-size:12px}
+    .plan-ui .swap{color:var(--accent);font-size:13px;min-width:57px}
+    .plan-ui .lock{display:flex;align-items:center;color:var(--muted);gap:4px;font-size:12px}
+    .plan-ui .order{display:flex;gap:0}
+    .plan-ui .order button{width:44px;height:44px;color:var(--accent)}
+    .plan-ui .order button:disabled{color:var(--muted)}
+    .plan-ui .plus{width:100%;font-size:14px;color:var(--accent);min-height:47px;border-radius:0;border-top:1px solid var(--line)}
+    .plan-ui .scope{margin-top:18px}
+    .plan-ui .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface);border-radius:14px;padding:4px;gap:4px;margin:9px 0 7px}
+    .plan-ui .pills button{color:var(--muted);font-size:14px}
+    .plan-ui .pills button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent);font-weight:650;border-radius:10px}
+    .plan-ui .actions{margin-top:16px;gap:10px}
+    .plan-ui .actions button{min-height:47px;font-size:15px}
+    .plan-ui .primary{background:var(--accent);color:#211709;flex:1;font-weight:680}
+    .plan-ui .minor{background:#262b33;flex:0 0 31%}
+    #plan-sheet{padding:0 16px 14px;background:#181c22;width:100%;border-radius:23px 23px 0 0;box-shadow:0 -16px 40px #0003}
+    #plan-sheet:before{content:"";display:block;margin:9px auto 3px;width:34px;height:4px;border-radius:4px;background:#4a505a}
+    .plan-ui .x{width:44px;color:var(--muted);margin-right:-9px}
+    .plan-ui .from{padding-bottom:12px;color:var(--muted);font-size:13px}
+    .plan-ui .choice{display:flex;width:100%;padding:8px 10px;gap:10px;min-height:66px;border-radius:14px;margin:6px 0;background:#23272e;text-align:left}
+    .plan-ui .choice[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 9%,#21242b);box-shadow:inset 0 0 0 1.5px var(--accent)}
+    .plan-ui .choice .radio{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #666e7b;display:grid;place-items:center;flex:none}
+    .plan-ui .choice[aria-pressed=true] .radio{color:#211709;background:var(--accent);box-shadow:none}
+    .plan-ui .link{margin:8px auto 0;display:flex;color:#ffac9d;font-size:13px}
+    .plan-ui .confirmtext{padding:6px 0 9px;line-height:1.7;color:#ced3db}
+    .plan-ui .confirmrow{padding:11px 0;border-top:1px solid var(--line);gap:10px;color:var(--muted);font-size:13px}
+    .plan-ui .confirmrow strong{font-size:14px;color:var(--ink);flex:1;min-width:0}
+    @media (max-width:355px){
+      #plan-list,#plan-sheet{padding-inline:11px}
+      .plan-ui header{padding-inline:12px}
+      .plan-ui .list{padding-inline:10px}
+      .plan-ui .unit{gap:8px}
+      .plan-ui .ill{width:39px;height:41px}
+      .plan-ui .ill svg{width:33px;height:33px}
+      .plan-ui .copy strong{font-size:14px}
+      .plan-ui .copy small{font-size:11.5px}
+      .plan-ui .swap{min-width:48px;gap:3px}
+      .plan-ui .pills button{font-size:13px}
+    }
+    #adjust-plan{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;border:none;background:transparent;color:var(--accent);font-size:14px;font-weight:600}
+    #adjust-plan svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+    body:has(.plan-ui[open]){overflow:hidden}
+    .plan-ui{font-size:14px;line-height:1.42;font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink);border:none;overscroll-behavior:contain;max-height:100dvh;max-width:100%;overflow-y:auto}
+    .plan-ui::backdrop{background:#000a}
+    #plan-editor{background:var(--background);padding:0;width:min(100%,510px);margin:auto;border-radius:22px}
+    #plan-editor header{padding:8px 17px 9px;background:linear-gradient(0deg,var(--background),transparent 66%),linear-gradient(90deg,#0b0e12fa,#0b0e12ce 36%,#07090d4d),url(assets/gym-night-960.webp) center 50%/cover}
+    #plan-editor .title{margin-top:6px}
+    #plan-editor .actions{position:sticky;bottom:0;margin:0 -6px;padding:13px 6px calc(12px + env(safe-area-inset-bottom));background:var(--background)}
+    #plan-editor .copy,#plan-sheet .copy{padding:0;background:transparent;border:0}
+    #plan-editor .sub{min-height:19px}
+    #plan-editor .warn{color:var(--error)}
+    #plan-list{padding-bottom:0}
+    #plan-sheet{width:min(100%,510px);margin:auto auto 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+    #plan-sheet .choices{max-height:41vh;max-height:41dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 3px;margin:0 -3px}
+    #plan-sheet .choices button:focus-visible{outline-offset:-2px}
+    #plan-sheet .from{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+    #plan-sheet select{width:auto;max-width:100%;font-size:16px}
+    #plan-sheet .link{margin-bottom:0}
+    #plan-sheet .confirmrow strong{overflow-wrap:anywhere}
+    @media(max-width:510px){
+      #plan-editor{height:100%;height:100dvh;max-height:100%;max-height:100dvh;border-radius:0}
+      #plan-editor header{padding-top:calc(5px + env(safe-area-inset-top))}
+    }
   </style>
 </head>
 <body>
@@ -564,6 +657,19 @@
       <p class="file-status" id="file-status" role="status"></p>
     </div>
   </header>
+  <dialog class="plan-ui" id="plan-editor" aria-labelledby="plan-title">
+    <header>
+      <div class="hrow">
+        <span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12M1 12h2M21 12h2"/></svg>每周训练记录</span>
+        <button class="x" type="button" data-adjust="cancel" aria-label="取消调整">✕</button>
+      </div>
+      <div class="hrow title"><h1 id="plan-title"></h1><span id="plan-date"></span></div>
+      <div class="hrow meta"><span id="plan-total"></span><span id="plan-rest"></span></div>
+    </header>
+    <div id="plan-list"></div>
+    <p role="status" class="sr-only" id="plan-announce"></p>
+  </dialog>
+  <dialog class="plan-ui" id="plan-sheet" aria-labelledby="plan-sheet-title"></dialog>
   <dialog id="session-dialog" aria-labelledby="session-title"></dialog>
   <dialog id="menu" aria-labelledby="menu-title">
     <div class="section-head"><h2 id="menu-title">数据管理</h2><button id="close-menu" aria-label="关闭"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -846,7 +952,30 @@
         url: "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/abdominal-crunch/vid-20084664"
       }
     };
-    const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推"]);
+    // Additional movements used by the scheduled workout editor and the temporary exercise library.
+    const newDemos = [
+      ["单臂哑铃划船","一手扶凳，保持躯干稳定，将另一侧哑铃拉向腰部。次数按每侧填写。","dumbbell-single-arm-row"],
+      ["俯身杠铃划船","屈髋俯身，背部保持稳定，将杠铃拉向腹部，再缓慢放下。","barbell-bent-over-row"],
+      ["绳索侧平举","单手握低位把手，肘部微屈，向侧方抬起后缓慢放回。次数按每侧填写。","cable-low-single-arm-lateral-raise"],
+      ["哑铃肩推","背部贴靠椅背，两手掌心相向，从肩旁向上推起，再缓慢下放。","dumbbell-neutral-seated-overhead-press"],
+      ["哑铃臂屈伸","坐稳，双手托住一只哑铃，保持上臂稳定，屈伸肘部。","dumbbell-seated-overhead-tricep-extension"],
+      ["直杆下压","双手握直杆，上臂贴近身体，向下伸肘，再控制回程。","https://www.muscleandstrength.com/exercises/tricep-extension.html"],
+      ["绳索过顶臂屈伸","背对滑轮握住绳索，保持上臂稳定，在头顶伸肘后缓慢还原。","cable-rope-overhead-tricep-extension"],
+      ["哑铃弯举","双手各持哑铃，稳定上臂，两侧同时屈肘，再缓慢下放。","dumbbell-curl"]
+    ];
+    for (const [name,cue,link] of newDemos) {
+      exerciseDemos[name]={cue,url:link.startsWith("https://")?link:"https://musclewiki.com/exercise/"+link};
+    }
+    const categories = {
+      "胸部":["上斜器械推胸","器械推胸"],
+      "背部":["坐姿划船","胸托划船","单臂哑铃划船","俯身杠铃划船","高位下拉"],
+      "肩部":["哑铃侧平举","器械肩推","绳索侧平举","哑铃肩推"],
+      "手臂":["绳索下压","哑铃臂屈伸","直杆下压","绳索过顶臂屈伸","哑铃弯举"],
+      "臀腿":["哑铃高脚杯深蹲","哑铃罗马尼亚硬拉","臀桥","俯卧腿弯举","扶支撑分腿蹲","坐姿腿屈伸","器械髋外展","站姿提踵"],
+      "核心":["死虫式","鸟狗式","绳索抗旋转推","仰卧卷腹"]
+    };
+    const movementGroup = name=>Object.keys(categories).find(group=>categories[group].includes(name));
+    const unilateral = new Set(["扶支撑分腿蹲", "死虫式", "鸟狗式", "绳索抗旋转推","单臂哑铃划船","绳索侧平举"]);
     const exerciseLibrary = Object.keys(exerciseDemos);
     const previousNames = { 0: "腿举", 3: "坐姿腿弯举" };
     // Old Thursday entries stored positions only. Do not infer an exercise across the equipment change.
@@ -855,7 +984,35 @@
     function recordedAt(log, i) {
       return log?.setCounts?.[i] || Object.values(log?.exercises?.[i] || {}).some(hasSet);
     }
-    function scheduledNames(date, log) {
+    // A dated override always wins. A recurring order starts on its effective date.
+    // Legacy positional records keep their original order, even when imported later.
+    function validPlan(names) {
+      return Array.isArray(names) && names.length>=2 && names.length<=5 &&
+        names.every(name=>exerciseLibrary.includes(name)) && new Set(names).size===names.length;
+    }
+    function fixedWorkout(log) {
+      return !!log?.clock || hasWorkout(log) || Object.keys(log?.setCounts||{}).length>0;
+    }
+    function weeklyOrder(date,entries=logs) {
+      const key=dateKey(date);
+      let latest="", names;
+      for(const [start,entry] of Object.entries(entries)) {
+        if (!entry?.weeklyPlan || start>key || start<=latest || !validPlan(entry.weeklyPlan)) continue;
+        if (new Date(start+"T12:00:00").getDay()!==date.getDay()) continue;
+        latest=start;
+        names=entry.weeklyPlan;
+      }
+      return names;
+    }
+    function scheduledNames(date,log,entries=logs) {
+      if(validPlan(log?.dayPlan))return [...log.dayPlan];
+      if(!fixedWorkout(log)) {
+        const inherited=weeklyOrder(date,entries);
+        if(inherited)return [...inherited];
+      }
+      return originalNames(date,log);
+    }
+    function originalNames(date, log) {
       const names = [...plan[date.getDay()].exercises];
       if (date.getDay() !== 4) return names;
       for (const i of Object.keys(previousNames)) {
@@ -866,7 +1023,7 @@
       return names;
     }
     function pinName(log, i, name) {
-      if (currentDate.getDay() === 4 && previousNames[i]) (log.exerciseNames ||= {})[i] = name;
+      if (!log.dayPlan && currentDate.getDay() === 4 && previousNames[i]) (log.exerciseNames ||= {})[i] = name;
     }
     function completeSet(set) {
       return numeric(set?.load) !== "" && set.load >= 0 && Number.isInteger(set.reps) && set.reps > 0;
@@ -1176,17 +1333,27 @@
     }
 
     function hasData(log) {
+      return validPlan(log?.weeklyPlan) || hasDayData(log);
+    }
+    function hasDayData(log) {
+      if (validPlan(log?.dayPlan)) return true;
       return numeric(log?.weight) !== "" || hasWorkout(log) || !!log?.clock ||
         log?.temporary === true || Object.keys(log?.setCounts || {}).length > 0;
     }
 
-    function sessionForDate(date, log) {
+    function guideForMovement(name) {
+      const group=movementGroup(name);
+      return group==="臀腿"?"legs":group==="核心"?"core":group?"upper":undefined;
+    }
+    function sessionForDate(date, log, entries=logs) {
       const planned = plan[date.getDay()];
-      if (planned) return { ...planned, exercises: scheduledNames(date, log) };
+      if (planned) {
+        const exercises=scheduledNames(date,log,entries);
+        return {...planned,exercises,guide:guideForMovement(exercises[0])||planned.guide};
+      }
       if (log?.temporary !== true && !hasWorkout(log) && !log?.clock) return null;
       const exercises = (log?.temporaryExercises || []).filter(name => exerciseLibrary.includes(name) || historicalNames.includes(name));
-      const first = Object.values(plan).find(session => session.exercises.includes(exercises[0]));
-      return { focus: "临时训练", exercises, guide: first?.guide, temporary: true };
+      return { focus: "临时训练", exercises, guide: guideForMovement(exercises[0]), temporary: true };
     }
 
     function exerciseSetCount(log, index) {
@@ -1224,6 +1391,12 @@
       if (equal(remote,base) || equal(edited,remote)) return edited;
       const object = v => v && typeof v === "object" && !Array.isArray(v);
       if (!object(edited) || !object(remote) || (base !== undefined && !object(base))) throw new Error("conflict");
+      if (!equal(edited.dayPlan,remote.dayPlan)) {
+        for (const field of ["exercises","setCounts","exerciseNames","clock"]) {
+          if ((!equal(base?.dayPlan,edited.dayPlan) && !equal(base?.[field],remote[field])) ||
+              (!equal(base?.dayPlan,remote.dayPlan) && !equal(base?.[field],edited[field]))) throw new Error("conflict");
+        }
+      }
       for (const key of ["temporaryExercises","exerciseNames","setCounts"]) {
         if (!equal(edited[key],remote[key]) && !equal(edited.exercises,remote.exercises)
             && (!equal(base?.exercises,remote.exercises) && !equal(base?.[key],edited[key])
@@ -1282,7 +1455,8 @@
       try {
         const latest=readLatest();
         if (equal(baseline,latest)) return;
-        const key=dateKey(currentDate), changed=!equal(logs[key],latest[key]);
+        const key=dateKey(currentDate), changed=!equal(logs[key],latest[key]) ||
+          !equal(sessionForDate(currentDate,logs[key],logs),sessionForDate(currentDate,latest[key],latest));
         baseline=clean(latest);
         logs=latest;
         if (changed) refreshKeepingDetail();
@@ -1537,7 +1711,7 @@
       }
       exportButton.disabled = !Object.values(logs).some(hasData);
       const clearDay = document.querySelector("[data-clear-day]");
-      if (clearDay) clearDay.hidden = !hasData(logs[dateKey(currentDate)]);
+      if (clearDay) clearDay.hidden = !hasDayData(logs[dateKey(currentDate)]);
       if (currentView === "progress") progressView.refresh();
     }
 
@@ -1796,7 +1970,7 @@
         return;
       }
       if(action==="start" && !c && !otherClock()){
-        const log=logForCurrentDate();
+        const log=logForCurrentDate(true);
         log.clock={state:"running",ms:0,since:Date.now(),rest:restSetting()};
         pendingRest.delete(key);
         if(!detail && currentPhase==="strength"){
@@ -1937,12 +2111,314 @@
         '<button type="button" class="temporary-action" data-phase="cardio">只记爬坡</button></div>');
     }
 
+    // Keep a draft separate from the training log until the user saves it.
+    const planner = (() => {
+      const paths={
+        swap:'M3 7h17l-4-4M21 17H4l4 4',
+        sort:'M7 20V4L3 8m4-4 4 4m6-4v16l4-4m-4 4-4-4',
+        lock:'M6 10V7a6 6 0 0 1 12 0v3M4 10h16v11H4zM12 14v3',
+        check:'m4 12 5 5L20 6',up:'M12 20V4m-7 7 7-7 7 7',
+        down:'M12 4v16m-7-7 7 7 7-7',add:'M12 4v16M4 12h16',
+        close:'M5 5l14 14M5 19 19 5',edit:'M4 7h5m4 0h7M4 17h10m4 0h2M9 4v6m7 4v6',
+        undo:'M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5'
+      };
+      const icon=(id,n=17)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[id]+'"/></svg>';
+      const art={
+        press:'<path class="metal" d="M5 40h38M15 40l7-12 11 12M36 39V8H23l-5 8"/><path d="M12 13l10 15 9-1M20 17h7l8-9"/><circle cx="36" cy="16" r="5"/><path class="pad" d="m11 12 9 14m4 3 7-1"/>',
+        chest:'<path class="metal" d="M4 40h40M9 38V8h7v30m17 1-3-9M17 36l12-15"/><path d="M8 14h9M8 19h9M9 25h7m0-12 10 5m-3-3 5 6M29 20l8 12"/><path class="pad" d="m29 13 4 8m-1 10h8"/>',
+        db:'<g transform="rotate(-37 24 24)"><path d="M6 24h36M5 21v6m38-6v6" stroke-width="3.4"/><path class="pad" d="M9 17v14m30-14v14"/><path d="M14 14v20m20-20v20" stroke-width="4"/></g>',
+        cable:'<path class="metal" d="M5 41h35M9 39V7h16v32M15 8v21m5-21v21"/><path d="M10 24h14m-14 5h14m-14 5h14M24 7h12v14"/><circle cx="36" cy="8" r="3.5"/><path d="m36 21-6 10m6-10 6 10"/><path class="pad" d="m30 31-1 3m13-3 1 3"/>',
+        row:'<path class="metal" d="M5 39h39M7 38V8h9v30m17 0v-8m-9 8-3-7"/><path d="M8 16h7m-7 5h7m-7 5h7m-7 5h7m1-11 12 3m-4-3 5 3-6 2"/><path class="pad" d="M29 30h11M22 29l-2 4"/>',
+        bar:'<g transform="rotate(-24 24 24)"><path d="M3 24h42" stroke-width="3"/><path d="M7 18v12m34-12v12" stroke-width="3.5"/><path class="pad" d="M12 13v22m24-22v22"/><path class="metal" d="M16 20v8m16-8v8"/></g>'
+      };
+      const editor=document.querySelector("#plan-editor");
+      const page=document.querySelector("#plan-list");
+      const sheet=document.querySelector("#plan-sheet");
+      const announce=document.querySelector("#plan-announce");
+      let draft, busy=false;
+
+      function equipment(name) {
+        if(name==="胸托划船")return "chest";
+        if(name==="坐姿划船")return "row";
+        if(/绳索|下拉|下压/.test(name))return "cable";
+        if(/器械|坐姿|俯卧腿/.test(name))return "press";
+        if(name.includes("杠铃"))return "bar";
+        if(name.includes("哑铃"))return "db";
+        return "body";
+      }
+      art.body='<circle cx="24" cy="9" r="4"/><path d="m7 18 17-2 17 2M24 16v12L13 41m11-13 11 13"/><path class="pad" d="M24 18v9"/>';
+      const machine=name=>'<span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true">'+art[equipment(name)]+'</svg></span>';
+      const btn=(action,text,cls="",attr="")=>'<button type="button" class="'+cls+'" data-adjust="'+action+'" '+attr+'>'+text+'</button>';
+      const checked=on=>on?icon("check",15):"";
+      const changed=()=>!equal(draft.names,draft.original)||draft.weekly;
+      const locked=name=>Object.values(draft.before?.exercises?.[draft.original.indexOf(name)]||{}).some(hasSet);
+      const count=name=>exerciseSetCount(draft.before||{},draft.original.indexOf(name));
+      const total=names=>names.reduce((n,name)=>n+count(name),0);
+      const dayText=()=>draft.key===dateKey(new Date())?"今天":draft.key.slice(5).replace("-","/");
+      function last(name) {
+        const prior=lastPerformance(name,draft.key);
+        if(!prior)return "暂无历史记录";
+        const set=Object.values(prior.sets).find(completeSet);
+        return "上次 "+set.load+" kg × "+set.reps+" 次"+(unilateral.has(name)?" / 侧":"");
+      }
+      function open() {
+        const log=todayLog(), session=sessionForDate(currentDate,log);
+        if(!session || session.temporary || busy)return;
+        if(!validPlan(session.exercises)){
+          showFileStatus("请先核对旧动作名称。含旧器械的历史记录保留原计划。",true);
+          window.scrollTo(0,0);
+          return;
+        }
+        const key=dateKey(currentDate);
+        draft={key,before:structuredClone(log),original:[...session.exercises],names:[...session.exercises],
+          weekday:"周"+weekdays[currentDate.getDay()],weekly:false,sorting:false,undo:[],modal:"",selection:null};
+        document.querySelector("#plan-title").textContent=session.focus;
+        document.querySelector("#plan-date").textContent=(currentDate.getMonth()+1)+" 月 "+currentDate.getDate()+" 日 · "+draft.weekday;
+        document.querySelector("#plan-rest").textContent="组间休息　"+(restSetting()?restSetting()+" 秒":"关闭");
+        hideUndo();
+        render();
+        editor.showModal();
+        editor.scrollTop=0;
+      }
+
+      function neighbor(i,dir) {
+        let j=i+dir;
+        while(draft.names[j] && locked(draft.names[j]))j+=dir;
+        return j;
+      }
+      function item(name,i) {
+        const fixed=locked(name);
+        const recorded=Object.values(draft.before?.exercises?.[draft.original.indexOf(name)]||{});
+        const completed=recorded.filter(completeSet).length;
+        const added=!draft.original.includes(name);
+        let action, detail=last(name);
+        if(fixed) {
+          const first=recorded.find(completeSet);
+          detail=completed?"已完成 "+completed+" 组 · "+first.load+" kg":"已填写部分数据";
+          action='<span class="lock">'+icon("lock",14)+'已记录</span>';
+        } else if(draft.sorting) {
+          action='<div class="order">'+[-1,1].map(dir=>{
+            const next=draft.names[neighbor(i,dir)];
+            const dirText=dir<0?"up":"down";
+            return btn(dirText+":"+i,icon(dirText,19),"",'aria-label="'+(dir<0?'上移':'下移')+name+'" '+(!next||locked(next)?"disabled":""));
+          }).join("")+'</div>';
+        } else action=btn("swap:"+i,icon("swap",15)+"更换","swap",'aria-label="更换'+name+'"');
+        return '<div class="unit '+(added?"new":"")+'">'+machine(name)+'<div class="copy"><strong>'+name+'</strong><small>'+detail+'</small>'+
+          (added?'<span class="change">已调整 · '+movementGroup(name)+'</span>':'')+'</div>'+action+'</div>';
+      }
+      function render() {
+        const {names,weekly,weekday,sorting}=draft;
+        const canRepeat=draft.key>=dateKey(new Date());
+        document.querySelector("#plan-total").innerHTML="<b>"+names.length+"</b> 个动作　·　<b>"+total(names)+"</b> 组";
+        const order=btn("sort",sorting?icon("check")+"完成排序":icon("sort")+"排序","tool");
+        const undo=draft.undo.length?btn("undo",icon("undo",14)+"撤销","tool"):"";
+        const scope=canRepeat?'<div class="pills" role="group" aria-label="应用范围">'+[false,true].map(w=>
+          btn(w?"weekly":"once",checked(w===weekly)+(w?"每"+weekday+"都用":"只改"+dayText()),"",'aria-pressed="'+(w===weekly)+'"')).join("")+'</div>':"";
+        const note=weekly?"从"+dayText()+"起，每"+weekday+"使用这份计划。":canRepeat?"下"+weekday+"仍按原计划训练。":"仅调整这一天，后续计划不变。";
+        page.innerHTML='<div class="hrow"><h2>调整训练</h2><div class="pack">'+undo+order+'</div></div>'+
+          '<div class="list">'+names.map(item).join("")+(!sorting&&names.length<5?btn("add",icon("add")+"添加动作","plus"):"")+'</div>'+
+          '<div class="scope"><h3>应用范围</h3>'+scope+'<p class="sub" id="plan-note">'+note+'</p></div>'+
+          '<div class="actions">'+btn("cancel","取消","minor")+btn("save",changed()?(weekly?"确认"+weekday+"计划":"保存调整"):"完成","primary")+'</div>';
+      }
+      function available() {
+        const names=draft.filter?categories[draft.filter]:Object.values(categories).flat();
+        if(!draft.filter) {
+          const guide=plan[currentDate.getDay()].guide;
+          const score=n=>guideForMovement(n)!==guide?2:n==="哑铃弯举"?0:1;
+          names.sort((a,b)=>score(a)-score(b));
+        }
+        return names.filter(name=>!draft.names.includes(name));
+      }
+      function showChoices() {
+        const choices=available();
+        if(!choices.includes(draft.selection))draft.selection=choices[0];
+        sheet.querySelector(".choices").innerHTML=choices.map(name=>{
+          const on=draft.selection===name;
+          return btn("pick:"+exerciseLibrary.indexOf(name),machine(name)+'<span class="copy"><strong>'+name+
+            '</strong><small>'+last(name)+'</small></span><span class="radio">'+checked(on)+'</span>',"choice",'aria-pressed="'+on+'"');
+        }).join("")||'<p class="fine">该部位的动作已在计划中，可以选择其他部位。</p>';
+        sheet.querySelector('[data-adjust="use"]').disabled=!choices.length;
+      }
+      function popup(mode) {
+        draft.modal=mode;
+        const name=draft.names[draft.target];
+        const titles={swap:"更换动作",add:"添加动作",remove:"移出训练？",confirm:"更新每"+draft.weekday+"的计划？"};
+        let content='<div class="hrow"><h2 id="plan-sheet-title">'+titles[mode]+'</h2>'+btn("close",icon("close",20),"x",'aria-label="关闭面板"')+'</div>';
+        if(mode==="confirm"){
+          content+='<p class="confirmtext">从'+draft.key+'起，每'+draft.weekday+'按以下顺序训练。保留已有记录和单独调整过的日期。</p>'+
+            draft.names.map((n,i)=>'<div class="confirmrow hrow"><span>0'+(i+1)+'</span><strong>'+n+'</strong><span>默认 4 组</span></div>').join("")+
+            '<div class="actions">'+btn("close","返回","minor")+btn("apply","更新"+draft.weekday+"计划","primary")+'</div>';
+        } else if(mode==="remove"){
+          content+='<p class="confirmtext">移出「'+name+'」后，计划剩余 '+(draft.names.length-1)+' 个动作，共 '+(total(draft.names)-count(name))+' 组。</p>'+
+            '<div class="actions">'+btn("close","取消","minor")+btn("drop","确认移出","primary")+'</div>';
+        } else {
+          draft.filter=name?movementGroup(name):"";
+          draft.selection=null;
+          if(!available().length)draft.filter="";
+          content+='<div class="from"><span>'+(name?"当前动作　"+name:"从动作库选择")+'</span><select aria-label="筛选训练部位">'+
+            '<option value="">全部部位</option>'+Object.keys(categories).map(k=>'<option'+(k===draft.filter?' selected':'')+'>'+k+'</option>').join("")+
+            '</select></div><div class="choices"></div><div class="actions">'+btn("close","取消","minor")+btn("use",name?"确认更换":"添加到训练","primary")+'</div>'+
+            (name&&draft.names.length>2?btn("remove","移出这个动作","link"):"");
+        }
+        sheet.innerHTML=content;
+        if(mode==="add" || mode==="swap")showChoices();
+        if(!sheet.open)sheet.showModal();
+        sheet.scrollTop=0;
+        if(mode==="add"||mode==="swap")sheet.querySelector('[aria-pressed="true"]')?.scrollIntoView({block:"nearest"});
+      }
+      function warn(message) {
+        sheet.close();
+        const note=document.querySelector("#plan-note");
+        note.classList.add("warn");
+        note.setAttribute("role","alert");
+        note.textContent=message;
+        note.scrollIntoView({block:"nearest"});
+      }
+
+      // Index-based fields must follow the movement, including partial rows and a running rest.
+      function reordered() {
+        const log=structuredClone(draft.before || {});
+        for(const field of ["exercises","setCounts"]) {
+          const prior=log[field], next={};
+          if(!prior)continue;
+          draft.names.forEach((name,i)=>{
+            const from=draft.original.indexOf(name);
+            if(from>=0 && prior[from]!==undefined)next[i]=prior[from];
+          });
+          log[field]=next;
+        }
+        const c=log.clock;
+        if(c?.trigger) {
+          const [i,set]=c.trigger.split("-");
+          const pos=draft.names.indexOf(draft.original[i]);
+          if(pos<0)stopRest(c);
+          else c.trigger=pos+"-"+set;
+        }
+        delete log.exerciseNames;
+        log.dayPlan=[...draft.names];
+        if(draft.weekly)log.weeklyPlan=[...draft.names];
+        return log;
+      }
+      async function commit(key,before,after,order) {
+        await pendingWrite;
+        if(storageError||writeFailed)throw new Error("本地存储异常，请先导出备份并恢复保存。");
+        return exclusive(()=>{
+          const current=readLatest();
+          const date=new Date(key+"T12:00:00");
+          if(!equal(current[key],before) || !equal(scheduledNames(date,current[key],current),order))
+            throw new Error("训练记录已变化，请重新打开调整页面。");
+          if(after)current[key]=after;
+          else delete current[key];
+          localStorage.setItem(storageKey,JSON.stringify(current));
+          baseline=clean(current);
+          logs=clean(current);
+        });
+      }
+      async function apply() {
+        if(!changed()){editor.close();return}
+        const {key,before,original,names,weekly,weekday}=draft;
+        if(!validPlan(names)||original.some(n=>locked(n)&&!names.includes(n)))return warn("已填写数据的动作不能移除。");
+        if(weekly && (draft.modal!=="confirm" || key<dateKey(new Date())))return warn("请重新确认生效日期。");
+        const after=reordered();
+        busy=true;
+        try {
+          await commit(key,before,after,original);
+          sheet.close();
+          editor.close();
+          showDate(currentDate);
+          showUndo(weekly?"已更新每"+weekday+"的计划":"已调整 "+key.slice(5).replace("-","/")+" 的训练",async()=>{
+            try {
+              await commit(key,after,before,names);
+              refreshKeepingDetail();
+              showFileStatus("已撤销训练调整。");
+            } catch {
+              showFileStatus("记录已变化或无法保存，未覆盖新记录。",true);
+            }
+          });
+        } catch(e) {
+          syncOtherTab();
+          warn(e.name==="Error"?e.message:"保存失败，请检查浏览器存储。");
+        } finally {busy=false}
+      }
+
+      function action(raw) {
+        if(!editor.open || busy)return;
+        const [op,v]=raw.split(":"),i=Number(v);
+        const names=draft.names;
+        const stash=()=>draft.undo.push([...names]);
+        let focus=raw;
+        if(op==="cancel")return editor.close();
+        if(op==="close")return sheet.close();
+        if(op==="sort")draft.sorting=!draft.sorting;
+        if(op==="weekly"||op==="once")draft.weekly=op==="weekly";
+        if(op==="undo" && draft.undo.length){draft.names=draft.undo.pop();focus="sort"}
+        if(op==="add"||op==="swap"){
+          if(op==="swap"&&locked(names[i]))return;
+          draft.target=i;
+          return popup(op);
+        }
+        if(op==="pick"){
+          draft.selection=exerciseLibrary[i];
+          const list=sheet.querySelector(".choices"),scroll=list.scrollTop;
+          showChoices();
+          list.scrollTop=scroll;
+          sheet.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+          return;
+        }
+        if(op==="use"){
+          if(!available().includes(draft.selection))return;
+          stash();
+          if(draft.modal==="swap")names[draft.target]=draft.selection;
+          else names.push(draft.selection);
+          focus="swap:"+names.indexOf(draft.selection);
+          sheet.close();
+        }
+        if(op==="remove")return popup("remove");
+        if(op==="drop"){
+          if(names.length<=2 || locked(names[draft.target]))return;
+          stash();names.splice(draft.target,1);sheet.close();focus="undo";
+        }
+        if(op==="up"||op==="down"){
+          const j=neighbor(i,op==="up"?-1:1);
+          if(!names[j]||locked(names[i])||locked(names[j]))return;
+          stash();[names[i],names[j]]=[names[j],names[i]];
+          focus=(op==="up"?"down:":"up:")+j;
+          announce.textContent=names[j]+"已移到第 "+(j+1)+" 个";
+        }
+        if(op==="save"&&draft.weekly)return popup("confirm");
+        if(op==="save"||op==="apply")return apply();
+        render();
+        page.querySelector('[data-adjust="'+focus+'"]')?.focus({preventScroll:true});
+      }
+      for(const dialog of [sheet,editor]) {
+        dialog.addEventListener("click",e=>{
+          const b=e.target.closest("[data-adjust]");
+          if(b&&!b.disabled)action(b.dataset.adjust);
+          if(e.target===dialog && !busy) {
+            const r=dialog.getBoundingClientRect();
+            if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+          }
+        });
+        dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
+      }
+      sheet.addEventListener("change",e=>{
+        if(!e.target.matches("select"))return;
+        draft.filter=e.target.value;
+        draft.selection=null;
+        showChoices();
+        sheet.querySelector(".choices").scrollTop=0;
+      });
+      dayLog.addEventListener("click",e=>{if(e.target.closest("#adjust-plan"))open()});
+      return {icon};
+    })();
+
     function strengthMarkup(session, log) {
       return '<section class="card workouts"><div class="workout-caption"><h2>力量训练</h2>' +
-        '<span class="fine">' + (session.temporary ? '按实际训练记录' : '计划每个动作 4 组 × 8–12 次') + '</span></div>' +
+        (session.temporary ? '<span class="fine">按实际训练记录</span>' :
+          '<button type="button" id="adjust-plan">'+planner.icon("edit")+'调整训练</button>')+'</div>' +
         (session.temporary ? temporaryPickerMarkup(session) : '') +
         '<div class="movements">'+
-        session.exercises.map((name, i) => exerciseMarkup(name, i, log)).join("") + '</div><p class="fine hint progress-hint">填完重量和次数后自动计入进度</p></section>';
+        session.exercises.map((name, i) => exerciseMarkup(name, i, log)).join("") + '</div><p class="fine hint progress-hint">每个动作默认 4 组 × 8–12 次，填全重量和次数计入进度</p></section>';
     }
 
     function cardioMarkup(session, log) {
@@ -2338,8 +2814,13 @@
       else status(hasData(logs[dateKey(date)]) ? "输入后自动保存 · 已有记录" : "输入后自动保存");
     }
 
-    function logForCurrentDate() {
-      return logs[dateKey(currentDate)] ||= {};
+    function logForCurrentDate(pin=false) {
+      const log=logs[dateKey(currentDate)] ||= {};
+      if(pin && plan[currentDate.getDay()] && !log.dayPlan && !fixedWorkout(log)) {
+        const order=weeklyOrder(currentDate);
+        if(order)log.dayPlan=[...order];
+      }
+      return log;
     }
 
     function updateRecordMeta() {
@@ -2371,7 +2852,7 @@
     }
 
     function changeSetCount(details, remove) {
-      const log = logForCurrentDate();
+      const log = logForCurrentDate(true);
       const index = Number(details.dataset.exercise);
       const count = exerciseSetCount(log, index);
       const sets = log.exercises?.[index] || {};
@@ -2405,7 +2886,7 @@
           if (removed) rows[remove] = removed;
           else delete rows[remove];
           (target.setCounts ||= {})[position] = count;
-          if (day.getDay()===4 && previousNames[position]) (target.exerciseNames ||= {})[position]=movement;
+          if (!target.dayPlan && day.getDay()===4 && previousNames[position]) (target.exerciseNames ||= {})[position]=movement;
           refreshKeepingDetail();
           save();
         });
@@ -2433,7 +2914,7 @@
       }
       input.removeAttribute("aria-invalid");
       const value = input.value === "" ? undefined : input.valueAsNumber;
-      const log = logForCurrentDate();
+      const log = logForCurrentDate(input.dataset.key!=="weight");
       const details = input.closest("[data-exercise]");
       if (details) {
         pinName(log, details.dataset.exercise, details.querySelector("summary strong").textContent);
@@ -2555,11 +3036,13 @@
         confirmDialog("清空当天（" + key + "）的全部记录？清空后短时间内可撤销。").then(ok => {
           if (!ok) return;
           if (!equal(logs[key],snapshot)) return showFileStatus("当天数据已变化，请核对后重新清空。",true);
-          delete logs[key];
+          if(snapshot.weeklyPlan)logs[key]={weeklyPlan:snapshot.weeklyPlan};
+          else delete logs[key];
+          const cleared=structuredClone(logs[key]);
           showDate(currentDate);
           save();
           showUndo("已清空当天记录", () => {
-            if (hasData(logs[key])) return showFileStatus("当天已有新记录，未覆盖。",true);
+            if (!equal(logs[key],cleared)) return showFileStatus("当天已有新记录，未覆盖。",true);
             logs[key] = snapshot;
             showDate(currentDate);
             save();
@@ -2577,7 +3060,7 @@
       if (!button) return;
       const details=button.closest("[data-exercise]");
       const i=details.dataset.exercise,name=details.querySelector("summary strong").textContent;
-      const log=logForCurrentDate(),sets=(log.exercises ||= {})[i] ||= {};
+      const log=logForCurrentDate(true),sets=(log.exercises ||= {})[i] ||= {};
       const prior=button.matches(".copy-history")?lastPerformance(name):null;
       let copied=0;
       for (const input of details.querySelectorAll('[data-key="load"]')) {
@@ -2600,7 +3083,9 @@
       for (const [date, log] of Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !hasData(log)) continue;
         if (numeric(log.weight) !== "") rows.push([date, "体重", log.weight]);
-        const session = sessionForDate(new Date(date + "T12:00:00"), log);
+        if(validPlan(log.weeklyPlan))rows.push([date,"每周计划","",log.weeklyPlan.join("|")]);
+        if(validPlan(log.dayPlan))rows.push([date,"训练计划","",log.dayPlan.join("|")]);
+        const session = sessionForDate(new Date(date + "T12:00:00"), log, entries);
         if (session?.temporary) rows.push([date, "临时训练"]);
         if (log.clock) {
           const row=[date,"训练计时"];
@@ -2700,6 +3185,27 @@
       let added = 0;
       let conflicts = 0;
 
+      // Resolve orders before reading indexed set rows. A plan conflict must never
+      // silently attach imported sets to another movement or change a saved schedule.
+      const planRows = new Set();
+      for (const [i,row] of rows.entries()) {
+        const [key,type,,value] = row.map(cell=>cell.trim());
+        if(type!=="训练计划" && type!=="每周计划")continue;
+        const date = new Date(key+"T12:00:00");
+        const names = value.split("|");
+        const field = type==="训练计划"?"dayPlan":"weeklyPlan";
+        if(row.length!==columns.length || dateKey(date)!==key || !plan[date.getDay()] || !validPlan(names) || planRows.has(key+field)) {
+          throw new Error("CSV 第 "+(i+2)+" 行的训练计划无效或重复。");
+        }
+        planRows.add(key+field);
+        const target=merged[key] ||= {};
+        const saved=target[field];
+        if (saved && !equal(saved,names) || field==="dayPlan" && fixedWorkout(target) && !equal(scheduledNames(date,target,merged),names)) {
+          throw new Error(key+" 的计划与已有记录不一致，本次未导入。");
+        }
+        if (!saved) { target[field]=names; added++; }
+      }
+
       function mergeNumber(target, key, incoming) {
         if (incoming === undefined) return;
         if (numeric(target[key]) === "") {
@@ -2721,13 +3227,18 @@
       function movementIndexForImport(entry, date, name) {
         const scheduled = plan[date.getDay()];
         if (scheduled) {
+          if(entry.dayPlan) {
+            const position=entry.dayPlan.indexOf(name);
+            if(position<0)throw new Error("动作与已调整的训练计划不一致");
+            return position;
+          }
           let index = scheduled.exercises.indexOf(name);
           if (date.getDay() === 4 && index < 0) {
             index = Number(Object.keys(previousNames).find(i => [previousNames[i], unknownName(i)].includes(name)) ?? -1);
           }
           if (index < 0) throw new Error("动作与当天计划不匹配");
           if (date.getDay() === 4 && previousNames[index]) {
-            const existing = scheduledNames(date, entry)[index];
+            const existing = originalNames(date, entry)[index];
             if (recordedAt(entry,index) && existing !== name && existing !== unknownName(index)) {
               throw new Error("同一天已有不同动作「" + existing + "」，请先核对，未覆盖数据");
             }
@@ -2754,6 +3265,7 @@
             strengthMinutes = "", speed = "", setCount = "", elapsed = "", clockState = ""] = row.map(cell => cell.trim());
           const localDate = new Date(date + "T12:00:00");
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dateKey(localDate) !== date) throw new Error("日期无效");
+          if(type==="训练计划" || type==="每周计划")continue;
           const entry = merged[date] ||= {};
 
           if (type==="训练计时") {

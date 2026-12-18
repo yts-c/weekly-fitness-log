@@ -1,4 +1,4 @@
-const VERSION = "wf-shell-v14";
+const VERSION = "wf-shell-v15";
 const SHELL = [
   "./",
   "./index.html",
