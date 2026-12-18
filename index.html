@@ -72,7 +72,7 @@
       position: fixed; z-index: 5; inset: auto 0 0; padding: 7px 0 calc(7px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--line); background: #0e1218;
     }
-    .view-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .view-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .view-tabs button {
       min-height: 46px; border: 1px solid transparent; border-radius: 10px; background: transparent;
       color: var(--muted); font-weight: 600;
@@ -442,6 +442,101 @@
       #session-dialog{padding-inline:13px}
       .rest-buttons,.rest-options{gap:5px}
     }
+
+    /* Progress is a separate, read-only view of the existing records. */
+    body.reviewing .subline,body.reviewing #days,body.reviewing #menu [data-clear-day]{display:none}
+    body.reviewing .top{min-height:0;padding-bottom:0}
+    #progress-view{font-size:14px;line-height:1.4;font-weight:500;font-variant-numeric:tabular-nums}
+    #progress-view svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    #progress-view .toLift svg{color:var(--accent)}
+    #progress-view :is(button,select){font:inherit;appearance:none;margin:0;color:inherit;min-width:0;min-height:44px;border:0;padding:0;background:none;box-shadow:none}
+    #progress-view button:active{opacity:.72}
+    #progress-view button:disabled{opacity:.38}
+    #progress-view .line,#progress-view .toLift span,#progress-view .choose{display:flex;align-items:center;gap:7px}
+    #progress-view .line{justify-content:space-between}
+    #progress-view .switch{display:flex;gap:24px;border-bottom:1px solid #ffffff1c}
+    #progress-view .switch button{position:relative;min-width:66px;color:var(--muted);font-size:15px}
+    #progress-view .switch [aria-pressed=true]{color:var(--accent);font-weight:680}
+    #progress-view .switch [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:14%;right:14%;height:3px;border-radius:5px;background:currentColor}
+    #progress-range,#progress-picker label{height:55px;color:#d9dde4;font-size:14px}
+    #progress-range button{width:44px;display:grid;place-items:center}
+    #progress-range strong{font-weight:580;letter-spacing:.4px}
+    #progress-view .choose{position:relative;color:var(--accent)}
+    #progress-view .choose svg{position:absolute;right:0;pointer-events:none}
+    #progress-view .choose select{padding:0 21px 0 10px;text-align-last:right;font-weight:620;width:100%;max-width:100%;font-size:16px}
+    #progress-view .choose option{background:var(--surface);color:var(--ink)}
+    #progress-view .box{background:var(--surface);padding:15px 15px 0;border-radius:var(--radius)}
+    #progress-view .label,#progress-view .subhead,#progress-view .trail,#progress-view .detail{color:var(--muted);font-size:12px}
+    #progress-view .label span:first-child{font-size:13px;color:#d6dae0}
+    #progress-view .bigrow{margin-top:4px;min-height:42px}
+    #progress-view .bigrow strong{font-size:34px;font-weight:680;line-height:1.2;letter-spacing:-1.35px}
+    #progress-view small{font-size:13px;color:var(--muted);font-weight:500}
+    #progress-change{color:var(--accent);font-size:13px;white-space:nowrap}
+    #progress-chart{position:relative;display:grid;grid-template-columns:repeat(var(--points,4),minmax(0,1fr));height:117px;margin:3px -10px 0}
+    #progress-chart svg{position:absolute;width:100%;height:88px;top:0;left:0;pointer-events:none;overflow:visible}
+    #progress-chart button{position:relative;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11.5px}
+    #progress-chart i,#progress-chart b,#progress-chart span{position:absolute;white-space:nowrap}
+    #progress-chart i{top:var(--y);background:var(--accent);width:6px;height:6px;border-radius:50%;transform:translateY(-50%)}
+    #progress-chart b{top:calc(var(--y) - 24px);font-size:12px;color:#d7dbe0;font-weight:530;max-width:100%;overflow-wrap:anywhere}
+    #progress-chart span{bottom:9px}
+    #progress-chart [aria-pressed=true] i{width:10px;height:10px;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+    #progress-chart [aria-pressed=true] :is(span,b){color:var(--accent);font-weight:700}
+    #progress-view .subhead{margin:17px 1px 9px}
+    #progress-view h2{font-size:16px;color:var(--ink)}
+    #progress-numbers{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+    #progress-numbers div{display:grid;gap:4px;color:var(--muted);font-size:12px;position:relative}
+    #progress-numbers div+div:before{content:"";position:absolute;width:1px;top:6px;bottom:5px;background:var(--line)}
+    #progress-numbers strong{color:var(--ink);font-size:23px;letter-spacing:-.6px;line-height:1.18}
+    #progress-numbers small{font-size:12px;letter-spacing:0}
+    #progress-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:14px 0 11px;margin:0 -10px}
+    #progress-days button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;position:relative;color:var(--muted);font-size:12px}
+    #progress-days button:before{content:"";position:absolute;inset:0 2px;background:transparent;border-radius:12px}
+    #progress-days button[aria-pressed=true]:before{background:#31353d}
+    #progress-days button[aria-pressed=true] span{color:var(--ink);font-weight:700}
+    #progress-days :is(span,b){position:relative}
+    #progress-days b{border-radius:50%;display:grid;place-items:center;width:22px;height:22px;font-weight:680;font-size:13px;background:#282c32}
+    #progress-days .done{color:#211708;background:var(--accent)}
+    #progress-days .extra{color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--surface));font-size:16px}
+    #progress-view .detail{min-height:49px;border-top:1px solid var(--line);flex-wrap:wrap;padding:9px 0;gap:5px;width:100%}
+    #progress-view .detail strong{font-size:13px;color:var(--ink);font-weight:580}
+    #progress-view .toLift{width:100%;min-height:53px;font-size:14px}
+    #progress-logs.box{padding:0 14px;margin-bottom:10px}
+    #progress-logs button{width:100%;min-height:50px;font-size:13px;color:#e2e5e9}
+    #progress-logs .entry+.entry{border-top:1px solid var(--line)}
+    #progress-logs button[aria-expanded=true]{color:var(--accent)}
+    #progress-logs button[aria-expanded=true] svg{transform:rotate(180deg)}
+    #progress-view .setlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 0 13px;gap:10px 5px}
+    #progress-view .setlist span{text-align:center;font-size:12px;overflow-wrap:anywhere}
+    #progress-view .setlist small{display:block;font-size:11px;margin-bottom:3px}
+    @media(max-width:360px){
+      #progress-view .box{padding-inline:11px}
+      #progress-view .bigrow strong{font-size:30px}
+      #progress-view .detail strong,#progress-logs button{font-size:12px}
+      #progress-view .setlist span{font-size:11px}
+    }
+    #progress-view .switch{margin-top:2px}
+    #progress-view #progress-empty{padding:18px;line-height:1.75}
+    #progress-view #progress-pages{font-size:13px;color:var(--accent);margin-top:-7px}
+    #progress-view .detail:after{content:"›";font-size:19px;line-height:1;color:var(--accent)}
+    #progress-view .detail strong{margin-right:auto}
+    #progress-view .bigrow,#progress-view .label,#progress-logs button{flex-wrap:wrap}
+    #progress-view .bigrow>div,#progress-logs button span{overflow-wrap:anywhere;min-width:0}
+    #progress-view .choose{max-width:70%}
+    #progress-view .toLift span{gap:5px}
+    #progress-view .box{min-width:0}
+    #progress-chart .empty-series{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted);pointer-events:none}
+    #progress-chart [aria-pressed=true] span:after{content:"";height:2px;position:absolute;left:20%;right:20%;bottom:-5px;background:var(--accent)}
+    #progress-view #progress-note{padding:0 2px 12px;font-size:12px}
+    #progress-numbers div{overflow-wrap:anywhere}
+    #progress-view #progress-chart button{border-radius:8px}
+    #progress-view #progress-chart button:focus-visible{outline-offset:-1px}
+    @media(max-height:740px){
+      body.reviewing .top{padding-top:4px}
+      body.reviewing h1{margin-top:3px;font-size:24px}
+      #progress-range,#progress-picker label{height:46px}
+      #progress-view .subhead{margin:10px 1px 6px}
+      #progress-days{padding:8px 0}
+    }
   </style>
 </head>
 <body>
@@ -530,6 +625,49 @@
       </section>
     </section>
     <section id="meal-view" data-view-panel="meal" role="tabpanel" aria-labelledby="view-meal" hidden></section>
+    <section id="progress-view" data-view-panel="progress" role="tabpanel" aria-labelledby="view-progress" hidden>
+      <div class="switch" role="group" aria-label="进展视图">
+        <button type="button" data-mode="week" aria-pressed="true">训练周报</button>
+        <button type="button" data-mode="lift" aria-pressed="false">动作趋势</button>
+      </div>
+
+      <div id="progress-range" class="line">
+        <button type="button" data-move="-1" aria-label="上一周"><svg viewBox="0 0 24 24" width="19" height="19"><path d="m15 5-7 7 7 7"/></svg></button>
+        <strong id="progress-date"></strong>
+        <button type="button" data-move="1" aria-label="下一周"><svg viewBox="0 0 24 24" width="19" height="19"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div id="progress-picker" hidden>
+        <label class="line"><span>训练动作</span><span class="choose"><select id="progress-lift" aria-label="选择训练动作"></select><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></label>
+      </div>
+      <p id="progress-empty" class="box fine" hidden>还没有可对比的动作。记录一组完整的重量和次数后，这里会显示动作趋势。自重动作的重量填 0。</p>
+      <section class="box trend" id="progress-trend" aria-label="近四周趋势">
+        <div class="line label"><span id="progress-measure"></span><span id="progress-count"></span></div>
+        <div class="line bigrow" aria-live="polite"><div><strong id="progress-num"></strong> <small>kg</small></div><span id="progress-change"></span></div>
+        <div id="progress-chart"></div>
+      </section>
+      <section id="progress-week">
+        <div class="line subhead"><h2>一周训练</h2><span id="progress-extra"></span></div>
+        <div class="box">
+          <div id="progress-numbers"></div>
+          <div id="progress-days" role="group" aria-label="选择训练日"></div>
+          <button type="button" id="progress-day" class="line detail" aria-live="polite"></button>
+        </div>
+        <button class="line toLift" data-go="lift" type="button">
+          <span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-7 4 4 8-9m-6 0h6v6"/></svg>查看动作趋势</span>
+          <span class="trail">重量与次数 <svg width="16" height="16" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+        </button>
+      </section>
+      <section id="progress-history" hidden>
+        <div class="line subhead"><h2>训练明细</h2><span>重量 × 次数</span></div>
+        <div class="line" id="progress-pages" hidden>
+          <button type="button" data-page="1">‹ 更早记录</button>
+          <span class="fine" id="progress-period"></span>
+          <button type="button" data-page="-1">较新记录 ›</button>
+        </div>
+        <div id="progress-logs" class="box" aria-live="polite"></div>
+        <p class="fine" id="progress-note"></p>
+      </section>
+    </section>
     <div id="record-meta">
       <p class="saved" id="save-status" role="status">输入后自动保存</p>
       <button type="button" class="temporary-action" id="storage-recover" hidden>重置本地存储并恢复保存</button>
@@ -542,6 +680,7 @@
       <button id="view-training" type="button" role="tab" data-view="training" aria-controls="training-view" aria-pressed="true" aria-selected="true" tabindex="0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12M1 12h2M21 12h2"/></svg>训练</button>
       <button id="view-weight" type="button" role="tab" data-view="weight" aria-controls="weight-view" aria-pressed="false" aria-selected="false" tabindex="-1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M7 8q5-4 10 0M12 11l3-4"/></svg>体重</button>
       <button id="view-meal" type="button" role="tab" data-view="meal" aria-controls="meal-view" aria-pressed="false" aria-selected="false" tabindex="-1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6q0 3 3 3t3-3V3M7 3v18M19 21V3q-5 2-5 10h5"/></svg>饮食</button>
+      <button id="view-progress" type="button" role="tab" data-view="progress" aria-controls="progress-view" aria-pressed="false" aria-selected="false" tabindex="-1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 20v-6m7 6V9m7 11V6M3 8l6-5 3 2 7-3"/></svg>进展</button>
     </div>
   </nav>
   <div class="undo-toast" id="undo-toast" role="status" hidden>
@@ -732,9 +871,12 @@
     function completeSet(set) {
       return numeric(set?.load) !== "" && set.load >= 0 && Number.isInteger(set.reps) && set.reps > 0;
     }
+    function completeWalk(log) {
+      return numeric(log?.slope) !== "" && log.slope >= 0 && (log.slopeUnit !== "°" || log.slope < 90)
+        && numeric(log.speed) > 0 && numeric(log.minutes) >= 1;
+    }
     function hasTraining(log) {
-      return (numeric(log?.slope) !== "" && log.slope >= 0 && (log.slopeUnit !== "°" || log.slope < 90)
-        && log.speed > 0 && log.minutes >= 1) ||
+      return completeWalk(log) ||
         Object.values(log?.exercises || {}).some(sets => Object.values(sets || {}).some(completeSet));
     }
     const defaultSets = 4;
@@ -1396,6 +1538,7 @@
       exportButton.disabled = !Object.values(logs).some(hasData);
       const clearDay = document.querySelector("[data-clear-day]");
       if (clearDay) clearDay.hidden = !hasData(logs[dateKey(currentDate)]);
+      if (currentView === "progress") progressView.refresh();
     }
 
     function renderWeek() {
@@ -1569,11 +1712,13 @@
         restOptions.map(n=>button("rest-"+n,n?n+" 秒":"关闭",n===restSetting()?"selected":"")).join("")+'</div>');
       sessionDialog.querySelectorAll(".rest-options button").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.classList.contains("selected"))));
     }
+    function trainingVolume(name,rows) {
+      return rows.reduce((v,r)=>v+r.load*r.reps,0) * (unilateral.has(name)?2:1);
+    }
     function summaryStats(session,log) {
       const items=session.exercises.map((name,i)=>{
         const rows=Object.values(log.exercises?.[i]||{}).filter(completeSet);
-        const factor=unilateral.has(name)?2:1;
-        return {name,groups:rows.length,volume:rows.reduce((v,r)=>v+r.load*r.reps*factor,0)};
+        return {name,groups:rows.length,volume:trainingVolume(name,rows)};
       });
       return {items,volume:items.reduce((n,i)=>n+i.volume,0),groups:items.reduce((n,i)=>n+i.groups,0),
         goal:session.exercises.reduce((n,_,i)=>n+exerciseSetCount(log,i),0)};
@@ -1596,7 +1741,7 @@
       const stats=summaryStats(session,log), prev=comparableWorkout(stats);
       const energy=document.querySelector("#total-kcal").textContent.replace(" kcal","");
       const delta=prev?Math.round((stats.volume-prev.volume)*100)/100:0;
-      const walking=log.minutes>0 && log.speed>0 && numeric(log.slope)!=="" && (log.slopeUnit!=="°" || log.slope<90);
+      const walking=completeWalk(log);
       const metric=(name,val,unit)=>'<div><span>'+name+'</span><strong>'+val+'</strong><span>'+unit+'</span></div>';
       panel("训练总结",'<p class="fine">'+dateKey(currentDate)+'　·　'+session.focus+'</p><div class="session-stats">'+
         metric("训练时长",timeText(elapsedMs(log.clock)/1000),"不含暂停")+metric("完成组数",stats.groups+" / "+stats.goal,"力量训练")+metric("估算消耗",energy,"kcal")+
@@ -1611,7 +1756,7 @@
     function finishPrompt(){
       const log=todayLog(),session=sessionForDate(currentDate,log);
       const stats=summaryStats(session,log);
-      const ready=log.minutes>0 && log.speed>0 && numeric(log.slope)!=="" && (log.slopeUnit!=="°"||log.slope<90);
+      const ready=completeWalk(log);
       panel("结束本次训练？",'<p class="fine">已完成 '+stats.groups+" / "+stats.goal+" 组，用时 "+timeText(elapsedMs(log.clock)/1000)+"。"+
         (ready?"已记录 "+log.minutes+" 分钟爬坡。":"还没有填全爬坡记录。")+"未完成的组不计入训练容量。</p>"+
         (ready?"":button("climb","补记爬坡","rest-btn"))+
@@ -1863,7 +2008,7 @@
       document.body.classList.toggle("editing",!!detail);
       document.querySelector("#back").hidden=!detail;
       document.querySelector("#headline").textContent=detail?detail.querySelector("strong").textContent:
-        currentView==="weight"?"体重趋势":currentView==="meal"?"每日饮食":session?.focus||"休息日";
+        currentView==="progress"?"训练进展":currentView==="weight"?"体重趋势":currentView==="meal"?"每日饮食":session?.focus||"休息日";
       const slot=document.querySelector("#slot");
       slot.textContent=detail?"每组 8–12 次":currentView==="training"?session?.time||"":"";
       slot.hidden=!slot.textContent||!document.querySelector("#current").hidden&&!detail;
@@ -1916,10 +2061,240 @@
       if(e.key==="Escape" && !sessionDialog.open && confirmOverlay.hidden && !menu.open && document.body.classList.contains("editing"))closeDetail();
     });
 
+    // Review dates are local to this view. Browsing history never moves an active workout.
+    const progressView = (() => {
+      const panel = document.querySelector("#progress-view");
+      const part = id => document.getElementById("progress-" + id);
+      const short = date => dateKey(date).slice(5).replace("-", "/");
+      const sum = values => values.reduce((a,b) => a+b, 0);
+      const arrow = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      const planDays = Object.keys(plan).length;
+      let mode = "week", start, anchor, day, earliest;
+      let history = new Map(), exercise, page = 0, selected, expanded = true;
+      let records = [];
+      function enter() {
+        const today = new Date();
+        const date = dateKey(currentDate) > dateKey(today) ? today : currentDate;
+        start = anchor = weekStart(date);
+        day = (date.getDay()+6)%7;
+        selected = null;
+        page = 0;
+        expanded = true;
+        refresh();
+      }
+      function refresh() {
+        const today = dateKey(new Date());
+        earliest = weekStart(new Date());
+        history = new Map();
+        for (const key of Object.keys(logs).sort().reverse()) {
+          const date = new Date(key + "T12:00:00");
+          const log = logs[key];
+          if (key > today || dateKey(date) !== key || !hasData(log)) continue;
+          if (date < earliest) earliest = weekStart(date);
+          if (!log?.exercises) continue;
+          const session = sessionForDate(date,log);
+          session?.exercises.forEach((name,i) => {
+            if (name.endsWith("（待确认）")) return;
+            const sets = Object.entries(log.exercises[i] || {}).filter(([,s]) => completeSet(s));
+            if (!sets.length) return;
+            if (!history.has(name)) history.set(name,[]);
+            const max = Math.max(...sets.map(([,s]) => s.load));
+            const best = Math.max(...sets.filter(([,s]) => s.load === max).map(([,s]) => s.reps));
+            const reps = sum(sets.map(([,s]) => s.reps));
+            const volume = trainingVolume(name,sets.map(([,s])=>s));
+            history.get(name).push({date,key,sets,max,best,reps,volume});
+          });
+        }
+        if (!history.has(exercise)) {
+          exercise = history.keys().next().value;
+          selected = null;
+          page = 0;
+        }
+        const picker = part("lift");
+        picker.replaceChildren(...Array.from(history.keys(),name => new Option(name,name)));
+        if (exercise) picker.value = exercise;
+        draw();
+      }
+
+      function weekData(monday) {
+        const today = dateKey(new Date());
+        const days = Array.from({length:7},(_,i) => {
+          const date = moveDays(monday,i), key = dateKey(date);
+          const log = key <= today ? logs[key] : undefined;
+          const session = sessionForDate(date,log);
+          const groups = session && log ? strengthDuration(session,log).groups : 0;
+          const walk = completeWalk(log) ? log.minutes : 0;
+          const trained = hasTraining(log);
+          return {date,groups,walk,trained,planned:!!plan[date.getDay()],title:session?.focus || "休息日",
+            weight:numeric(log?.weight),partial:!trained && hasWorkout(log)};
+        });
+        const weights = days.map(d=>d.weight).filter(v=>v>0);
+        return {date:monday,days,count:weights.length,value:weights.length ? +(sum(weights)/weights.length).toFixed(1) : null};
+      }
+
+      // Missing weigh-ins stay blank. Draw only contiguous segments, with a button per date.
+      function chart(points,index,previous) {
+        const weekly = mode === "week";
+        part("trend").setAttribute("aria-label",weekly?"四周平均体重变化":"单组最大重量变化");
+        const values = points.map(p=>p.value).filter(v=>v!==null);
+        const min = Math.min(...values), max = Math.max(...values);
+        const format = v => v===null ? "—" : weekly ? v.toFixed(1) : String(v);
+        const active = points[index];
+        part("num").textContent = format(active.value);
+        const change = part("change");
+        if (active.value===null || previous==null) {
+          change.textContent = weekly ? (active.value===null ? "当周未称重" : "上周暂无记录") : "首次记录";
+        } else {
+          const diff = +(active.value-previous).toFixed(weekly?1:3);
+          change.textContent = (weekly?"较上周":"较上次")+(diff===0?"持平":" "+(diff>0?"+":"−")+format(Math.abs(diff))+" kg");
+        }
+        const graph = part("chart");
+        graph.style.setProperty("--points",points.length);
+        const coords = points.map(({value},i)=>({
+          x:(i+.5)*100/points.length, y:value===null?null:min===max?47:Math.round(28+45*(max-value)/(max-min))
+        }));
+        let lines = "";
+        for (let i=0;i<coords.length;i++){
+          if (coords[i].y===null) continue;
+          let end=i;
+          while (end+1<coords.length && coords[end+1].y!==null) end++;
+          if (end>i) {
+            const line = "M"+coords.slice(i,end+1).map(p=>p.x+","+p.y).join(" ");
+            lines += '<path d="'+line+' L'+coords[end].x+' 88 H'+coords[i].x+' Z" fill="url(#progress-fill)" stroke="none"/>'+
+              '<path d="'+line+'" fill="none" vector-effect="non-scaling-stroke" stroke="var(--accent)" stroke-width="2.25"/>';
+          }
+          i=end;
+        }
+        graph.innerHTML = '<svg aria-hidden="true" viewBox="0 0 100 88" preserveAspectRatio="none"><defs>'+
+          '<linearGradient id="progress-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".23"/>'+
+          '<stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>'+lines+'</svg>'+
+          (!values.length?'<span class="empty-series">记录体重后可查看四周趋势</span>':"")+
+          points.map(({date,value},i)=>{
+            const text = value===null?"未记录":format(value)+" kg";
+            return '<button type="button" data-point="'+i+'" style="--y:'+(coords[i].y??52)+'px" aria-pressed="'+(i===index)+
+              '" aria-label="'+dateKey(date)+(weekly?" 所在周均重 ":" 单组最大重量 ")+text+'">'+
+              (value===null?"":'<i></i><b>'+format(value)+'</b>')+'<span>'+short(date)+'</span></button>';
+          }).join("");
+      }
+      function renderWeekReport() {
+        const weeks = Array.from({length:4},(_,i)=>weekData(moveDays(anchor,(i-3)*7)));
+        const index = weeks.findIndex(w=>dateKey(w.date)===dateKey(start));
+        const row = weeks[index];
+        const last = moveDays(start,6);
+        const showYear = start.getFullYear()!==new Date().getFullYear() || last.getFullYear()!==start.getFullYear();
+        part("date").textContent = (showYear?start.getFullYear()+"/":"")+short(start)+" – "+short(last);
+        panel.querySelector('[data-move="-1"]').disabled = start<=earliest;
+        panel.querySelector('[data-move="1"]').disabled = dateKey(start)>=currentWeekKey();
+        part("measure").textContent = "周平均体重";
+        part("count").textContent = "四周趋势 · 当周称重 "+row.count+" 天";
+        chart(weeks,index,(weeks[index-1] || weekData(moveDays(start,-7))).value);
+        const days = row.days;
+        const trained = days.filter(d=>d.trained);
+        const planned = trained.filter(d=>d.planned).length;
+        part("extra").textContent = "临时训练 "+(trained.length-planned)+" 次";
+        part("numbers").innerHTML = [
+          ["计划训练",planned,"/ "+planDays+" 次"],["有效组数",sum(days.map(d=>d.groups)),"组"],
+          ["累计爬坡",+sum(days.map(d=>d.walk)).toFixed(2),"分钟"]
+        ].map(([label,n,unit])=>'<div>'+label+'<strong>'+n+' <small>'+unit+'</small></strong></div>').join("");
+        part("days").innerHTML = days.map((d,i)=>{
+          const type = !d.trained?"off":d.planned?"done":"extra";
+          const status = d.trained?(d.planned?"已训练":"临时训练"):d.partial?"记录未填全":d.planned?"暂无记录":"休息日";
+          return '<button type="button" data-day="'+i+'" aria-pressed="'+(day===i)+'" aria-label="'+dateKey(d.date)+' '+status+
+            '"><span>'+weekdays[d.date.getDay()]+'</span><b class="'+type+'">'+(d.trained?(d.planned?"✓":"＋"):d.planned?"○":"–")+'</b></button>';
+        }).join("");
+        const d=days[day];
+        const detail=[d.groups?d.groups+" 组":"",d.walk?"爬坡 "+d.walk+" 分钟":""].filter(Boolean).join(" · ") ||
+          (d.partial?"记录未填全":d.title==="休息日"?"休息":"暂无记录");
+        part("day").innerHTML = '<strong>'+short(d.date)+'　'+d.title+'</strong><span>'+detail+'</span>';
+        part("day").setAttribute("aria-label",dateKey(d.date)+" "+d.title+" "+detail+"，查看当天训练");
+      }
+
+      function renderExercise() {
+        const all = history.get(exercise);
+        page = Math.min(page, Math.floor((all.length-1)/4));
+        records = all.slice(page*4,page*4+4);
+        let index = records.findIndex(r=>r.key===selected);
+        if (index<0) index=0;
+        const row = records[index];
+        selected=row.key;
+        part("measure").textContent = "单组最大重量";
+        part("count").textContent = row.key.replaceAll("-","/")+" · "+row.best+" 次"+(unilateral.has(exercise)?" / 侧":"");
+        chart(records.map(r=>({date:r.date,value:r.max})).reverse(),records.length-index-1,all[page*4+index+1]?.max);
+        part("pages").hidden = all.length<=4;
+        part("period").textContent = (page*4+1)+"–"+(page*4+records.length)+" / "+all.length+" 次";
+        panel.querySelector('[data-page="1"]').disabled = (page+1)*4>=all.length;
+        panel.querySelector('[data-page="-1"]').disabled = page===0;
+        part("logs").innerHTML = records.map((r,i)=>{
+          const open = i===index && expanded;
+          const date = r.date.getFullYear()===new Date().getFullYear()?short(r.date):r.key.slice(2).replaceAll("-","/");
+          return '<div class="entry"><button type="button" class="line" data-log="'+i+'" aria-expanded="'+open+'">'+
+            '<span>'+date+'</span><span>'+r.sets.length+' 组 · '+r.reps+' 次</span><span>'+kgText(r.volume)+'</span>'+arrow+'</button>'+
+            (open?'<div class="setlist">'+r.sets.map(([j,s])=>'<span><small>第 '+(+j+1)+' 组</small>'+s.load+' × '+s.reps+'</span>').join("")+'</div>':"")+'</div>';
+        }).join("");
+        part("note").textContent = (unilateral.has(exercise)?"次数按单侧显示，训练容量按双侧计算。":"训练容量按各组重量 × 次数相加。")+
+          (row.max===0?"自重动作不计入负重容量。":"");
+      }
+      function draw() {
+        const weekly=mode==="week";
+        for(const b of panel.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+        part("week").hidden = part("range").hidden = !weekly;
+        part("history").hidden = part("picker").hidden = weekly || !history.size;
+        part("trend").hidden = !weekly && !history.size;
+        part("empty").hidden = !part("trend").hidden;
+        if (weekly) renderWeekReport();
+        else if (history.size) renderExercise();
+      }
+      panel.addEventListener("click",event=>{
+        const button=event.target.closest("button");
+        if (!button || button.disabled) return;
+        const a=button.dataset;
+        if (a.mode || a.go) mode=a.mode || a.go;
+        else if ("move" in a) {
+          start=moveDays(start,7*Number(a.move));
+          if(start>anchor || start<moveDays(anchor,-21)) anchor=moveDays(anchor,7*Number(a.move));
+        } else if ("point" in a) {
+          if (mode==="week") start=moveDays(anchor,(+a.point-3)*7);
+          else {selected=records[records.length-1-a.point].key;expanded=true;}
+        } else if ("day" in a) day=+a.day;
+        else if (button===part("day")) {
+          selectView("training");
+          showDate(moveDays(start,day));
+          selectPhase("strength");
+          document.querySelector("#view-training").focus({preventScroll:true});
+          return;
+        } else if ("page" in a) {
+          page+=+a.page;
+          selected=null;
+          expanded=true;
+        } else if ("log" in a){
+          const key=records[a.log].key;
+          expanded=key!==selected || !expanded;
+          selected=key;
+        } else return;
+        draw();
+        const focus=["point","day","log"].find(k=>k in a);
+        if (focus) panel.querySelector('[data-'+focus+'="'+a[focus]+'"]')?.focus({preventScroll:true});
+        if (a.go) {
+          panel.querySelector('[data-mode="lift"]').focus({preventScroll:true});
+          window.scrollTo(0,0);
+        }
+      });
+      part("lift").addEventListener("change",event=>{
+        exercise=event.target.value;
+        page=0;
+        selected=null;
+        expanded=true;
+        draw();
+      });
+      return {enter,refresh};
+    })();
+
     function selectView(view) {
       if (view === currentView) { closeDetail(); return; }
       closeDetail(false);
       currentView = view;
+      document.body.classList.toggle("reviewing",view==="progress");
+      if (view==="progress") progressView.enter();
       updateHeader();
       for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
       for (const button of viewNav.querySelectorAll("button")) {
@@ -1969,7 +2344,7 @@
 
     function updateRecordMeta() {
       const session = sessionForDate(currentDate, logs[dateKey(currentDate)]);
-      recordMeta.hidden = !storageError && !writeFailed && (currentView === "meal" || (currentView === "training" && !session));
+      recordMeta.hidden = !storageError && !writeFailed && (currentView === "meal" || currentView === "progress" || (currentView === "training" && !session));
     }
 
     function highlightNext(details) {
